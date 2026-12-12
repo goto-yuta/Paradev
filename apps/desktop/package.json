@@ -33,6 +33,8 @@
 		"validate:native-runtime": "bun run scripts/validate-native-runtime.ts",
 		"prebuild": "bun run clean:dev && bun run generate:icons && bun run compile:app && bun run copy:native-modules && bun run validate:native-runtime",
 		"build": "cross-env CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --publish never",
+		"prebuild:kai": "bun run clean:dev && bun run generate:icons && bun run compile:app && bun run copy:native-modules && bun run validate:native-runtime",
+		"build:kai": "cross-env CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --config electron-builder.kai.ts --publish never",
 		"prepackage": "bun run bundle:cli && bun run bundle:transcriber && bun run bundle:pdev && bun run copy:native-modules && bun run validate:native-runtime",
 		"package": "electron-builder --config electron-builder.ts",
 		"install:deps": "electron-builder install-app-deps",
