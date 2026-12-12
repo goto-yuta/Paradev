@@ -2982,6 +2982,9 @@ msgstr "다른 행에서 이미 이 이름을 사용합니다."
 msgid "Answer any questions in the terminal below, such as a password."
 msgstr "아래 터미널에서 비밀번호 등 질문에 답하세요."
 
+msgid "Answer here"
+msgstr "여기에 답하기"
+
 #. placeholder {0}: tool.output
 msgid "Answer: {0}"
 msgstr "답변: {0}"
@@ -8744,6 +8747,9 @@ msgstr "모든 사람의 계정이 정상입니다"
 msgid "Everything carries over."
 msgstr "모든 것이 그대로 이어집니다."
 
+msgid "Everything else"
+msgstr "그 밖의 전부"
+
 msgid "Everything in {previousPlan}"
 msgstr "{previousPlan}의 모든 기능"
 
@@ -14409,6 +14415,9 @@ msgstr "아직 아무것도 없습니다."
 
 msgid "Nothing here."
 msgstr "아무것도 없습니다."
+
+msgid "Nothing is running and nothing waits on you. Start something."
+msgstr "실행 중인 것도, 당신을 기다리는 것도 없습니다. 무언가 시작해 보세요."
 
 msgid "Nothing is running. Archive it and create a new one."
 msgstr "실행 중인 것이 없습니다. 보관하고 새로 만드세요."
@@ -24000,6 +24009,12 @@ msgstr "입력을 기다리는 중"
 
 msgid "Waiting on background work"
 msgstr "백그라운드 작업을 기다리는 중"
+
+msgid "Waiting on you"
+msgstr "당신을 기다리는 중"
+
+msgid "Waiting on you — open it to see what it asked."
+msgstr "당신을 기다리고 있습니다. 열어 보면 무엇을 물었는지 알 수 있습니다."
 
 msgid "Waking up…"
 msgstr "깨어나는 중…"

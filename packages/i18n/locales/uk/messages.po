@@ -2976,6 +2976,9 @@ msgstr "Ця назва вже використовується в іншому 
 msgid "Answer any questions in the terminal below, such as a password."
 msgstr "Відповідайте на запитання в терміналі нижче, наприклад введіть пароль."
 
+msgid "Answer here"
+msgstr "Відповісти тут"
+
 #. placeholder {0}: tool.output
 msgid "Answer: {0}"
 msgstr "Відповідь: {0}"
@@ -8738,6 +8741,9 @@ msgstr "Облікові записи всіх працюють"
 msgid "Everything carries over."
 msgstr "Усе переноситься."
 
+msgid "Everything else"
+msgstr "Усе інше"
+
 msgid "Everything in {previousPlan}"
 msgstr "Усе з тарифу {previousPlan}"
 
@@ -14403,6 +14409,9 @@ msgstr "Тут поки нічого немає."
 
 msgid "Nothing here."
 msgstr "Тут нічого немає."
+
+msgid "Nothing is running and nothing waits on you. Start something."
+msgstr "Нічого не виконується і ніщо на вас не чекає. Розпочніть щось."
 
 msgid "Nothing is running. Archive it and create a new one."
 msgstr "Нічого не запущено. Заархівуйте його й створіть новий."
@@ -23994,6 +24003,12 @@ msgstr "Чекає на вашу відповідь"
 
 msgid "Waiting on background work"
 msgstr "Очікування фонових завдань"
+
+msgid "Waiting on you"
+msgstr "Чекає на вас"
+
+msgid "Waiting on you — open it to see what it asked."
+msgstr "Чекає на вас — відкрийте, щоб побачити запитання."
 
 msgid "Waking up…"
 msgstr "Прокидається…"

@@ -105,7 +105,7 @@ export function useNavigateAwayFromWorkspace() {
 			// Straight to the empty state — "/" detours through the v1
 			// workspace index, which can restore stale pre-migration state
 			// (SUPER-1814).
-			void navigate({ to: "/new-workspace", replace: true }).catch(
+			void navigate({ to: "/now", replace: true }).catch(
 				reportRemovalNavigationError,
 			);
 			return target;

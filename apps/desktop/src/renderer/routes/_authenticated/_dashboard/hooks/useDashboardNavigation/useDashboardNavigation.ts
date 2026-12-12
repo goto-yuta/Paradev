@@ -44,8 +44,8 @@ export function useDashboardNavigation() {
 	};
 
 	return {
-		isHomeOpen: !!matchRoute({ to: "/new-workspace" }),
-		openHome: () => navigate({ to: "/new-workspace" }),
+		isHomeOpen: !!matchRoute({ to: "/now" }),
+		openHome: () => navigate({ to: "/now" }),
 
 		isChannelsOpen: isChatSection,
 		openChannels: () => navigate({ to: "/chats" }),

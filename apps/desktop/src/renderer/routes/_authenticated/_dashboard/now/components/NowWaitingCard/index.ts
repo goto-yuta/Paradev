@@ -1,0 +1,1 @@
+export { NowWaitingCard } from "./NowWaitingCard";

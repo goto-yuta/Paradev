@@ -2982,6 +2982,9 @@ msgstr "Otra fila ya usa este nombre."
 msgid "Answer any questions in the terminal below, such as a password."
 msgstr "Responde las preguntas en la terminal de abajo, como una contraseña."
 
+msgid "Answer here"
+msgstr "Responder aquí"
+
 #. placeholder {0}: tool.output
 msgid "Answer: {0}"
 msgstr "Respuesta: {0}"
@@ -8744,6 +8747,9 @@ msgstr "Las cuentas de todos funcionan"
 msgid "Everything carries over."
 msgstr "Todo se mantiene."
 
+msgid "Everything else"
+msgstr "Todo lo demás"
+
 msgid "Everything in {previousPlan}"
 msgstr "Todo lo de {previousPlan}"
 
@@ -14409,6 +14415,9 @@ msgstr "Aquí todavía no hay nada."
 
 msgid "Nothing here."
 msgstr "Aquí no hay nada."
+
+msgid "Nothing is running and nothing waits on you. Start something."
+msgstr "No hay nada en marcha ni nada esperándote. Empieza algo."
 
 msgid "Nothing is running. Archive it and create a new one."
 msgstr "No hay nada en ejecución. Archívalo y crea uno nuevo."
@@ -24000,6 +24009,12 @@ msgstr "Esperando tu respuesta"
 
 msgid "Waiting on background work"
 msgstr "Esperando el trabajo en segundo plano"
+
+msgid "Waiting on you"
+msgstr "Esperándote"
+
+msgid "Waiting on you — open it to see what it asked."
+msgstr "Te está esperando: ábrelo para ver qué preguntó."
 
 msgid "Waking up…"
 msgstr "Despertando…"

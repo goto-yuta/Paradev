@@ -2982,6 +2982,9 @@ msgstr "Tento název už používá jiný řádek."
 msgid "Answer any questions in the terminal below, such as a password."
 msgstr "Odpovězte na dotazy v terminálu níže, například heslo."
 
+msgid "Answer here"
+msgstr "Odpovězte zde"
+
 #. placeholder {0}: tool.output
 msgid "Answer: {0}"
 msgstr "Odpověď: {0}"
@@ -8744,6 +8747,9 @@ msgstr "Účty všech fungují"
 msgid "Everything carries over."
 msgstr "Vše zůstává zachováno."
 
+msgid "Everything else"
+msgstr "Všechno ostatní"
+
 msgid "Everything in {previousPlan}"
 msgstr "Vše z plánu {previousPlan}"
 
@@ -14409,6 +14415,9 @@ msgstr "Zatím tu nic není."
 
 msgid "Nothing here."
 msgstr "Nic tu není."
+
+msgid "Nothing is running and nothing waits on you. Start something."
+msgstr "Nic neběží a nic na vás nečeká. Něco začněte."
 
 msgid "Nothing is running. Archive it and create a new one."
 msgstr "Nic neběží. Archivujte ho a vytvořte nový."
@@ -24000,6 +24009,12 @@ msgstr "Čeká na váš vstup"
 
 msgid "Waiting on background work"
 msgstr "Čeká se na práci na pozadí"
+
+msgid "Waiting on you"
+msgstr "Čeká na vás"
+
+msgid "Waiting on you — open it to see what it asked."
+msgstr "Čeká na vás — otevřete a uvidíte, na co se ptá."
 
 msgid "Waking up…"
 msgstr "Probouzí se…"
