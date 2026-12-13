@@ -13,14 +13,17 @@ import {
 	type MouseEvent,
 	type ReactNode,
 	useEffect,
+	useMemo,
 	useRef,
 	useState,
 } from "react";
+import { useHostProjects } from "renderer/hooks/host-projects/useHostProjects";
 import { RenameDialog } from "renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/RenameDialog";
 import type {
 	ChatPaneData,
 	PaneViewerData,
 } from "renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/types";
+import { useHostWorkspaces } from "renderer/routes/_authenticated/providers/HostWorkspacesProvider";
 import type { StoreApi } from "zustand/vanilla";
 import type { SurfaceForkSource } from "../../hooks/useSurfaceFork";
 import { useSurfaceForkSource } from "../../hooks/useSurfaceForkSource";
@@ -62,7 +65,27 @@ export function ChatPaneTitle({
 	const chatKey = data.terminalId;
 	const paneId = context.pane.id;
 	const chatName = context.pane.titleOverride ?? data.chatTitle;
-	const title = chatName ?? t({ message: "Chat" });
+	// A chat opened against an agent is titled after that agent, which says
+	// nothing when every chat here runs the same one. The repository is what
+	// the eye needs from a pane header — above all with several of them side
+	// by side — so it takes the slot. A name you typed yourself still wins.
+	const { workspaces } = useHostWorkspaces();
+	const { projects } = useHostProjects();
+	const repoName = useMemo(() => {
+		const workspace = workspaces.find(
+			(candidate) => candidate.id === workspaceId,
+		);
+		if (workspace?.projectId == null) return null;
+		return (
+			projects.find((project) => project.id === workspace.projectId)?.name ??
+			null
+		);
+	}, [projects, workspaces, workspaceId]);
+	const title =
+		context.pane.titleOverride ??
+		repoName ??
+		chatName ??
+		t({ message: "Chat" });
 	const path = useChatSubagentStore((state) => state.paths[chatKey] ?? NO_PATH);
 	const openSubagent = useChatSubagentStore((state) => state.open);
 	const [menuOpen, setMenuOpen] = useState(false);
