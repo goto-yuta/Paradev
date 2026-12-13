@@ -8549,6 +8549,9 @@ msgstr "空命令"
 msgid "Empty project"
 msgstr "空白專案"
 
+msgid "Empty this side"
+msgstr "清空這一側"
+
 msgid "Emulator"
 msgstr "模擬器"
 
@@ -14428,6 +14431,9 @@ msgstr "尚無已完成的任務。"
 msgid "Nothing here yet."
 msgstr "這裡還沒有內容。"
 
+msgid "Nothing here yet. Pick a workspace above."
+msgstr "這裡還什麼都沒有。在上面選一個。"
+
 msgid "Nothing here."
 msgstr "這裡沒有內容。"
 
@@ -16138,6 +16144,9 @@ msgstr "選擇一個聲音或新增自己的。自訂音訊支援.mp3、.wav和.
 
 msgid "Pick a theme or follow your system appearance. Browse the <0>marketplace<1/></0> or <2>docs<3/></2>."
 msgstr "選擇一個主題，或跟隨系統外觀。瀏覽<0>市場<1/></0>或<2>文件<3/></2>。"
+
+msgid "Pick a workspace"
+msgstr "選一個工作區"
 
 msgid "Pick an environment"
 msgstr "選擇環境"
@@ -17987,6 +17996,9 @@ msgstr "即將重置"
 
 msgid "Resizable"
 msgstr "可調整大小"
+
+msgid "Resize sides"
+msgstr "改變寬度"
 
 msgid "Resize to {suggestedName}"
 msgstr "調整為 {suggestedName}"
@@ -21606,6 +21618,9 @@ msgstr "該外掛來源不存在"
 msgid "That run is missed and isn't retried. Use Run now to start it later."
 msgstr "這次執行會被錯過，且不會重試。之後可用「立即執行」啟動它。"
 
+msgid "That workspace is not on this device."
+msgstr "這個工作區不在這台裝置上。"
+
 msgid "The 2026 bet"
 msgstr "2026年的賭注"
 
@@ -23087,6 +23102,9 @@ msgstr "教學"
 
 msgid "Two Hands"
 msgstr "雙手齊開"
+
+msgid "Two workspaces, each with its own tabs."
+msgstr "兩個工作區，各自保留自己的分頁"
 
 msgid "Type"
 msgstr "型別"

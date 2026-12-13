@@ -17,6 +17,7 @@ import { LuPlus } from "react-icons/lu";
 import { resolveProjectIconUrl } from "renderer/hooks/host-projects/resolveProjectIconUrl";
 import { useHostProjects } from "renderer/hooks/host-projects/useHostProjects";
 import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
+import { useFinalizeProjectSetup } from "renderer/react-query/projects/useFinalizeProjectSetup";
 import { navigateToWorkspace } from "renderer/routes/_authenticated/_dashboard/utils/workspace-navigation";
 import { useAccessibleWorkspaces } from "renderer/routes/_authenticated/_dashboard/workspaces/hooks/useAccessibleWorkspaces";
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
@@ -46,6 +47,7 @@ import {
 	nowSections,
 } from "./utils/nowSections";
 import { recentProjectIds } from "./utils/recentProjects";
+import { sideBySideDefaults } from "./utils/sideBySideDefaults";
 
 export const Route = createFileRoute("/_authenticated/_dashboard/now/")({
 	component: NowPage,
@@ -98,6 +100,7 @@ function NowPage() {
 	);
 	const repos = useLocalRepositories();
 	const recentProjects = useMemo(() => recentProjectIds(all), [all]);
+	const sideBySide = useMemo(() => sideBySideDefaults(all), [all]);
 	const queryClient = useQueryClient();
 	const [sentence, setSentence] = useState("");
 	const [pickedId, setPickedId] = useState<string | null>(null);
@@ -143,6 +146,7 @@ function NowPage() {
 					iconUrl: repoIconUrl(targetRepo),
 				});
 
+	const finalizeProjectSetup = useFinalizeProjectSetup();
 	const makeProject = useCallback(
 		async (repo: LocalRepository): Promise<string | null> => {
 			if (!activeHostUrl) return null;
@@ -152,6 +156,14 @@ function NowPage() {
 				).project.create.mutate({
 					name: repo.name,
 					mode: { kind: "importLocal", repoPath: repo.path },
+				});
+				// The app's own after-create step. Skipping it leaves the host's
+				// cached project list stale, and the create surface then reads the
+				// brand-new project as "not set up" and sends you to its settings
+				// instead of starting.
+				finalizeProjectSetup(activeHostUrl, {
+					projectId: created.projectId,
+					repoPath: repo.path,
 				});
 				await queryClient.invalidateQueries({
 					queryKey: ["host-service", "projects", "list"],
@@ -167,7 +179,7 @@ function NowPage() {
 				return null;
 			}
 		},
-		[activeHostUrl, queryClient, t],
+		[activeHostUrl, finalizeProjectSetup, queryClient, t],
 	);
 
 	const addRepo = useCallback(
@@ -287,6 +299,11 @@ function NowPage() {
 				<Button asChild size="sm" variant="outline">
 					<Link to="/workspaces">
 						<Trans>Everything else</Trans>
+					</Link>
+				</Button>
+				<Button asChild size="sm" variant="outline">
+					<Link to="/side-by-side" search={sideBySide}>
+						<Trans>Side by side</Trans>
 					</Link>
 				</Button>
 				<DropdownMenu modal={false}>

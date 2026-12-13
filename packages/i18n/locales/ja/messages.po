@@ -8549,6 +8549,9 @@ msgstr "空のコマンド"
 msgid "Empty project"
 msgstr "空のプロジェクト"
 
+msgid "Empty this side"
+msgstr "この側を空にする"
+
 msgid "Emulator"
 msgstr "エミュレータ"
 
@@ -14428,6 +14431,9 @@ msgstr "完了したものはまだありません。"
 msgid "Nothing here yet."
 msgstr "まだ何もありません。"
 
+msgid "Nothing here yet. Pick a workspace above."
+msgstr "まだ何もありません。上から選んでください。"
+
 msgid "Nothing here."
 msgstr "何もありません。"
 
@@ -16138,6 +16144,9 @@ msgstr "サウンドを選ぶか、独自の音声を追加してください。
 
 msgid "Pick a theme or follow your system appearance. Browse the <0>marketplace<1/></0> or <2>docs<3/></2>."
 msgstr "テーマを選ぶか、システムの外観に従います。<0>マーケットプレイス<1/></0>や<2>ドキュメント<3/></2>をご覧ください。"
+
+msgid "Pick a workspace"
+msgstr "ワークスペースを選ぶ"
 
 msgid "Pick an environment"
 msgstr "環境を選択"
@@ -17987,6 +17996,9 @@ msgstr "今すぐリセット"
 
 msgid "Resizable"
 msgstr "Resizable"
+
+msgid "Resize sides"
+msgstr "幅を変える"
 
 msgid "Resize to {suggestedName}"
 msgstr "{suggestedName} に変更"
@@ -21606,6 +21618,9 @@ msgstr "そのプラグインソースは存在しません"
 msgid "That run is missed and isn't retried. Use Run now to start it later."
 msgstr "その実行はスキップされ、再試行されません。あとで「今すぐ実行」で開始できます。"
 
+msgid "That workspace is not on this device."
+msgstr "このワークスペースはこの端末にありません。"
+
 msgid "The 2026 bet"
 msgstr "2026年の賭け"
 
@@ -23087,6 +23102,9 @@ msgstr "チュートリアル"
 
 msgid "Two Hands"
 msgstr "両手"
+
+msgid "Two workspaces, each with its own tabs."
+msgstr "2つのワークスペースを、それぞれのタブのまま"
 
 msgid "Type"
 msgstr "型"

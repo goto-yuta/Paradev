@@ -127,7 +127,7 @@ const defaultRightPaneAreaWidth = (containerWidth: number) =>
 	Math.round(containerWidth * 0.4);
 const defaultRightSidebarWidth = () => 340;
 
-interface WorkspaceSearch {
+export interface WorkspaceSearch {
 	sessionId?: string;
 	terminalId?: string;
 	focusRequestId?: string;
@@ -198,31 +198,14 @@ function WorkspacePage() {
 		);
 	}
 
-	return <WorkspaceContent />;
+	return <WorkspaceRouteContent />;
 }
 
-function WorkspaceContent() {
-	const {
-		sessionId,
-		terminalId,
-		focusRequestId,
-		subagentTerminalId,
-		subagentId,
-		subagentAgentId,
-		subagentType,
-		openUrl,
-		openUrlTarget,
-		openUrlRequestId,
-	} = Route.useSearch();
-	const { workspace } = useWorkspace();
-	const workspaceId = workspace.id;
+/** The route's own view: deep links and the window's tab bar belong to it. */
+function WorkspaceRouteContent() {
+	const search = Route.useSearch();
 	const navigate = Route.useNavigate();
 	const titleBarMainSlot = useTitleBarMainSlot();
-	const isParadevShell = useParadevShell();
-	useBareContentCard();
-	const isWorkspaceSidebarCollapsed = useWorkspaceSidebarStore((s) =>
-		s.isCollapsed(),
-	);
 	const consumeSearch = useCallback<ConsumeSearch>(
 		(keys) => {
 			void navigate({
@@ -236,7 +219,58 @@ function WorkspaceContent() {
 		},
 		[navigate],
 	);
+	return (
+		<WorkspaceView
+			search={search}
+			consumeSearch={consumeSearch}
+			titleBarSlot={titleBarMainSlot}
+			isWindowView
+		/>
+	);
+}
 
+export interface WorkspaceViewProps {
+	/** Deep-link params. A tile has none of its own: pass `NO_WORKSPACE_SEARCH`. */
+	search: WorkspaceSearch;
+	consumeSearch: ConsumeSearch;
+	/**
+	 * The window's shared tab bar, from `useTitleBarMainSlot`. `undefined`
+	 * keeps the tabs inside the view, which is what a tile needs — several
+	 * views cannot share one strip.
+	 */
+	titleBarSlot: HTMLElement | null | undefined;
+	/** False in a tile: it is not the window, so it draws no window chrome. */
+	isWindowView: boolean;
+}
+
+/** Deep links belong to the route; a tile starts with none. */
+export const NO_WORKSPACE_SEARCH: WorkspaceSearch = {};
+
+export function WorkspaceView({
+	search,
+	consumeSearch,
+	titleBarSlot,
+	isWindowView,
+}: WorkspaceViewProps) {
+	const {
+		sessionId,
+		terminalId,
+		focusRequestId,
+		subagentTerminalId,
+		subagentId,
+		subagentAgentId,
+		subagentType,
+		openUrl,
+		openUrlTarget,
+		openUrlRequestId,
+	} = search;
+	const { workspace } = useWorkspace();
+	const workspaceId = workspace.id;
+	const isParadevShell = useParadevShell();
+	useBareContentCard(isWindowView);
+	const isWorkspaceSidebarCollapsed = useWorkspaceSidebarStore((s) =>
+		s.isCollapsed(),
+	);
 	const {
 		preferences: userPreferences,
 		setRightSidebarWidth,
@@ -759,7 +793,7 @@ function WorkspaceContent() {
 								{
 									<Workspace<PaneViewerData>
 										key={workspaceId}
-										{...titleBarTabBarProps(titleBarMainSlot, {
+										{...titleBarTabBarProps(titleBarSlot, {
 											paneArea: "center",
 											inert: rightPaneMode === "expanded",
 										})}
@@ -813,7 +847,9 @@ function WorkspaceContent() {
 										renderPaneAside={() => (
 											<ActivityPanelAside workspaceId={workspaceId} />
 										)}
-										renderTabBarLeading={() => <WindowChrome />}
+										renderTabBarLeading={
+											isWindowView ? () => <WindowChrome /> : undefined
+										}
 										renderTabBarTrailing={() => (
 											<div
 												className={cn(
@@ -849,7 +885,9 @@ function WorkspaceContent() {
 															isOpen={sidebarOpen}
 															onToggle={toggleRightSidebar}
 														/>
-														{!isMac && !sidebarOpen && <WindowControlsInset />}
+														{isWindowView && !isMac && !sidebarOpen && (
+															<WindowControlsInset />
+														)}
 													</>
 												)}
 											</div>

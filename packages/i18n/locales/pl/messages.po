@@ -8549,6 +8549,9 @@ msgstr "Puste polecenie"
 msgid "Empty project"
 msgstr "Pusty projekt"
 
+msgid "Empty this side"
+msgstr "Opróżnij tę stronę"
+
 msgid "Emulator"
 msgstr "Emulator"
 
@@ -14428,6 +14431,9 @@ msgstr "Nic jeszcze nie ukończono."
 msgid "Nothing here yet."
 msgstr "Jeszcze nic tu nie ma."
 
+msgid "Nothing here yet. Pick a workspace above."
+msgstr "Jeszcze nic tu nie ma. Wybierz coś powyżej."
+
 msgid "Nothing here."
 msgstr "Nic tu nie ma."
 
@@ -16138,6 +16144,9 @@ msgstr "Wybierz dźwięk albo dodaj własny. Obsługiwane formaty własnych plik
 
 msgid "Pick a theme or follow your system appearance. Browse the <0>marketplace<1/></0> or <2>docs<3/></2>."
 msgstr "Wybierz motyw lub podążaj za wyglądem systemu. Przejrzyj <0>marketplace<1/></0> albo <2>dokumentację<3/></2>."
+
+msgid "Pick a workspace"
+msgstr "Wybierz workspace"
 
 msgid "Pick an environment"
 msgstr "Wybierz środowisko"
@@ -17987,6 +17996,9 @@ msgstr "Resetuje się teraz"
 
 msgid "Resizable"
 msgstr "Resizable"
+
+msgid "Resize sides"
+msgstr "Zmień szerokość"
 
 msgid "Resize to {suggestedName}"
 msgstr "Zmień na {suggestedName}"
@@ -21606,6 +21618,9 @@ msgstr "To źródło wtyczek nie istnieje"
 msgid "That run is missed and isn't retried. Use Run now to start it later."
 msgstr "To uruchomienie przepada i nie jest ponawiane. Użyj Uruchom teraz, aby uruchomić je później."
 
+msgid "That workspace is not on this device."
+msgstr "Tego workspace'a nie ma na tym urządzeniu."
+
 msgid "The 2026 bet"
 msgstr "Zakład na 2026"
 
@@ -23087,6 +23102,9 @@ msgstr "Poradnik"
 
 msgid "Two Hands"
 msgstr "Dwie ręce"
+
+msgid "Two workspaces, each with its own tabs."
+msgstr "Dwa workspace'y, każdy z własnymi kartami."
 
 msgid "Type"
 msgstr "Typ"

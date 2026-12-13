@@ -8549,6 +8549,9 @@ msgstr "空命令"
 msgid "Empty project"
 msgstr "空项目"
 
+msgid "Empty this side"
+msgstr "清空这一侧"
+
 msgid "Emulator"
 msgstr "模拟器"
 
@@ -14428,6 +14431,9 @@ msgstr "暂无已完成的任务。"
 msgid "Nothing here yet."
 msgstr "这里还没有内容。"
 
+msgid "Nothing here yet. Pick a workspace above."
+msgstr "这里还什么都没有。在上面选一个。"
+
 msgid "Nothing here."
 msgstr "这里没有内容。"
 
@@ -16138,6 +16144,9 @@ msgstr "选择一个声音或添加自己的。自定义音频支持.mp3、.wav�
 
 msgid "Pick a theme or follow your system appearance. Browse the <0>marketplace<1/></0> or <2>docs<3/></2>."
 msgstr "选择一个主题，或跟随系统外观。浏览<0>市场<1/></0>或<2>文档<3/></2>。"
+
+msgid "Pick a workspace"
+msgstr "选一个工作区"
 
 msgid "Pick an environment"
 msgstr "选择环境"
@@ -17987,6 +17996,9 @@ msgstr "即将重置"
 
 msgid "Resizable"
 msgstr "可调整大小"
+
+msgid "Resize sides"
+msgstr "改变宽度"
 
 msgid "Resize to {suggestedName}"
 msgstr "调整为 {suggestedName}"
@@ -21606,6 +21618,9 @@ msgstr "该插件来源不存在"
 msgid "That run is missed and isn't retried. Use Run now to start it later."
 msgstr "这次运行会被错过，且不会重试。之后可用“立即运行”启动它。"
 
+msgid "That workspace is not on this device."
+msgstr "这个工作区不在这台设备上。"
+
 msgid "The 2026 bet"
 msgstr "2026年的赌注"
 
@@ -23087,6 +23102,9 @@ msgstr "教程"
 
 msgid "Two Hands"
 msgstr "双手齐开"
+
+msgid "Two workspaces, each with its own tabs."
+msgstr "两个工作区，各自保留自己的标签页"
 
 msgid "Type"
 msgstr "类型"

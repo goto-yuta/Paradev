@@ -8549,6 +8549,9 @@ msgstr "Lệnh trống"
 msgid "Empty project"
 msgstr "Dự án trống"
 
+msgid "Empty this side"
+msgstr "Dọn trống bên này"
+
 msgid "Emulator"
 msgstr "Trình giả lập"
 
@@ -14428,6 +14431,9 @@ msgstr "Chưa có gì hoàn thành."
 msgid "Nothing here yet."
 msgstr "Chưa có gì ở đây."
 
+msgid "Nothing here yet. Pick a workspace above."
+msgstr "Chưa có gì ở đây. Chọn một cái ở trên."
+
 msgid "Nothing here."
 msgstr "Không có gì ở đây."
 
@@ -16138,6 +16144,9 @@ msgstr "Chọn một âm thanh hoặc thêm âm thanh riêng. Âm thanh riêng h
 
 msgid "Pick a theme or follow your system appearance. Browse the <0>marketplace<1/></0> or <2>docs<3/></2>."
 msgstr "Chọn một theme hoặc theo giao diện hệ thống. Xem <0>marketplace<1/></0> hoặc <2>tài liệu<3/></2>."
+
+msgid "Pick a workspace"
+msgstr "Chọn một workspace"
 
 msgid "Pick an environment"
 msgstr "Chọn một môi trường"
@@ -17987,6 +17996,9 @@ msgstr "Đặt lại ngay bây giờ"
 
 msgid "Resizable"
 msgstr "Resizable"
+
+msgid "Resize sides"
+msgstr "Đổi chiều rộng"
 
 msgid "Resize to {suggestedName}"
 msgstr "Đổi sang {suggestedName}"
@@ -21606,6 +21618,9 @@ msgstr "Nguồn plugin đó không tồn tại"
 msgid "That run is missed and isn't retried. Use Run now to start it later."
 msgstr "Lượt chạy đó bị bỏ lỡ và không được thử lại. Dùng Chạy ngay để chạy nó sau."
 
+msgid "That workspace is not on this device."
+msgstr "Workspace đó không có trên máy này."
+
 msgid "The 2026 bet"
 msgstr "Canh bạc 2026"
 
@@ -23087,6 +23102,9 @@ msgstr "Hướng dẫn"
 
 msgid "Two Hands"
 msgstr "Hai tay"
+
+msgid "Two workspaces, each with its own tabs."
+msgstr "Hai workspace, mỗi cái giữ tab của mình."
 
 msgid "Type"
 msgstr "Kiểu"

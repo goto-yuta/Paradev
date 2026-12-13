@@ -8549,6 +8549,9 @@ msgstr "Пустая команда"
 msgid "Empty project"
 msgstr "Пустой проект"
 
+msgid "Empty this side"
+msgstr "Очистить эту сторону"
+
 msgid "Emulator"
 msgstr "Эмулятор"
 
@@ -14428,6 +14431,9 @@ msgstr "Пока ничего не завершено."
 msgid "Nothing here yet."
 msgstr "Здесь пока пусто."
 
+msgid "Nothing here yet. Pick a workspace above."
+msgstr "Здесь пока ничего нет. Выберите сверху."
+
 msgid "Nothing here."
 msgstr "Здесь пусто."
 
@@ -16138,6 +16144,9 @@ msgstr "Выберите звук или добавьте свой. Поддер
 
 msgid "Pick a theme or follow your system appearance. Browse the <0>marketplace<1/></0> or <2>docs<3/></2>."
 msgstr "Выберите тему или следуйте оформлению системы. Загляните в <0>маркетплейс<1/></0> или <2>документацию<3/></2>."
+
+msgid "Pick a workspace"
+msgstr "Выбрать рабочее пространство"
 
 msgid "Pick an environment"
 msgstr "Выберите среду"
@@ -17987,6 +17996,9 @@ msgstr "Сброс сейчас"
 
 msgid "Resizable"
 msgstr "Изменяемый размер"
+
+msgid "Resize sides"
+msgstr "Изменить ширину"
 
 msgid "Resize to {suggestedName}"
 msgstr "Перейти на {suggestedName}"
@@ -21606,6 +21618,9 @@ msgstr "Такого источника плагинов не существуе
 msgid "That run is missed and isn't retried. Use Run now to start it later."
 msgstr "Этот запуск пропускается и не повторяется. Запустите его позже кнопкой «Запустить сейчас»."
 
+msgid "That workspace is not on this device."
+msgstr "Этого рабочего пространства нет на этом устройстве."
+
 msgid "The 2026 bet"
 msgstr "Ставка на 2026"
 
@@ -23087,6 +23102,9 @@ msgstr "Руководство"
 
 msgid "Two Hands"
 msgstr "Две руки"
+
+msgid "Two workspaces, each with its own tabs."
+msgstr "Два рабочих пространства, у каждого свои вкладки."
 
 msgid "Type"
 msgstr "Тип"

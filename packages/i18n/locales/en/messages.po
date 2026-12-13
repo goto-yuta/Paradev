@@ -8549,6 +8549,9 @@ msgstr "Empty command"
 msgid "Empty project"
 msgstr "Empty project"
 
+msgid "Empty this side"
+msgstr "Empty this side"
+
 msgid "Emulator"
 msgstr "Emulator"
 
@@ -14428,6 +14431,9 @@ msgstr "Nothing finished yet."
 msgid "Nothing here yet."
 msgstr "Nothing here yet."
 
+msgid "Nothing here yet. Pick a workspace above."
+msgstr "Nothing here yet. Pick a workspace above."
+
 msgid "Nothing here."
 msgstr "Nothing here."
 
@@ -16138,6 +16144,9 @@ msgstr "Pick a sound or add your own. Custom audio supports .mp3, .wav, and .ogg
 
 msgid "Pick a theme or follow your system appearance. Browse the <0>marketplace<1/></0> or <2>docs<3/></2>."
 msgstr "Pick a theme or follow your system appearance. Browse the <0>marketplace<1/></0> or <2>docs<3/></2>."
+
+msgid "Pick a workspace"
+msgstr "Pick a workspace"
 
 msgid "Pick an environment"
 msgstr "Pick an environment"
@@ -17987,6 +17996,9 @@ msgstr "Resets now"
 
 msgid "Resizable"
 msgstr "Resizable"
+
+msgid "Resize sides"
+msgstr "Resize sides"
 
 msgid "Resize to {suggestedName}"
 msgstr "Resize to {suggestedName}"
@@ -21606,6 +21618,9 @@ msgstr "That plugin source does not exist"
 msgid "That run is missed and isn't retried. Use Run now to start it later."
 msgstr "That run is missed and isn't retried. Use Run now to start it later."
 
+msgid "That workspace is not on this device."
+msgstr "That workspace is not on this device."
+
 msgid "The 2026 bet"
 msgstr "The 2026 bet"
 
@@ -23087,6 +23102,9 @@ msgstr "Tutorial"
 
 msgid "Two Hands"
 msgstr "Two Hands"
+
+msgid "Two workspaces, each with its own tabs."
+msgstr "Two workspaces, each with its own tabs."
 
 msgid "Type"
 msgstr "Type"

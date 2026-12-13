@@ -8549,6 +8549,9 @@ msgstr "Perintah kosong"
 msgid "Empty project"
 msgstr "Proyek kosong"
 
+msgid "Empty this side"
+msgstr "Kosongkan sisi ini"
+
 msgid "Emulator"
 msgstr "Emulator"
 
@@ -14428,6 +14431,9 @@ msgstr "Belum ada yang selesai."
 msgid "Nothing here yet."
 msgstr "Belum ada apa-apa di sini."
 
+msgid "Nothing here yet. Pick a workspace above."
+msgstr "Belum ada apa-apa di sini. Pilih satu di atas."
+
 msgid "Nothing here."
 msgstr "Tidak ada apa-apa di sini."
 
@@ -16138,6 +16144,9 @@ msgstr "Pilih suara atau tambahkan milik Anda sendiri. Audio kustom mendukung .m
 
 msgid "Pick a theme or follow your system appearance. Browse the <0>marketplace<1/></0> or <2>docs<3/></2>."
 msgstr "Pilih tema atau ikuti tampilan sistem Anda. Jelajahi <0>marketplace<1/></0> atau <2>dokumentasi<3/></2>."
+
+msgid "Pick a workspace"
+msgstr "Pilih workspace"
 
 msgid "Pick an environment"
 msgstr "Pilih lingkungan"
@@ -17987,6 +17996,9 @@ msgstr "Reset sekarang"
 
 msgid "Resizable"
 msgstr "Resizable"
+
+msgid "Resize sides"
+msgstr "Ubah lebar"
 
 msgid "Resize to {suggestedName}"
 msgstr "Ubah ke {suggestedName}"
@@ -21606,6 +21618,9 @@ msgstr "Sumber plugin itu tidak ada"
 msgid "That run is missed and isn't retried. Use Run now to start it later."
 msgstr "Run itu terlewat dan tidak diulang. Gunakan Jalankan sekarang untuk memulainya nanti."
 
+msgid "That workspace is not on this device."
+msgstr "Workspace itu tidak ada di perangkat ini."
+
 msgid "The 2026 bet"
 msgstr "Taruhan 2026"
 
@@ -23087,6 +23102,9 @@ msgstr "Tutorial"
 
 msgid "Two Hands"
 msgstr "Dua tangan"
+
+msgid "Two workspaces, each with its own tabs."
+msgstr "Dua workspace, masing-masing dengan tabnya sendiri."
 
 msgid "Type"
 msgstr "Tipe"

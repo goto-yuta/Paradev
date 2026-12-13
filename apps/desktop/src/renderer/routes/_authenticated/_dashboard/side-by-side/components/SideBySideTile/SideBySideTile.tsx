@@ -1,0 +1,143 @@
+import { Trans, useLingui } from "@lingui/react/macro";
+import { Button } from "@superset/ui/button";
+import {
+	DropdownMenu,
+	DropdownMenuContent,
+	DropdownMenuItem,
+	DropdownMenuTrigger,
+} from "@superset/ui/dropdown-menu";
+import { useMemo } from "react";
+import { LuChevronDown, LuX } from "react-icons/lu";
+import { WorkspaceProjectIcon } from "renderer/routes/_authenticated/_dashboard/workspaces/components/WorkspaceProjectIcon";
+import type { AccessibleV2Workspace } from "renderer/routes/_authenticated/_dashboard/workspaces/hooks/useAccessibleWorkspaces";
+import { useHostWorkspaces } from "renderer/routes/_authenticated/providers/HostWorkspacesProvider";
+import {
+	NO_WORKSPACE_SEARCH,
+	WorkspaceView,
+} from "../../../workspace/$workspaceId/page";
+import { WorkspaceProvider } from "../../../workspace/providers/WorkspaceProvider";
+
+interface SideBySideTileProps {
+	workspaceId: string | null;
+	/** Everything that can be put in this tile, newest first. */
+	choices: readonly AccessibleV2Workspace[];
+	onPick: (workspaceId: string) => void;
+	onClear: () => void;
+}
+
+const noop = () => {};
+
+/**
+ * One side of the side-by-side screen: a strip saying which workspace this
+ * is, and under it the ordinary workspace view. The view draws its own tab
+ * bar here rather than the window's, so each tile keeps its own tabs — which
+ * is the whole point of the screen.
+ */
+export function SideBySideTile({
+	workspaceId,
+	choices,
+	onPick,
+	onClear,
+}: SideBySideTileProps) {
+	const { t } = useLingui();
+	const { workspaces: hostWorkspaces } = useHostWorkspaces();
+	const workspace = useMemo(
+		() =>
+			workspaceId === null
+				? null
+				: (hostWorkspaces.find((candidate) => candidate.id === workspaceId) ??
+					null),
+		[hostWorkspaces, workspaceId],
+	);
+	const row = choices.find((candidate) => candidate.id === workspaceId) ?? null;
+
+	const picker = (trigger: React.ReactNode) => (
+		<DropdownMenu modal={false}>
+			<DropdownMenuTrigger asChild>{trigger}</DropdownMenuTrigger>
+			<DropdownMenuContent
+				align="start"
+				className="max-h-[60vh] min-w-[18rem] overflow-y-auto"
+			>
+				{choices.map((candidate) => (
+					<DropdownMenuItem
+						key={candidate.id}
+						onSelect={() => onPick(candidate.id)}
+					>
+						<WorkspaceProjectIcon
+							projectName={candidate.projectName ?? candidate.name}
+							iconUrl={candidate.projectIconUrl}
+							size="sm"
+						/>
+						<span className="text-muted-foreground text-xs">
+							{candidate.projectName}
+						</span>
+						<span className="font-medium">{candidate.name}</span>
+					</DropdownMenuItem>
+				))}
+			</DropdownMenuContent>
+		</DropdownMenu>
+	);
+
+	return (
+		<section className="flex h-full min-h-0 min-w-0 flex-col">
+			<div className="flex h-8 shrink-0 items-center gap-2 border-border border-b px-2.5">
+				{picker(
+					<Button
+						type="button"
+						size="sm"
+						variant="ghost"
+						className="h-6 min-w-0 gap-1.5 px-1.5"
+					>
+						{row !== null && (
+							<WorkspaceProjectIcon
+								projectName={row.projectName ?? row.name}
+								iconUrl={row.projectIconUrl}
+								size="sm"
+							/>
+						)}
+						<span className="truncate text-muted-foreground text-xs">
+							{row?.projectName}
+						</span>
+						<span className="truncate font-medium text-sm">
+							{row?.name ?? t({ message: "Pick a workspace" })}
+						</span>
+						<LuChevronDown aria-hidden="true" />
+					</Button>,
+				)}
+				<span className="grow" />
+				{workspaceId !== null && (
+					<Button
+						type="button"
+						size="icon-sm"
+						variant="ghost"
+						aria-label={t({ message: "Empty this side" })}
+						onClick={onClear}
+					>
+						<LuX aria-hidden="true" />
+					</Button>
+				)}
+			</div>
+
+			<div className="relative flex min-h-0 min-w-0 flex-1">
+				{workspace === null ? (
+					<div className="flex flex-1 items-center justify-center p-6 text-center text-muted-foreground text-sm">
+						{workspaceId === null ? (
+							<Trans>Nothing here yet. Pick a workspace above.</Trans>
+						) : (
+							<Trans>That workspace is not on this device.</Trans>
+						)}
+					</div>
+				) : (
+					<WorkspaceProvider key={workspace.id} workspace={workspace}>
+						<WorkspaceView
+							search={NO_WORKSPACE_SEARCH}
+							consumeSearch={noop}
+							titleBarSlot={undefined}
+							isWindowView={false}
+						/>
+					</WorkspaceProvider>
+				)}
+			</div>
+		</section>
+	);
+}

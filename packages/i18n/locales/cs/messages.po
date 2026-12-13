@@ -8549,6 +8549,9 @@ msgstr "Prázdný příkaz"
 msgid "Empty project"
 msgstr "Prázdný projekt"
 
+msgid "Empty this side"
+msgstr "Vyprázdnit tuto stranu"
+
 msgid "Emulator"
 msgstr "Emulátor"
 
@@ -14428,6 +14431,9 @@ msgstr "Zatím nic dokončeného."
 msgid "Nothing here yet."
 msgstr "Zatím tu nic není."
 
+msgid "Nothing here yet. Pick a workspace above."
+msgstr "Zatím tu nic není. Vyber něco nahoře."
+
 msgid "Nothing here."
 msgstr "Nic tu není."
 
@@ -16138,6 +16144,9 @@ msgstr "Vyberte zvuk nebo přidejte vlastní. Vlastní zvuk podporuje .mp3, .wav
 
 msgid "Pick a theme or follow your system appearance. Browse the <0>marketplace<1/></0> or <2>docs<3/></2>."
 msgstr "Vyberte motiv nebo se řiďte vzhledem systému. Prohlédněte si <0>marketplace<1/></0> nebo <2>dokumentaci<3/></2>."
+
+msgid "Pick a workspace"
+msgstr "Vyber workspace"
 
 msgid "Pick an environment"
 msgstr "Vyberte prostředí"
@@ -17987,6 +17996,9 @@ msgstr "Resetuje se teď"
 
 msgid "Resizable"
 msgstr "Resizable"
+
+msgid "Resize sides"
+msgstr "Změnit šířku"
 
 msgid "Resize to {suggestedName}"
 msgstr "Změnit na {suggestedName}"
@@ -21606,6 +21618,9 @@ msgstr "Tento zdroj pluginů neexistuje"
 msgid "That run is missed and isn't retried. Use Run now to start it later."
 msgstr "Tento běh se vynechá a neopakuje se. Později ho spustíte tlačítkem Spustit teď."
 
+msgid "That workspace is not on this device."
+msgstr "Tento workspace na tomto zařízení není."
+
 msgid "The 2026 bet"
 msgstr "Sázka na rok 2026"
 
@@ -23087,6 +23102,9 @@ msgstr "Návod"
 
 msgid "Two Hands"
 msgstr "Obě ruce"
+
+msgid "Two workspaces, each with its own tabs."
+msgstr "Dva workspacy, každý s vlastními kartami."
 
 msgid "Type"
 msgstr "Typ"

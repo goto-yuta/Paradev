@@ -8549,6 +8549,9 @@ msgstr "Leerer Befehl"
 msgid "Empty project"
 msgstr "Leeres Projekt"
 
+msgid "Empty this side"
+msgstr "Diese Seite leeren"
+
 msgid "Emulator"
 msgstr "Emulator"
 
@@ -14428,6 +14431,9 @@ msgstr "Noch nichts erledigt."
 msgid "Nothing here yet."
 msgstr "Hier ist noch nichts."
 
+msgid "Nothing here yet. Pick a workspace above."
+msgstr "Hier ist noch nichts. Wähle oben eine aus."
+
 msgid "Nothing here."
 msgstr "Hier ist nichts."
 
@@ -16138,6 +16144,9 @@ msgstr "Wähle einen Ton oder füge einen eigenen hinzu. Eigenes Audio unterstü
 
 msgid "Pick a theme or follow your system appearance. Browse the <0>marketplace<1/></0> or <2>docs<3/></2>."
 msgstr "Wähle ein Theme oder folge dem Erscheinungsbild deines Systems. Stöbere im <0>Marketplace<1/></0> oder in der <2>Doku<3/></2>."
+
+msgid "Pick a workspace"
+msgstr "Workspace wählen"
 
 msgid "Pick an environment"
 msgstr "Umgebung auswählen"
@@ -17987,6 +17996,9 @@ msgstr "Wird jetzt zurückgesetzt"
 
 msgid "Resizable"
 msgstr "Resizable"
+
+msgid "Resize sides"
+msgstr "Breite ändern"
 
 msgid "Resize to {suggestedName}"
 msgstr "Auf {suggestedName} ändern"
@@ -21606,6 +21618,9 @@ msgstr "Diese Plugin-Quelle existiert nicht"
 msgid "That run is missed and isn't retried. Use Run now to start it later."
 msgstr "Diese Ausführung fällt aus und wird nicht wiederholt. Starte sie später mit Jetzt ausführen."
 
+msgid "That workspace is not on this device."
+msgstr "Dieser Workspace liegt nicht auf diesem Gerät."
+
 msgid "The 2026 bet"
 msgstr "Die Wette für 2026"
 
@@ -23087,6 +23102,9 @@ msgstr "Tutorial"
 
 msgid "Two Hands"
 msgstr "Beidhändig"
+
+msgid "Two workspaces, each with its own tabs."
+msgstr "Zwei Workspaces, jeder mit eigenen Tabs."
 
 msgid "Type"
 msgstr "Typ"

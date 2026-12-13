@@ -8549,6 +8549,9 @@ msgstr "Boş komut"
 msgid "Empty project"
 msgstr "Boş proje"
 
+msgid "Empty this side"
+msgstr "Bu tarafı boşalt"
+
 msgid "Emulator"
 msgstr "Emülatör"
 
@@ -14428,6 +14431,9 @@ msgstr "Henüz biten bir şey yok."
 msgid "Nothing here yet."
 msgstr "Burada henüz bir şey yok."
 
+msgid "Nothing here yet. Pick a workspace above."
+msgstr "Burada henüz bir şey yok. Yukarıdan birini seç."
+
 msgid "Nothing here."
 msgstr "Burada bir şey yok."
 
@@ -16138,6 +16144,9 @@ msgstr "Bir ses seçin veya kendinizinkini ekleyin. Özel ses .mp3, .wav ve .ogg
 
 msgid "Pick a theme or follow your system appearance. Browse the <0>marketplace<1/></0> or <2>docs<3/></2>."
 msgstr "Bir tema seçin veya sistem görünümünüzü izleyin. <0>Pazar yerine<1/></0> veya <2>belgelere<3/></2> göz atın."
+
+msgid "Pick a workspace"
+msgstr "Bir çalışma alanı seç"
 
 msgid "Pick an environment"
 msgstr "Bir ortam seçin"
@@ -17987,6 +17996,9 @@ msgstr "Şimdi sıfırlanıyor"
 
 msgid "Resizable"
 msgstr "Yeniden boyutlandırılabilir"
+
+msgid "Resize sides"
+msgstr "Genişliği değiştir"
 
 msgid "Resize to {suggestedName}"
 msgstr "{suggestedName} boyutuna geç"
@@ -21606,6 +21618,9 @@ msgstr "Bu eklenti kaynağı yok"
 msgid "That run is missed and isn't retried. Use Run now to start it later."
 msgstr "O çalıştırma kaçırılır ve yeniden denenmez. Daha sonra başlatmak için Şimdi çalıştır'ı kullanın."
 
+msgid "That workspace is not on this device."
+msgstr "O çalışma alanı bu cihazda değil."
+
 msgid "The 2026 bet"
 msgstr "2026 bahsi"
 
@@ -23087,6 +23102,9 @@ msgstr "Eğitim"
 
 msgid "Two Hands"
 msgstr "İki el"
+
+msgid "Two workspaces, each with its own tabs."
+msgstr "İki çalışma alanı, her biri kendi sekmeleriyle."
 
 msgid "Type"
 msgstr "Tür"

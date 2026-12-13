@@ -8549,6 +8549,9 @@ msgstr "Leeg commando"
 msgid "Empty project"
 msgstr "Leeg project"
 
+msgid "Empty this side"
+msgstr "Deze kant leegmaken"
+
 msgid "Emulator"
 msgstr "Emulator"
 
@@ -14428,6 +14431,9 @@ msgstr "Nog niets afgerond."
 msgid "Nothing here yet."
 msgstr "Hier is nog niets."
 
+msgid "Nothing here yet. Pick a workspace above."
+msgstr "Hier is nog niets. Kies er hierboven een."
+
 msgid "Nothing here."
 msgstr "Hier is niets."
 
@@ -16138,6 +16144,9 @@ msgstr "Kies een geluid of voeg je eigen toe. Eigen audio ondersteunt .mp3, .wav
 
 msgid "Pick a theme or follow your system appearance. Browse the <0>marketplace<1/></0> or <2>docs<3/></2>."
 msgstr "Kies een thema of volg het uiterlijk van je systeem. Bekijk de <0>marketplace<1/></0> of de <2>docs<3/></2>."
+
+msgid "Pick a workspace"
+msgstr "Kies een workspace"
 
 msgid "Pick an environment"
 msgstr "Kies een omgeving"
@@ -17987,6 +17996,9 @@ msgstr "Reset nu"
 
 msgid "Resizable"
 msgstr "Resizable"
+
+msgid "Resize sides"
+msgstr "Breedte aanpassen"
 
 msgid "Resize to {suggestedName}"
 msgstr "Wijzigen naar {suggestedName}"
@@ -21606,6 +21618,9 @@ msgstr "Die pluginbron bestaat niet"
 msgid "That run is missed and isn't retried. Use Run now to start it later."
 msgstr "Die run wordt gemist en niet opnieuw geprobeerd. Gebruik Nu uitvoeren om hem later te starten."
 
+msgid "That workspace is not on this device."
+msgstr "Die workspace staat niet op dit apparaat."
+
 msgid "The 2026 bet"
 msgstr "De weddenschap voor 2026"
 
@@ -23087,6 +23102,9 @@ msgstr "Tutorial"
 
 msgid "Two Hands"
 msgstr "Twee handen"
+
+msgid "Two workspaces, each with its own tabs."
+msgstr "Twee workspaces, elk met eigen tabbladen."
 
 msgid "Type"
 msgstr "Type"
