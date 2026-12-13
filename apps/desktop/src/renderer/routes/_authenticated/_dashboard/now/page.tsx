@@ -2,17 +2,29 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { errorMessage } from "@superset/i18n/errors";
 import { sanitizePromptForPty } from "@superset/shared/agent-prompt-launch";
 import { Button } from "@superset/ui/button";
+import {
+	DropdownMenu,
+	DropdownMenuContent,
+	DropdownMenuItem,
+	DropdownMenuTrigger,
+} from "@superset/ui/dropdown-menu";
 import { toast } from "@superset/ui/sonner";
 import { cn } from "@superset/ui/utils";
 import { useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useCallback, useMemo, useState } from "react";
+import { LuPlus } from "react-icons/lu";
 import { resolveProjectIconUrl } from "renderer/hooks/host-projects/resolveProjectIconUrl";
 import { useHostProjects } from "renderer/hooks/host-projects/useHostProjects";
 import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
 import { navigateToWorkspace } from "renderer/routes/_authenticated/_dashboard/utils/workspace-navigation";
 import { useAccessibleWorkspaces } from "renderer/routes/_authenticated/_dashboard/workspaces/hooks/useAccessibleWorkspaces";
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
+import {
+	useOpenEmptyProjectModal,
+	useOpenNewProjectModal,
+	useOpenTemplateGalleryModal,
+} from "renderer/stores/add-repository-modal";
 import { useNewWorkspaceDraftStore } from "renderer/stores/new-workspace-draft";
 import { NowRow } from "./components/NowRow";
 import { NowStartLine } from "./components/NowStartLine";
@@ -169,6 +181,13 @@ function NowPage() {
 		[addingRepoPath, makeProject],
 	);
 
+	// Making a project is rare enough to live behind one button, and the three
+	// ways in are the app's own modals — mounted by the dashboard layout, so
+	// this only has to ask for them.
+	const openEmptyProject = useOpenEmptyProjectModal();
+	const openClonedProject = useOpenNewProjectModal();
+	const openTemplateGallery = useOpenTemplateGalleryModal();
+
 	const updateDraft = useNewWorkspaceDraftStore((store) => store.updateDraft);
 	const selectProject = useNewWorkspaceDraftStore(
 		(store) => store.selectProject,
@@ -270,6 +289,25 @@ function NowPage() {
 						<Trans>Everything else</Trans>
 					</Link>
 				</Button>
+				<DropdownMenu modal={false}>
+					<DropdownMenuTrigger asChild>
+						<Button size="sm" variant="outline">
+							<LuPlus aria-hidden="true" />
+							<Trans>New project</Trans>
+						</Button>
+					</DropdownMenuTrigger>
+					<DropdownMenuContent align="end" className="min-w-[14rem]">
+						<DropdownMenuItem onSelect={() => void openEmptyProject()}>
+							<Trans>Empty project</Trans>
+						</DropdownMenuItem>
+						<DropdownMenuItem onSelect={() => void openClonedProject()}>
+							<Trans>Clone a repository</Trans>
+						</DropdownMenuItem>
+						<DropdownMenuItem onSelect={() => void openTemplateGallery()}>
+							<Trans>From a template</Trans>
+						</DropdownMenuItem>
+					</DropdownMenuContent>
+				</DropdownMenu>
 				<Button asChild size="sm">
 					<Link to="/new-workspace">
 						<Trans>New workspace</Trans>
@@ -290,6 +328,7 @@ function NowPage() {
 					onChange={setSentence}
 					onPickProject={setPickedId}
 					onAddRepo={(repo) => void addRepo(repo)}
+					onNewProject={() => void openEmptyProject()}
 					onStart={() => void start()}
 				/>
 

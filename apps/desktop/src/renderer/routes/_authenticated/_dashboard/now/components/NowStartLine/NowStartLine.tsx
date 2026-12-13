@@ -10,7 +10,7 @@ import {
 } from "@superset/ui/dropdown-menu";
 import { Input } from "@superset/ui/input";
 import { Spinner } from "@superset/ui/spinner";
-import { LuChevronDown } from "react-icons/lu";
+import { LuChevronDown, LuPlus } from "react-icons/lu";
 import { WorkspaceProjectIcon } from "renderer/routes/_authenticated/_dashboard/workspaces/components/WorkspaceProjectIcon";
 import {
 	type LocalRepository,
@@ -40,6 +40,7 @@ interface NowStartLineProps {
 	onChange: (value: string) => void;
 	onPickProject: (projectId: string) => void;
 	onAddRepo: (repo: LocalRepository) => void;
+	onNewProject: () => void;
 	onStart: () => void;
 }
 
@@ -61,6 +62,7 @@ export function NowStartLine({
 	onChange,
 	onPickProject,
 	onAddRepo,
+	onNewProject,
 	onStart,
 }: NowStartLineProps) {
 	const { t } = useLingui();
@@ -108,6 +110,11 @@ export function NowStartLine({
 						))}
 					</>
 				)}
+				{(projects.length > 0 || repos.length > 0) && <DropdownMenuSeparator />}
+				<DropdownMenuItem onSelect={() => onNewProject()}>
+					<LuPlus aria-hidden="true" />
+					<Trans>New project</Trans>
+				</DropdownMenuItem>
 			</DropdownMenuContent>
 		</DropdownMenu>
 	);
@@ -176,7 +183,19 @@ export function NowStartLine({
 						Repositories found on this computer. Pick one to make it a project.
 					</Trans>
 				) : projects.length === 0 && repos.length === 0 ? (
-					<Trans>No git repository found on this computer.</Trans>
+					<>
+						<Trans>No git repository found on this computer.</Trans>
+						<Button
+							type="button"
+							size="sm"
+							variant="outline"
+							className="h-6"
+							onClick={() => onNewProject()}
+						>
+							<LuPlus aria-hidden="true" />
+							<Trans>New project</Trans>
+						</Button>
+					</>
 				) : (
 					projectMenu(
 						<Button type="button" size="sm" variant="outline" className="h-6">
