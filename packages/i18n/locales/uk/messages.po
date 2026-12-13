@@ -13,6 +13,15 @@ msgstr " і "
 msgid "- className=\"rounded-sm border border-border bg-background …\""
 msgstr "- className=\"rounded-sm border border-border bg-background …\""
 
+msgid "— found here; starting makes it a project"
+msgstr "— знайдено тут; запуск зробить його проєктом"
+
+msgid "— the project you worked in last"
+msgstr "— останній проєкт, у якому ви працювали"
+
+msgid "— your sentence named it"
+msgstr "— ваша фраза назвала його"
+
 msgid ", selected"
 msgstr ", вибрано"
 
@@ -6457,6 +6466,9 @@ msgstr "Не вдалося оновити гілку"
 #. js-lingui-explicit-id
 msgid "serverError.plugins.credentialUnverified"
 msgstr "Не вдалося перевірити облікові дані: {reason}"
+
+msgid "Couldn't add that repository"
+msgstr "Не вдалося додати цей репозиторій"
 
 msgid "Couldn't add them to the group"
 msgstr "Не вдалося додати їх до групи"
@@ -13768,6 +13780,9 @@ msgstr "Шрифтів не знайдено."
 msgid "No git remote detected"
 msgstr "Не виявлено git remote"
 
+msgid "No git repository found on this computer."
+msgstr "На цьому комп'ютері не знайдено жодного git-репозиторію."
+
 msgid "No group"
 msgstr "Без групи"
 
@@ -14410,8 +14425,8 @@ msgstr "Тут поки нічого немає."
 msgid "Nothing here."
 msgstr "Тут нічого немає."
 
-msgid "Nothing is running and nothing waits on you. Start something."
-msgstr "Нічого не виконується і ніщо на вас не чекає. Розпочніть щось."
+msgid "Nothing is running and nothing waits on you."
+msgstr "Нічого не виконується і ніщо не чекає на вас."
 
 msgid "Nothing is running. Archive it and create a new one."
 msgstr "Нічого не запущено. Заархівуйте його й створіть новий."
@@ -14633,6 +14648,9 @@ msgstr "Один плагін для кожного кодинг-агента: C
 
 msgid "One plugin. Every coding agent."
 msgstr "Один плагін. Кожен кодинг-агент."
+
+msgid "One sentence. The project is worked out for you."
+msgstr "Одне речення. Проєкт визначимо самі."
 
 msgid "One step left"
 msgstr "Залишився один крок"
@@ -16093,6 +16111,9 @@ msgstr "виберіть ім'я для рейтингу"
 
 msgid "Pick a parent directory"
 msgstr "Виберіть батьківську папку"
+
+msgid "Pick a project"
+msgstr "Вибрати проєкт"
 
 msgid "Pick a project location"
 msgstr "Виберіть розташування проєкту"
@@ -17850,8 +17871,14 @@ msgstr "Репозиторії"
 msgid "Repositories accessible through your connected GitHub accounts."
 msgstr "Репозиторії, доступні через під’єднані облікові записи GitHub."
 
+msgid "Repositories found on this computer. Pick one to make it a project."
+msgstr "Репозиторії, знайдені на цьому комп'ютері. Виберіть один, щоб зробити його проєктом."
+
 msgid "Repositories from {accountLogin} will stop syncing. Other connected GitHub accounts are not affected. The GitHub App stays installed on {accountLogin}, and you can reconnect at any time."
 msgstr "Репозиторії {accountLogin} більше не синхронізуватимуться. Інші під’єднані облікові записи GitHub це не зачепить. GitHub App залишиться встановленим у {accountLogin}, і його можна під’єднати знову будь-коли."
+
+msgid "Repositories on this computer"
+msgstr "Репозиторії на цьому комп'ютері"
 
 msgid "Repositories refreshed"
 msgstr "Репозиторії оновлено"
@@ -20632,6 +20659,9 @@ msgstr "Нових зірок за день"
 msgid "Stars gained per week"
 msgstr "Нових зірок за тиждень"
 
+msgid "Start"
+msgstr "Почати"
+
 msgctxt "project date"
 msgid "Start"
 msgstr "Початок"
@@ -20708,6 +20738,9 @@ msgstr "Запустити або зупинити команду запуску
 
 msgid "Start script"
 msgstr "Скрипт запуску"
+
+msgid "Start something in one sentence"
+msgstr "Почати щось одним реченням"
 
 msgid "Start voice mode"
 msgstr "Увімкнути голосовий режим"
@@ -20795,6 +20828,9 @@ msgstr "Починає новий сеанс у цьому робочому пр
 
 msgid "Starts at {label} when it next wakes"
 msgstr "Запуститься з розміром {label} під час наступного пробудження"
+
+msgid "Starts in"
+msgstr "Почнеться в"
 
 msgid "State"
 msgstr "Стан"

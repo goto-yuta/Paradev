@@ -19,6 +19,15 @@ msgstr "と"
 msgid "- className=\"rounded-sm border border-border bg-background …\""
 msgstr "- className=\"rounded-sm border border-border bg-background …\""
 
+msgid "— found here; starting makes it a project"
+msgstr "— ここで見つかった。はじめるとプロジェクトにします"
+
+msgid "— the project you worked in last"
+msgstr "— 最後に作業したプロジェクト"
+
+msgid "— your sentence named it"
+msgstr "— 文の中で名前が出ていた"
+
 msgid ", selected"
 msgstr "、選択中"
 
@@ -6463,6 +6472,9 @@ msgstr "ブランチを更新できませんでした"
 #. js-lingui-explicit-id
 msgid "serverError.plugins.credentialUnverified"
 msgstr "認証情報を確認できませんでした: {reason}"
+
+msgid "Couldn't add that repository"
+msgstr "そのリポジトリを足せませんでした"
 
 msgid "Couldn't add them to the group"
 msgstr "グループに追加できませんでした"
@@ -13774,6 +13786,9 @@ msgstr "フォントが見つかりません。"
 msgid "No git remote detected"
 msgstr "gitリモートが検出されませんでした"
 
+msgid "No git repository found on this computer."
+msgstr "このパソコンに git のリポジトリが見つかりません。"
+
 msgid "No group"
 msgstr "グループなし"
 
@@ -14416,8 +14431,8 @@ msgstr "まだ何もありません。"
 msgid "Nothing here."
 msgstr "何もありません。"
 
-msgid "Nothing is running and nothing waits on you. Start something."
-msgstr "動いているものも、あなたを待っているものもありません。何か始めましょう。"
+msgid "Nothing is running and nothing waits on you."
+msgstr "動いているものも、待っているものもありません。"
 
 msgid "Nothing is running. Archive it and create a new one."
 msgstr "何も実行されていません。アーカイブして新しく作成してください。"
@@ -14639,6 +14654,9 @@ msgstr "ひとつのプラグインを、すべてのコーディングエージ
 
 msgid "One plugin. Every coding agent."
 msgstr "ひとつのプラグインを、すべてのコーディングエージェントで。"
+
+msgid "One sentence. The project is worked out for you."
+msgstr "一文で書く。プロジェクトは当てます。"
 
 msgid "One step left"
 msgstr "あと1ステップ"
@@ -16099,6 +16117,9 @@ msgstr "ボードで使う名前を入力"
 
 msgid "Pick a parent directory"
 msgstr "親ディレクトリを選択してください"
+
+msgid "Pick a project"
+msgstr "プロジェクトを選ぶ"
 
 msgid "Pick a project location"
 msgstr "プロジェクトの場所を選択してください"
@@ -17856,8 +17877,14 @@ msgstr "リポジトリ"
 msgid "Repositories accessible through your connected GitHub accounts."
 msgstr "接続済みの GitHub アカウントからアクセスできるリポジトリ。"
 
+msgid "Repositories found on this computer. Pick one to make it a project."
+msgstr "このパソコンで見つかったリポジトリ。選ぶとプロジェクトになります。"
+
 msgid "Repositories from {accountLogin} will stop syncing. Other connected GitHub accounts are not affected. The GitHub App stays installed on {accountLogin}, and you can reconnect at any time."
 msgstr "{accountLogin} のリポジトリは同期されなくなります。接続済みのほかの GitHub アカウントには影響しません。GitHub App は {accountLogin} にインストールされたままで、いつでも再接続できます。"
+
+msgid "Repositories on this computer"
+msgstr "このパソコンの中のリポジトリ"
 
 msgid "Repositories refreshed"
 msgstr "リポジトリを更新しました"
@@ -20638,6 +20665,9 @@ msgstr "1日あたりの獲得スター"
 msgid "Stars gained per week"
 msgstr "1週間あたりの獲得スター"
 
+msgid "Start"
+msgstr "はじめる"
+
 msgctxt "project date"
 msgid "Start"
 msgstr "開始日"
@@ -20714,6 +20744,9 @@ msgstr "ワークスペースの実行コマンドを開始または停止する
 
 msgid "Start script"
 msgstr "起動スクリプト"
+
+msgid "Start something in one sentence"
+msgstr "一文で始める"
 
 msgid "Start voice mode"
 msgstr "音声モードを開始"
@@ -20801,6 +20834,9 @@ msgstr "このワークスペースで新しいセッションを開始します
 
 msgid "Starts at {label} when it next wakes"
 msgstr "次回の起動時に {label} で起動します"
+
+msgid "Starts in"
+msgstr "始めるのは"
 
 msgid "State"
 msgstr "状態"

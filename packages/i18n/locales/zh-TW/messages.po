@@ -19,6 +19,15 @@ msgstr "和"
 msgid "- className=\"rounded-sm border border-border bg-background …\""
 msgstr "- className=\"rounded-sm border border-border bg-background …\""
 
+msgid "— found here; starting makes it a project"
+msgstr "— 在這裡找到的，開始就成為專案"
+
+msgid "— the project you worked in last"
+msgstr "— 你最近做的專案"
+
+msgid "— your sentence named it"
+msgstr "— 你的句子點了它的名"
+
 msgid ", selected"
 msgstr "，已選中"
 
@@ -6463,6 +6472,9 @@ msgstr "無法更新分支"
 #. js-lingui-explicit-id
 msgid "serverError.plugins.credentialUnverified"
 msgstr "無法驗證憑證：{reason}"
+
+msgid "Couldn't add that repository"
+msgstr "沒能加入這個儲存庫"
 
 msgid "Couldn't add them to the group"
 msgstr "無法將他們加入群組"
@@ -13774,6 +13786,9 @@ msgstr "未找到字型。"
 msgid "No git remote detected"
 msgstr "未檢測到git遠端儲存庫"
 
+msgid "No git repository found on this computer."
+msgstr "這台電腦上沒找到 git 儲存庫。"
+
 msgid "No group"
 msgstr "無群組"
 
@@ -14416,8 +14431,8 @@ msgstr "這裡還沒有內容。"
 msgid "Nothing here."
 msgstr "這裡沒有內容。"
 
-msgid "Nothing is running and nothing waits on you. Start something."
-msgstr "沒有正在執行的，也沒有在等你的。開始點什麼吧。"
+msgid "Nothing is running and nothing waits on you."
+msgstr "沒有在跑的，也沒有等你的。"
 
 msgid "Nothing is running. Archive it and create a new one."
 msgstr "沒有任何東西在執行。封存它，再建一個。"
@@ -14639,6 +14654,9 @@ msgstr "一個外掛，所有程式碼代理程式：Claude Code、Codex、Curso
 
 msgid "One plugin. Every coding agent."
 msgstr "一個外掛，所有程式碼代理程式。"
+
+msgid "One sentence. The project is worked out for you."
+msgstr "一句話就好，專案我們來猜。"
 
 msgid "One step left"
 msgstr "還差一步"
@@ -16099,6 +16117,9 @@ msgstr "給榜單上的自己取個名字"
 
 msgid "Pick a parent directory"
 msgstr "請選擇父目錄"
+
+msgid "Pick a project"
+msgstr "選一個專案"
 
 msgid "Pick a project location"
 msgstr "請選擇專案位置"
@@ -17856,8 +17877,14 @@ msgstr "儲存庫"
 msgid "Repositories accessible through your connected GitHub accounts."
 msgstr "可透過已連接的 GitHub 帳號存取的儲存庫。"
 
+msgid "Repositories found on this computer. Pick one to make it a project."
+msgstr "在這台電腦上找到的儲存庫。選一個就成為專案。"
+
 msgid "Repositories from {accountLogin} will stop syncing. Other connected GitHub accounts are not affected. The GitHub App stays installed on {accountLogin}, and you can reconnect at any time."
 msgstr "{accountLogin} 的儲存庫將停止同步。其他已連接的 GitHub 帳號不受影響。GitHub App 仍安裝在 {accountLogin} 上，你可以隨時重新連接。"
+
+msgid "Repositories on this computer"
+msgstr "這台電腦上的儲存庫"
 
 msgid "Repositories refreshed"
 msgstr "儲存庫已重新整理"
@@ -20638,6 +20665,9 @@ msgstr "每日新增星標"
 msgid "Stars gained per week"
 msgstr "每週新增星標"
 
+msgid "Start"
+msgstr "開始"
+
 msgctxt "project date"
 msgid "Start"
 msgstr "開始日期"
@@ -20714,6 +20744,9 @@ msgstr "啟動或停止工作區執行命令"
 
 msgid "Start script"
 msgstr "啟動指令碼"
+
+msgid "Start something in one sentence"
+msgstr "用一句話開始"
 
 msgid "Start voice mode"
 msgstr "開始語音模式"
@@ -20801,6 +20834,9 @@ msgstr "在這個工作區裡開一個新會話"
 
 msgid "Starts at {label} when it next wakes"
 msgstr "下次喚醒時將以 {label} 啟動"
+
+msgid "Starts in"
+msgstr "開始於"
 
 msgid "State"
 msgstr "狀態"

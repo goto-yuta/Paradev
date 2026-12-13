@@ -19,6 +19,15 @@ msgstr " dan "
 msgid "- className=\"rounded-sm border border-border bg-background …\""
 msgstr "- className=\"rounded-sm border border-border bg-background …\""
 
+msgid "— found here; starting makes it a project"
+msgstr "— ditemukan di sini; memulai menjadikannya proyek"
+
+msgid "— the project you worked in last"
+msgstr "— proyek yang terakhir kamu kerjakan"
+
+msgid "— your sentence named it"
+msgstr "— kalimatmu menyebutnya"
+
 msgid ", selected"
 msgstr ", terpilih"
 
@@ -6463,6 +6472,9 @@ msgstr "Tidak bisa memperbarui branch"
 #. js-lingui-explicit-id
 msgid "serverError.plugins.credentialUnverified"
 msgstr "Tidak dapat memverifikasi kredensial: {reason}"
+
+msgid "Couldn't add that repository"
+msgstr "Tidak bisa menambahkan repositori itu"
 
 msgid "Couldn't add them to the group"
 msgstr "Tidak dapat menambahkan mereka ke grup"
@@ -13774,6 +13786,9 @@ msgstr "Font tidak ditemukan."
 msgid "No git remote detected"
 msgstr "Tidak ada remote git yang terdeteksi"
 
+msgid "No git repository found on this computer."
+msgstr "Tidak ada repositori git yang ditemukan di komputer ini."
+
 msgid "No group"
 msgstr "Tanpa grup"
 
@@ -14416,8 +14431,8 @@ msgstr "Belum ada apa-apa di sini."
 msgid "Nothing here."
 msgstr "Tidak ada apa-apa di sini."
 
-msgid "Nothing is running and nothing waits on you. Start something."
-msgstr "Tidak ada yang berjalan dan tidak ada yang menunggu Anda. Mulailah sesuatu."
+msgid "Nothing is running and nothing waits on you."
+msgstr "Tidak ada yang berjalan dan tidak ada yang menunggumu."
 
 msgid "Nothing is running. Archive it and create a new one."
 msgstr "Tidak ada yang berjalan. Arsipkan dan buat yang baru."
@@ -14639,6 +14654,9 @@ msgstr "Satu plugin, setiap agen coding: Claude Code, Codex, Cursor, OpenCode, d
 
 msgid "One plugin. Every coding agent."
 msgstr "Satu plugin. Setiap agen coding."
+
+msgid "One sentence. The project is worked out for you."
+msgstr "Satu kalimat. Proyeknya kami cari sendiri."
 
 msgid "One step left"
 msgstr "Tinggal satu langkah"
@@ -16099,6 +16117,9 @@ msgstr "pilih nama untuk papan peringkat"
 
 msgid "Pick a parent directory"
 msgstr "Pilih direktori induk"
+
+msgid "Pick a project"
+msgstr "Pilih proyek"
 
 msgid "Pick a project location"
 msgstr "Pilih lokasi proyek"
@@ -17856,8 +17877,14 @@ msgstr "Repositori"
 msgid "Repositories accessible through your connected GitHub accounts."
 msgstr "Repositori yang dapat diakses melalui akun GitHub yang terhubung."
 
+msgid "Repositories found on this computer. Pick one to make it a project."
+msgstr "Repositori yang ditemukan di komputer ini. Pilih satu untuk dijadikan proyek."
+
 msgid "Repositories from {accountLogin} will stop syncing. Other connected GitHub accounts are not affected. The GitHub App stays installed on {accountLogin}, and you can reconnect at any time."
 msgstr "Repositori dari {accountLogin} tidak akan disinkronkan lagi. Akun GitHub lain yang terhubung tidak terpengaruh. GitHub App tetap terpasang di {accountLogin}, dan Anda dapat menghubungkannya kembali kapan saja."
+
+msgid "Repositories on this computer"
+msgstr "Repositori di komputer ini"
 
 msgid "Repositories refreshed"
 msgstr "Repositori disegarkan"
@@ -20638,6 +20665,9 @@ msgstr "Star yang didapat per hari"
 msgid "Stars gained per week"
 msgstr "Star yang didapat per minggu"
 
+msgid "Start"
+msgstr "Mulai"
+
 msgctxt "project date"
 msgid "Start"
 msgstr "Mulai"
@@ -20714,6 +20744,9 @@ msgstr "Mulai atau hentikan perintah run workspace"
 
 msgid "Start script"
 msgstr "Skrip mulai"
+
+msgid "Start something in one sentence"
+msgstr "Mulai sesuatu dengan satu kalimat"
 
 msgid "Start voice mode"
 msgstr "Mulai mode suara"
@@ -20801,6 +20834,9 @@ msgstr "Memulai sesi baru di workspace ini"
 
 msgid "Starts at {label} when it next wakes"
 msgstr "Akan dimulai sebagai {label} saat aktif kembali"
+
+msgid "Starts in"
+msgstr "Dimulai di"
 
 msgid "State"
 msgstr "Status"

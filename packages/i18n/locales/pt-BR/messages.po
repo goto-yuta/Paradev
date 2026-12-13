@@ -19,6 +19,15 @@ msgstr " e "
 msgid "- className=\"rounded-sm border border-border bg-background …\""
 msgstr "- className=\"rounded-sm border border-border bg-background …\""
 
+msgid "— found here; starting makes it a project"
+msgstr "— encontrado aqui; ao começar vira projeto"
+
+msgid "— the project you worked in last"
+msgstr "— o projeto em que você trabalhou por último"
+
+msgid "— your sentence named it"
+msgstr "— sua frase o nomeou"
+
 msgid ", selected"
 msgstr ", selecionada"
 
@@ -6463,6 +6472,9 @@ msgstr "Não foi possível atualizar a branch"
 #. js-lingui-explicit-id
 msgid "serverError.plugins.credentialUnverified"
 msgstr "Não foi possível verificar a credencial: {reason}"
+
+msgid "Couldn't add that repository"
+msgstr "Não foi possível adicionar esse repositório"
 
 msgid "Couldn't add them to the group"
 msgstr "Não foi possível adicioná-los ao grupo"
@@ -13774,6 +13786,9 @@ msgstr "Nenhuma fonte encontrada."
 msgid "No git remote detected"
 msgstr "Nenhum remote do git detectado"
 
+msgid "No git repository found on this computer."
+msgstr "Nenhum repositório git encontrado neste computador."
+
 msgid "No group"
 msgstr "Sem grupo"
 
@@ -14416,8 +14431,8 @@ msgstr "Nada aqui ainda."
 msgid "Nothing here."
 msgstr "Nada aqui."
 
-msgid "Nothing is running and nothing waits on you. Start something."
-msgstr "Nada está rodando e nada espera por você. Comece algo."
+msgid "Nothing is running and nothing waits on you."
+msgstr "Nada está rodando e nada espera por você."
 
 msgid "Nothing is running. Archive it and create a new one."
 msgstr "Nada está rodando. Arquive e crie outra."
@@ -14639,6 +14654,9 @@ msgstr "Um plugin, todos os agentes de código: Claude Code, Codex, Cursor, Open
 
 msgid "One plugin. Every coding agent."
 msgstr "Um plugin. Todos os agentes de código."
+
+msgid "One sentence. The project is worked out for you."
+msgstr "Uma frase. O projeto a gente descobre."
 
 msgid "One step left"
 msgstr "Falta um passo"
@@ -16099,6 +16117,9 @@ msgstr "escolha um nome para o ranking"
 
 msgid "Pick a parent directory"
 msgstr "Escolha um diretório pai"
+
+msgid "Pick a project"
+msgstr "Escolher um projeto"
 
 msgid "Pick a project location"
 msgstr "Escolha um local para o projeto"
@@ -17856,8 +17877,14 @@ msgstr "Repositórios"
 msgid "Repositories accessible through your connected GitHub accounts."
 msgstr "Repositórios acessíveis pelas suas contas do GitHub conectadas."
 
+msgid "Repositories found on this computer. Pick one to make it a project."
+msgstr "Repositórios encontrados neste computador. Escolha um para virar projeto."
+
 msgid "Repositories from {accountLogin} will stop syncing. Other connected GitHub accounts are not affected. The GitHub App stays installed on {accountLogin}, and you can reconnect at any time."
 msgstr "Os repositórios de {accountLogin} deixarão de ser sincronizados. As outras contas do GitHub conectadas não serão afetadas. O GitHub App continua instalado em {accountLogin}, e você pode reconectar a qualquer momento."
+
+msgid "Repositories on this computer"
+msgstr "Repositórios neste computador"
 
 msgid "Repositories refreshed"
 msgstr "Repositórios atualizados"
@@ -20638,6 +20665,9 @@ msgstr "Estrelas ganhas por dia"
 msgid "Stars gained per week"
 msgstr "Estrelas ganhas por semana"
 
+msgid "Start"
+msgstr "Começar"
+
 msgctxt "project date"
 msgid "Start"
 msgstr "Início"
@@ -20714,6 +20744,9 @@ msgstr "Iniciar ou parar o comando de execução da área de trabalho"
 
 msgid "Start script"
 msgstr "Script de inicialização"
+
+msgid "Start something in one sentence"
+msgstr "Começar algo em uma frase"
 
 msgid "Start voice mode"
 msgstr "Iniciar o modo de voz"
@@ -20801,6 +20834,9 @@ msgstr "Inicia uma sessão nova nesta área de trabalho"
 
 msgid "Starts at {label} when it next wakes"
 msgstr "Inicia em {label} na próxima vez que acordar"
+
+msgid "Starts in"
+msgstr "Começa em"
 
 msgid "State"
 msgstr "Estado"

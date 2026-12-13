@@ -19,6 +19,15 @@ msgstr " and "
 msgid "- className=\"rounded-sm border border-border bg-background …\""
 msgstr "- className=\"rounded-sm border border-border bg-background …\""
 
+msgid "— found here; starting makes it a project"
+msgstr "— found here; starting makes it a project"
+
+msgid "— the project you worked in last"
+msgstr "— the project you worked in last"
+
+msgid "— your sentence named it"
+msgstr "— your sentence named it"
+
 msgid ", selected"
 msgstr ", selected"
 
@@ -6463,6 +6472,9 @@ msgstr "Could not update the branch"
 #. js-lingui-explicit-id
 msgid "serverError.plugins.credentialUnverified"
 msgstr "Could not verify the credential: {reason}"
+
+msgid "Couldn't add that repository"
+msgstr "Couldn't add that repository"
 
 msgid "Couldn't add them to the group"
 msgstr "Couldn't add them to the group"
@@ -13774,6 +13786,9 @@ msgstr "No fonts found."
 msgid "No git remote detected"
 msgstr "No git remote detected"
 
+msgid "No git repository found on this computer."
+msgstr "No git repository found on this computer."
+
 msgid "No group"
 msgstr "No group"
 
@@ -14416,8 +14431,8 @@ msgstr "Nothing here yet."
 msgid "Nothing here."
 msgstr "Nothing here."
 
-msgid "Nothing is running and nothing waits on you. Start something."
-msgstr "Nothing is running and nothing waits on you. Start something."
+msgid "Nothing is running and nothing waits on you."
+msgstr "Nothing is running and nothing waits on you."
 
 msgid "Nothing is running. Archive it and create a new one."
 msgstr "Nothing is running. Archive it and create a new one."
@@ -14639,6 +14654,9 @@ msgstr "One plugin, every coding agent: Claude Code, Codex, Cursor, OpenCode and
 
 msgid "One plugin. Every coding agent."
 msgstr "One plugin. Every coding agent."
+
+msgid "One sentence. The project is worked out for you."
+msgstr "One sentence. The project is worked out for you."
 
 msgid "One step left"
 msgstr "One step left"
@@ -16099,6 +16117,9 @@ msgstr "pick a name for the board"
 
 msgid "Pick a parent directory"
 msgstr "Pick a parent directory"
+
+msgid "Pick a project"
+msgstr "Pick a project"
 
 msgid "Pick a project location"
 msgstr "Pick a project location"
@@ -17856,8 +17877,14 @@ msgstr "Repositories"
 msgid "Repositories accessible through your connected GitHub accounts."
 msgstr "Repositories accessible through your connected GitHub accounts."
 
+msgid "Repositories found on this computer. Pick one to make it a project."
+msgstr "Repositories found on this computer. Pick one to make it a project."
+
 msgid "Repositories from {accountLogin} will stop syncing. Other connected GitHub accounts are not affected. The GitHub App stays installed on {accountLogin}, and you can reconnect at any time."
 msgstr "Repositories from {accountLogin} will stop syncing. Other connected GitHub accounts are not affected. The GitHub App stays installed on {accountLogin}, and you can reconnect at any time."
+
+msgid "Repositories on this computer"
+msgstr "Repositories on this computer"
 
 msgid "Repositories refreshed"
 msgstr "Repositories refreshed"
@@ -20638,6 +20665,9 @@ msgstr "Stars gained per day"
 msgid "Stars gained per week"
 msgstr "Stars gained per week"
 
+msgid "Start"
+msgstr "Start"
+
 msgctxt "project date"
 msgid "Start"
 msgstr "Start"
@@ -20714,6 +20744,9 @@ msgstr "Start or stop the workspace run command"
 
 msgid "Start script"
 msgstr "Start script"
+
+msgid "Start something in one sentence"
+msgstr "Start something in one sentence"
 
 msgid "Start voice mode"
 msgstr "Start voice mode"
@@ -20801,6 +20834,9 @@ msgstr "Starts a fresh session in this workspace"
 
 msgid "Starts at {label} when it next wakes"
 msgstr "Starts at {label} when it next wakes"
+
+msgid "Starts in"
+msgstr "Starts in"
 
 msgid "State"
 msgstr "State"

@@ -33,7 +33,10 @@ import {
 	upsertTagFolderSetting,
 } from "../../../tag-folders";
 import { getStrictShellEnvironment } from "../../../terminal/clean-shell-env";
-import { gitDetectExternalWorktreesTask } from "../../../workers/tasks/git";
+import {
+	gitDetectExternalWorktreesTask,
+	gitFindLocalReposTask,
+} from "../../../workers/tasks/git";
 import { updateLocalWorkspace } from "../../../workspaces/local-workspace-store";
 import {
 	machineOnlyProcedure,
@@ -93,6 +96,27 @@ export interface FindByPathCandidate {
 export const projectRouter = router({
 	listGitHubRepositories: machineOnlyProcedure.query(() =>
 		listGitHubRepositories(),
+	),
+
+	/**
+	 * Git checkouts on this machine that are not projects yet. The create
+	 * surface offers these as a list, so adding a project is a click rather
+	 * than a trip through a file dialog.
+	 */
+	listLocalRepositories: machineOnlyProcedure.query(async (args) =>
+		offLoop({
+			task: gitFindLocalReposTask,
+			prepare: ({ ctx }) => ({
+				homeDir: homedir(),
+				takenPaths: ctx.db
+					.select({ repoPath: projects.repoPath })
+					.from(projects)
+					.where(isNull(projects.deletedAt))
+					.all()
+					.map((row) => row.repoPath),
+			}),
+			options: () => ({ timeoutMs: 8_000 }),
+		})(args),
 	),
 
 	list: protectedProcedure.query(({ ctx }) => {

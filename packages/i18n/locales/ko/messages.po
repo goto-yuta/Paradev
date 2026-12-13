@@ -19,6 +19,15 @@ msgstr " 및 "
 msgid "- className=\"rounded-sm border border-border bg-background …\""
 msgstr "- className=\"rounded-sm border border-border bg-background …\""
 
+msgid "— found here; starting makes it a project"
+msgstr "— 여기서 찾았습니다. 시작하면 프로젝트가 됩니다"
+
+msgid "— the project you worked in last"
+msgstr "— 마지막으로 작업한 프로젝트"
+
+msgid "— your sentence named it"
+msgstr "— 문장이 이름을 말해 줬습니다"
+
 msgid ", selected"
 msgstr ", 선택됨"
 
@@ -6463,6 +6472,9 @@ msgstr "브랜치를 업데이트할 수 없습니다"
 #. js-lingui-explicit-id
 msgid "serverError.plugins.credentialUnverified"
 msgstr "자격 증명을 확인하지 못했습니다: {reason}"
+
+msgid "Couldn't add that repository"
+msgstr "그 저장소를 추가하지 못했습니다"
 
 msgid "Couldn't add them to the group"
 msgstr "그룹에 추가하지 못했습니다"
@@ -13774,6 +13786,9 @@ msgstr "글꼴을 찾을 수 없습니다."
 msgid "No git remote detected"
 msgstr "git 리모트를 찾지 못했습니다"
 
+msgid "No git repository found on this computer."
+msgstr "이 컴퓨터에서 git 저장소를 찾지 못했습니다."
+
 msgid "No group"
 msgstr "그룹 없음"
 
@@ -14416,8 +14431,8 @@ msgstr "아직 아무것도 없습니다."
 msgid "Nothing here."
 msgstr "아무것도 없습니다."
 
-msgid "Nothing is running and nothing waits on you. Start something."
-msgstr "실행 중인 것도, 당신을 기다리는 것도 없습니다. 무언가 시작해 보세요."
+msgid "Nothing is running and nothing waits on you."
+msgstr "실행 중인 것도, 기다리는 것도 없습니다."
 
 msgid "Nothing is running. Archive it and create a new one."
 msgstr "실행 중인 것이 없습니다. 보관하고 새로 만드세요."
@@ -14639,6 +14654,9 @@ msgstr "하나의 플러그인, 모든 코딩 에이전트: Claude Code, Codex, 
 
 msgid "One plugin. Every coding agent."
 msgstr "하나의 플러그인. 모든 코딩 에이전트."
+
+msgid "One sentence. The project is worked out for you."
+msgstr "한 문장으로. 프로젝트는 알아서 찾습니다."
 
 msgid "One step left"
 msgstr "한 단계 남았습니다"
@@ -16099,6 +16117,9 @@ msgstr "리더보드에 쓸 이름을 정하세요"
 
 msgid "Pick a parent directory"
 msgstr "상위 디렉터리를 선택하세요"
+
+msgid "Pick a project"
+msgstr "프로젝트 고르기"
 
 msgid "Pick a project location"
 msgstr "프로젝트 위치를 선택하세요"
@@ -17856,8 +17877,14 @@ msgstr "리포지토리"
 msgid "Repositories accessible through your connected GitHub accounts."
 msgstr "연결된 GitHub 계정을 통해 접근할 수 있는 저장소입니다."
 
+msgid "Repositories found on this computer. Pick one to make it a project."
+msgstr "이 컴퓨터에서 찾은 저장소입니다. 고르면 프로젝트가 됩니다."
+
 msgid "Repositories from {accountLogin} will stop syncing. Other connected GitHub accounts are not affected. The GitHub App stays installed on {accountLogin}, and you can reconnect at any time."
 msgstr "{accountLogin}의 저장소는 더 이상 동기화되지 않습니다. 연결된 다른 GitHub 계정에는 영향이 없습니다. GitHub App은 {accountLogin}에 계속 설치되어 있으며 언제든지 다시 연결할 수 있습니다."
+
+msgid "Repositories on this computer"
+msgstr "이 컴퓨터 안의 저장소"
 
 msgid "Repositories refreshed"
 msgstr "리포지토리를 새로 고쳤습니다"
@@ -20638,6 +20665,9 @@ msgstr "하루에 늘어난 스타"
 msgid "Stars gained per week"
 msgstr "한 주에 늘어난 스타"
 
+msgid "Start"
+msgstr "시작"
+
 msgctxt "project date"
 msgid "Start"
 msgstr "시작일"
@@ -20714,6 +20744,9 @@ msgstr "워크스페이스 실행 명령을 시작하거나 중지합니다"
 
 msgid "Start script"
 msgstr "시작 스크립트"
+
+msgid "Start something in one sentence"
+msgstr "한 문장으로 시작하기"
 
 msgid "Start voice mode"
 msgstr "음성 모드 시작"
@@ -20801,6 +20834,9 @@ msgstr "이 워크스페이스에서 새 세션을 시작합니다"
 
 msgid "Starts at {label} when it next wakes"
 msgstr "다음에 깨어날 때 {label}(으)로 시작합니다"
+
+msgid "Starts in"
+msgstr "시작할 곳"
 
 msgid "State"
 msgstr "상태"

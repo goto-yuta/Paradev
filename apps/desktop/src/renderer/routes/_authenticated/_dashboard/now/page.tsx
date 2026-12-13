@@ -4,23 +4,36 @@ import { sanitizePromptForPty } from "@superset/shared/agent-prompt-launch";
 import { Button } from "@superset/ui/button";
 import { toast } from "@superset/ui/sonner";
 import { cn } from "@superset/ui/utils";
+import { useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useCallback, useMemo, useState } from "react";
+import { resolveProjectIconUrl } from "renderer/hooks/host-projects/resolveProjectIconUrl";
+import { useHostProjects } from "renderer/hooks/host-projects/useHostProjects";
 import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
 import { navigateToWorkspace } from "renderer/routes/_authenticated/_dashboard/utils/workspace-navigation";
 import { useAccessibleWorkspaces } from "renderer/routes/_authenticated/_dashboard/workspaces/hooks/useAccessibleWorkspaces";
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
+import { useNewWorkspaceDraftStore } from "renderer/stores/new-workspace-draft";
 import { NowRow } from "./components/NowRow";
+import { NowStartLine } from "./components/NowStartLine";
 import { NowWaitingCard } from "./components/NowWaitingCard";
 import {
 	agentLineTargets,
 	useLatestAgentLines,
 } from "./hooks/useLatestAgentLines";
 import {
+	type LocalRepository,
+	repoCandidateId,
+	repoIconUrl,
+	useLocalRepositories,
+} from "./hooks/useLocalRepositories";
+import { guessProject } from "./utils/guessProject";
+import {
 	type NowSectionKey,
 	nowSectionCounts,
 	nowSections,
 } from "./utils/nowSections";
+import { recentProjectIds } from "./utils/recentProjects";
 
 export const Route = createFileRoute("/_authenticated/_dashboard/now/")({
 	component: NowPage,
@@ -54,6 +67,142 @@ function NowPage() {
 	const [sendingWorkspaceId, setSendingWorkspaceId] = useState<string | null>(
 		null,
 	);
+
+	// ── Start something ──────────────────────────────────────────────
+	// The sentence box lives here, on the screen you already have open: the
+	// create surface only has to finish the job, so it is handed a filled
+	// draft and told to start.
+	const { projects: hostProjects } = useHostProjects();
+	const projects = useMemo(
+		() =>
+			hostProjects
+				.filter((project) => project.projectKey !== "")
+				.map((project) => ({
+					id: project.projectKey,
+					name: project.name,
+					iconUrl: resolveProjectIconUrl(project),
+				})),
+		[hostProjects],
+	);
+	const repos = useLocalRepositories();
+	const recentProjects = useMemo(() => recentProjectIds(all), [all]);
+	const queryClient = useQueryClient();
+	const [sentence, setSentence] = useState("");
+	const [pickedId, setPickedId] = useState<string | null>(null);
+	const [isStarting, setIsStarting] = useState(false);
+	const [addingRepoPath, setAddingRepoPath] = useState<string | null>(null);
+
+	// A checkout that is not a project yet still answers a sentence that names
+	// it — it only becomes a project at the moment you start.
+	const candidates = useMemo(
+		() => [
+			...projects.map((project) => ({
+				id: project.id,
+				name: project.name,
+				repoName: null,
+			})),
+			...repos.map((repo) => ({
+				id: repoCandidateId(repo),
+				name: repo.name,
+				repoName: repo.repoName,
+			})),
+		],
+		[projects, repos],
+	);
+	const guess = useMemo(
+		() =>
+			sentence.trim() === ""
+				? null
+				: guessProject(sentence, candidates, recentProjects),
+		[sentence, candidates, recentProjects],
+	);
+	const targetId = pickedId ?? guess?.projectId ?? null;
+	const targetProject =
+		projects.find((project) => project.id === targetId) ?? null;
+	const targetRepo =
+		repos.find((repo) => repoCandidateId(repo) === targetId) ?? null;
+	const target =
+		targetProject ??
+		(targetRepo === null
+			? null
+			: {
+					id: repoCandidateId(targetRepo),
+					name: targetRepo.name,
+					iconUrl: repoIconUrl(targetRepo),
+				});
+
+	const makeProject = useCallback(
+		async (repo: LocalRepository): Promise<string | null> => {
+			if (!activeHostUrl) return null;
+			try {
+				const created = await getHostServiceClientByUrl(
+					activeHostUrl,
+				).project.create.mutate({
+					name: repo.name,
+					mode: { kind: "importLocal", repoPath: repo.path },
+				});
+				await queryClient.invalidateQueries({
+					queryKey: ["host-service", "projects", "list"],
+				});
+				void queryClient.invalidateQueries({
+					queryKey: ["now-local-repositories"],
+				});
+				return created.projectId;
+			} catch (error) {
+				toast.error(t({ message: "Couldn't add that repository" }), {
+					description: errorMessage(error, t({ message: "Unknown error" })),
+				});
+				return null;
+			}
+		},
+		[activeHostUrl, queryClient, t],
+	);
+
+	const addRepo = useCallback(
+		async (repo: LocalRepository) => {
+			if (addingRepoPath !== null) return;
+			setAddingRepoPath(repo.path);
+			const projectId = await makeProject(repo);
+			setAddingRepoPath(null);
+			if (projectId !== null) setPickedId(projectId);
+		},
+		[addingRepoPath, makeProject],
+	);
+
+	const updateDraft = useNewWorkspaceDraftStore((store) => store.updateDraft);
+	const selectProject = useNewWorkspaceDraftStore(
+		(store) => store.selectProject,
+	);
+
+	const start = useCallback(async () => {
+		const text = sentence.trim();
+		if (text === "" || target === null || isStarting) return;
+		setIsStarting(true);
+		try {
+			const projectId =
+				targetRepo === null ? target.id : await makeProject(targetRepo);
+			if (projectId === null) return;
+			selectProject(projectId);
+			updateDraft({ promptDraft: [{ type: "text", text }] });
+			setSentence("");
+			setPickedId(null);
+			await navigate({
+				to: "/new-workspace",
+				search: { projectId, start: true },
+			});
+		} finally {
+			setIsStarting(false);
+		}
+	}, [
+		sentence,
+		target,
+		targetRepo,
+		isStarting,
+		makeProject,
+		selectProject,
+		updateDraft,
+		navigate,
+	]);
 
 	const open = useCallback(
 		(workspaceId: string) => {
@@ -121,14 +270,32 @@ function NowPage() {
 						<Trans>Everything else</Trans>
 					</Link>
 				</Button>
+				<Button asChild size="sm">
+					<Link to="/new-workspace">
+						<Trans>New workspace</Trans>
+					</Link>
+				</Button>
 			</header>
 
-			<div className="min-h-0 grow overflow-y-auto px-7 pt-2 pb-7">
+			<div className="min-h-0 grow overflow-y-auto px-7 pt-4 pb-7">
+				<NowStartLine
+					projects={projects}
+					repos={repos}
+					target={target}
+					targetIsNew={targetRepo !== null}
+					fromSentence={guess?.from === "sentence" && pickedId === null}
+					value={sentence}
+					isStarting={isStarting}
+					addingRepoPath={addingRepoPath}
+					onChange={setSentence}
+					onPickProject={setPickedId}
+					onAddRepo={(repo) => void addRepo(repo)}
+					onStart={() => void start()}
+				/>
+
 				{nothingHappening && (
 					<p className="pt-10 text-center text-muted-foreground text-sm">
-						<Trans>
-							Nothing is running and nothing waits on you. Start something.
-						</Trans>
+						<Trans>Nothing is running and nothing waits on you.</Trans>
 					</p>
 				)}
 

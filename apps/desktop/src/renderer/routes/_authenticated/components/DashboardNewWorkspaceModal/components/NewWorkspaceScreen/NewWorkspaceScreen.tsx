@@ -140,6 +140,11 @@ interface NewWorkspaceScreenProps {
 	preSelectedSession?: boolean;
 	/** Open targeting this host instead of the remembered one. */
 	preSelectedHostId?: string | null;
+	/**
+	 * Submit the draft as soon as the target resolves, without a second
+	 * keypress — `/now` fills the draft and sends you here to finish it.
+	 */
+	autoStart?: boolean;
 }
 
 /**
@@ -151,6 +156,7 @@ export function NewWorkspaceScreen({
 	preSelectedProjectId,
 	preSelectedSession = false,
 	preSelectedHostId = null,
+	autoStart = false,
 }: NewWorkspaceScreenProps) {
 	const { t } = useLingui();
 	const isParadevShell = useParadevShell();
@@ -1108,6 +1114,18 @@ export function NewWorkspaceScreen({
 			t,
 		],
 	);
+
+	// A sentence typed on `/now` arrives here already decided. The blocker
+	// clears a tick or two later (projects still loading, host waking up), so
+	// this watches rather than firing once on mount — and if it never clears,
+	// the screen is simply the create surface with the sentence in it.
+	const autoStartedRef = useRef(false);
+	useEffect(() => {
+		if (!autoStart || autoStartedRef.current) return;
+		if (isStarting || isPromptEmpty || submitBlocker !== null) return;
+		autoStartedRef.current = true;
+		handleSubmit();
+	}, [autoStart, isStarting, isPromptEmpty, submitBlocker, handleSubmit]);
 
 	useEffect(() => {
 		if (!sendAfterOnboarding || isCloudTargetLoading) return;

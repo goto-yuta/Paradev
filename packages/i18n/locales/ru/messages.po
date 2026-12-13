@@ -19,6 +19,15 @@ msgstr " и "
 msgid "- className=\"rounded-sm border border-border bg-background …\""
 msgstr "- className=\"rounded-sm border border-border bg-background …\""
 
+msgid "— found here; starting makes it a project"
+msgstr "— найден здесь; запуск сделает его проектом"
+
+msgid "— the project you worked in last"
+msgstr "— последний проект, в котором вы работали"
+
+msgid "— your sentence named it"
+msgstr "— ваша фраза назвала его"
+
 msgid ", selected"
 msgstr ", выбрана"
 
@@ -6463,6 +6472,9 @@ msgstr "Не удалось обновить ветку"
 #. js-lingui-explicit-id
 msgid "serverError.plugins.credentialUnverified"
 msgstr "Не удалось проверить учётные данные: {reason}"
+
+msgid "Couldn't add that repository"
+msgstr "Не удалось добавить этот репозиторий"
 
 msgid "Couldn't add them to the group"
 msgstr "Не удалось добавить их в группу"
@@ -13774,6 +13786,9 @@ msgstr "Шрифты не найдены."
 msgid "No git remote detected"
 msgstr "Удалённый git-репозиторий не обнаружен"
 
+msgid "No git repository found on this computer."
+msgstr "На этом компьютере не найдено ни одного git-репозитория."
+
 msgid "No group"
 msgstr "Без группы"
 
@@ -14416,8 +14431,8 @@ msgstr "Здесь пока пусто."
 msgid "Nothing here."
 msgstr "Здесь пусто."
 
-msgid "Nothing is running and nothing waits on you. Start something."
-msgstr "Ничего не выполняется и ничего вас не ждёт. Начните что-нибудь."
+msgid "Nothing is running and nothing waits on you."
+msgstr "Ничего не выполняется и ничего не ждёт вас."
 
 msgid "Nothing is running. Archive it and create a new one."
 msgstr "Ничего не запущено. Архивируйте её и создайте новую."
@@ -14639,6 +14654,9 @@ msgstr "Один плагин, любой агент для программир
 
 msgid "One plugin. Every coding agent."
 msgstr "Один плагин. Любой агент для программирования."
+
+msgid "One sentence. The project is worked out for you."
+msgstr "Одна фраза. Проект определим сами."
 
 msgid "One step left"
 msgstr "Остался один шаг"
@@ -16099,6 +16117,9 @@ msgstr "выберите имя для рейтинга"
 
 msgid "Pick a parent directory"
 msgstr "Выберите родительскую папку"
+
+msgid "Pick a project"
+msgstr "Выбрать проект"
 
 msgid "Pick a project location"
 msgstr "Выберите расположение проекта"
@@ -17856,8 +17877,14 @@ msgstr "Репозитории"
 msgid "Repositories accessible through your connected GitHub accounts."
 msgstr "Репозитории, доступные через подключённые аккаунты GitHub."
 
+msgid "Repositories found on this computer. Pick one to make it a project."
+msgstr "Репозитории, найденные на этом компьютере. Выберите один, чтобы сделать его проектом."
+
 msgid "Repositories from {accountLogin} will stop syncing. Other connected GitHub accounts are not affected. The GitHub App stays installed on {accountLogin}, and you can reconnect at any time."
 msgstr "Репозитории {accountLogin} перестанут синхронизироваться. Другие подключённые аккаунты GitHub это не затронет. GitHub App останется установленным в {accountLogin}, и его можно снова подключить в любое время."
+
+msgid "Repositories on this computer"
+msgstr "Репозитории на этом компьютере"
 
 msgid "Repositories refreshed"
 msgstr "Репозитории обновлены"
@@ -20638,6 +20665,9 @@ msgstr "Звёзд в день"
 msgid "Stars gained per week"
 msgstr "Звёзд в неделю"
 
+msgid "Start"
+msgstr "Начать"
+
 msgctxt "project date"
 msgid "Start"
 msgstr "Начало"
@@ -20714,6 +20744,9 @@ msgstr "Запустить или остановить команду запус
 
 msgid "Start script"
 msgstr "Скрипт запуска"
+
+msgid "Start something in one sentence"
+msgstr "Начать что-то одной фразой"
 
 msgid "Start voice mode"
 msgstr "Запустить голосовой режим"
@@ -20801,6 +20834,9 @@ msgstr "Запускает новую сессию в этой рабочей о
 
 msgid "Starts at {label} when it next wakes"
 msgstr "Запустится с размером {label} при следующем пробуждении"
+
+msgid "Starts in"
+msgstr "Начнётся в"
 
 msgid "State"
 msgstr "Состояние"

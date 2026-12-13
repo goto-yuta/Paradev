@@ -13,6 +13,10 @@ import {
 	type ExternalWorktreeRepo,
 } from "../../projects/external-worktrees/index.ts";
 import {
+	findLocalRepos,
+	type LocalRepo,
+} from "../../projects/local-repos/index.ts";
+import {
 	getGitAuthorName,
 	type ResolvedGitInfo,
 	readGitIdentity,
@@ -840,6 +844,15 @@ export const gitDetectExternalWorktreesTask = defineWorkerTask<
 		}),
 });
 
+export const gitFindLocalReposTask = defineWorkerTask<
+	{ homeDir: string; takenPaths: string[] },
+	LocalRepo[]
+>({
+	type: "git/findLocalRepos",
+	handler: async ({ homeDir, takenPaths }) =>
+		findLocalRepos({ homeDir, takenPaths: new Set(takenPaths) }),
+});
+
 const SNAPSHOT_COMMIT_MESSAGE = "Work in progress, moved to a cloud workspace";
 /** Used only when git has no identity of the user's own. */
 const SNAPSHOT_IDENTITY = {
@@ -948,4 +961,5 @@ export const gitTasks = [
 	gitPrHeadBaseTask,
 	gitRestoreWorktreeTask,
 	gitDetectExternalWorktreesTask,
+	gitFindLocalReposTask,
 ];

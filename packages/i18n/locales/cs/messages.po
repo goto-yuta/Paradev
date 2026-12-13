@@ -19,6 +19,15 @@ msgstr " a "
 msgid "- className=\"rounded-sm border border-border bg-background …\""
 msgstr "- className=\"rounded-sm border border-border bg-background …\""
 
+msgid "— found here; starting makes it a project"
+msgstr "— nalezeno zde; spuštěním z něj bude projekt"
+
+msgid "— the project you worked in last"
+msgstr "— naposledy použitý projekt"
+
+msgid "— your sentence named it"
+msgstr "— tvoje věta ho pojmenovala"
+
 msgid ", selected"
 msgstr ", vybráno"
 
@@ -6463,6 +6472,9 @@ msgstr "Nepodařilo se aktualizovat větev"
 #. js-lingui-explicit-id
 msgid "serverError.plugins.credentialUnverified"
 msgstr "Přihlašovací údaje se nepodařilo ověřit: {reason}"
+
+msgid "Couldn't add that repository"
+msgstr "Toto úložiště se nepodařilo přidat"
 
 msgid "Couldn't add them to the group"
 msgstr "Nepodařilo se je přidat do skupiny"
@@ -13774,6 +13786,9 @@ msgstr "Nenalezeny žádné fonty."
 msgid "No git remote detected"
 msgstr "Nenalezen žádný git remote"
 
+msgid "No git repository found on this computer."
+msgstr "Na tomto počítači nebylo nalezeno žádné git úložiště."
+
 msgid "No group"
 msgstr "Bez skupiny"
 
@@ -14416,8 +14431,8 @@ msgstr "Zatím tu nic není."
 msgid "Nothing here."
 msgstr "Nic tu není."
 
-msgid "Nothing is running and nothing waits on you. Start something."
-msgstr "Nic neběží a nic na vás nečeká. Něco začněte."
+msgid "Nothing is running and nothing waits on you."
+msgstr "Nic neběží a nic na tebe nečeká."
 
 msgid "Nothing is running. Archive it and create a new one."
 msgstr "Nic neběží. Archivujte ho a vytvořte nový."
@@ -14639,6 +14654,9 @@ msgstr "Jeden plugin, každý programovací agent: Claude Code, Codex, Cursor, O
 
 msgid "One plugin. Every coding agent."
 msgstr "Jeden plugin. Každý programovací agent."
+
+msgid "One sentence. The project is worked out for you."
+msgstr "Jedna věta. Projekt zjistíme za tebe."
 
 msgid "One step left"
 msgstr "Zbývá jeden krok"
@@ -16099,6 +16117,9 @@ msgstr "zvolte jméno do žebříčku"
 
 msgid "Pick a parent directory"
 msgstr "Vyberte nadřazený adresář"
+
+msgid "Pick a project"
+msgstr "Vyber projekt"
 
 msgid "Pick a project location"
 msgstr "Vyberte umístění projektu"
@@ -17856,8 +17877,14 @@ msgstr "Repozitáře"
 msgid "Repositories accessible through your connected GitHub accounts."
 msgstr "Repozitáře dostupné přes vaše připojené účty GitHub."
 
+msgid "Repositories found on this computer. Pick one to make it a project."
+msgstr "Úložiště nalezená na tomto počítači. Vyber jedno a stane se projektem."
+
 msgid "Repositories from {accountLogin} will stop syncing. Other connected GitHub accounts are not affected. The GitHub App stays installed on {accountLogin}, and you can reconnect at any time."
 msgstr "Repozitáře z {accountLogin} se přestanou synchronizovat. Ostatní připojené účty GitHub to neovlivní. Aplikace GitHub zůstane nainstalovaná na {accountLogin} a kdykoli ji můžete znovu připojit."
+
+msgid "Repositories on this computer"
+msgstr "Úložiště na tomto počítači"
 
 msgid "Repositories refreshed"
 msgstr "Repozitáře obnoveny"
@@ -20638,6 +20665,9 @@ msgstr "Získané hvězdy za den"
 msgid "Stars gained per week"
 msgstr "Získané hvězdy za týden"
 
+msgid "Start"
+msgstr "Začít"
+
 msgctxt "project date"
 msgid "Start"
 msgstr "Začátek"
@@ -20714,6 +20744,9 @@ msgstr "Spustit nebo zastavit spouštěcí příkaz pracovního prostoru"
 
 msgid "Start script"
 msgstr "Spouštěcí skript"
+
+msgid "Start something in one sentence"
+msgstr "Začít něco jednou větou"
 
 msgid "Start voice mode"
 msgstr "Spustit hlasový režim"
@@ -20801,6 +20834,9 @@ msgstr "Spustí v tomto pracovním prostoru novou relaci"
 
 msgid "Starts at {label} when it next wakes"
 msgstr "Při příštím probuzení se spustí ve velikosti {label}"
+
+msgid "Starts in"
+msgstr "Začne v"
 
 msgid "State"
 msgstr "Stav"

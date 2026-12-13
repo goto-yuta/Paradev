@@ -19,6 +19,15 @@ msgstr " và "
 msgid "- className=\"rounded-sm border border-border bg-background …\""
 msgstr "- className=\"rounded-sm border border-border bg-background …\""
 
+msgid "— found here; starting makes it a project"
+msgstr "— tìm thấy ở đây; bắt đầu sẽ thành dự án"
+
+msgid "— the project you worked in last"
+msgstr "— dự án bạn làm gần nhất"
+
+msgid "— your sentence named it"
+msgstr "— câu của bạn đã gọi tên nó"
+
 msgid ", selected"
 msgstr ", đã chọn"
 
@@ -6463,6 +6472,9 @@ msgstr "Không thể cập nhật nhánh"
 #. js-lingui-explicit-id
 msgid "serverError.plugins.credentialUnverified"
 msgstr "Không xác minh được thông tin đăng nhập: {reason}"
+
+msgid "Couldn't add that repository"
+msgstr "Không thêm được kho đó"
 
 msgid "Couldn't add them to the group"
 msgstr "Không thể thêm họ vào nhóm"
@@ -13774,6 +13786,9 @@ msgstr "Không tìm thấy font nào."
 msgid "No git remote detected"
 msgstr "Không phát hiện remote git nào"
 
+msgid "No git repository found on this computer."
+msgstr "Không tìm thấy kho git nào trên máy này."
+
 msgid "No group"
 msgstr "Không có nhóm"
 
@@ -14416,8 +14431,8 @@ msgstr "Chưa có gì ở đây."
 msgid "Nothing here."
 msgstr "Không có gì ở đây."
 
-msgid "Nothing is running and nothing waits on you. Start something."
-msgstr "Không có gì đang chạy và không có gì đang chờ bạn. Hãy bắt đầu điều gì đó."
+msgid "Nothing is running and nothing waits on you."
+msgstr "Không có gì đang chạy và không có gì đang chờ bạn."
 
 msgid "Nothing is running. Archive it and create a new one."
 msgstr "Không có gì đang chạy. Hãy lưu trữ nó và tạo cái mới."
@@ -14639,6 +14654,9 @@ msgstr "Một plugin, mọi agent lập trình: Claude Code, Codex, Cursor, Open
 
 msgid "One plugin. Every coding agent."
 msgstr "Một plugin. Mọi agent lập trình."
+
+msgid "One sentence. The project is worked out for you."
+msgstr "Một câu là đủ. Dự án để chúng tôi đoán."
 
 msgid "One step left"
 msgstr "Còn một bước nữa"
@@ -16099,6 +16117,9 @@ msgstr "chọn một tên cho bảng xếp hạng"
 
 msgid "Pick a parent directory"
 msgstr "Hãy chọn một thư mục cha"
+
+msgid "Pick a project"
+msgstr "Chọn một dự án"
 
 msgid "Pick a project location"
 msgstr "Hãy chọn vị trí dự án"
@@ -17856,8 +17877,14 @@ msgstr "Repository"
 msgid "Repositories accessible through your connected GitHub accounts."
 msgstr "Các kho mã truy cập được qua các tài khoản GitHub đã kết nối."
 
+msgid "Repositories found on this computer. Pick one to make it a project."
+msgstr "Các kho tìm thấy trên máy này. Chọn một cái để biến thành dự án."
+
 msgid "Repositories from {accountLogin} will stop syncing. Other connected GitHub accounts are not affected. The GitHub App stays installed on {accountLogin}, and you can reconnect at any time."
 msgstr "Các kho mã của {accountLogin} sẽ ngừng đồng bộ. Các tài khoản GitHub đã kết nối khác không bị ảnh hưởng. GitHub App vẫn được cài trên {accountLogin} và bạn có thể kết nối lại bất cứ lúc nào."
+
+msgid "Repositories on this computer"
+msgstr "Các kho trên máy này"
 
 msgid "Repositories refreshed"
 msgstr "Đã làm mới repository"
@@ -20638,6 +20665,9 @@ msgstr "Số star tăng mỗi ngày"
 msgid "Stars gained per week"
 msgstr "Số star tăng mỗi tuần"
 
+msgid "Start"
+msgstr "Bắt đầu"
+
 msgctxt "project date"
 msgid "Start"
 msgstr "Bắt đầu"
@@ -20714,6 +20744,9 @@ msgstr "Bắt đầu hoặc dừng lệnh chạy của workspace"
 
 msgid "Start script"
 msgstr "Script khởi động"
+
+msgid "Start something in one sentence"
+msgstr "Bắt đầu một việc bằng một câu"
 
 msgid "Start voice mode"
 msgstr "Bắt đầu chế độ giọng nói"
@@ -20801,6 +20834,9 @@ msgstr "Bắt đầu một phiên mới trong workspace này"
 
 msgid "Starts at {label} when it next wakes"
 msgstr "Sẽ khởi động với {label} ở lần đánh thức tiếp theo"
+
+msgid "Starts in"
+msgstr "Bắt đầu ở"
 
 msgid "State"
 msgstr "Trạng thái"
