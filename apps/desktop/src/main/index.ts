@@ -42,6 +42,7 @@ import {
 	DEFAULT_CONFIRM_ON_QUIT,
 	REGISTERED_PROTOCOL_SCHEMES,
 } from "shared/constants";
+import { getWorkspaceName } from "shared/env.shared";
 import { sweepDevAppProfiles } from "./dev-app-profile-sweep";
 import { registerTelemetryIpc } from "./lib/analytics";
 import { getAppDisplayName } from "./lib/app-display-name";
@@ -145,6 +146,20 @@ if (IS_DEV) {
 			profileName,
 		);
 	}
+}
+
+// A release packaged under its own workspace name keeps its own profile. The
+// legacy-name pin above hands every build the stock install's storage, and
+// with it the stock install's single-instance lock, so without this a
+// side-by-side build exits the moment the stock one is running.
+const packagedWorkspace = IS_DEV ? undefined : getWorkspaceName();
+if (packagedWorkspace) {
+	const profileName = `Paradev-${packagedWorkspace}`;
+	const profilePath = path.join(app.getPath("appData"), profileName);
+	mkdirSync(profilePath, { recursive: true });
+	app.setPath("userData", profilePath);
+	app.setPath("sessionData", profilePath);
+	app.setName(profileName);
 }
 
 // Dev mode: register with execPath + app script so macOS launches Electron with our entry point

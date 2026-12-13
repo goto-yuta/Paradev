@@ -6,10 +6,8 @@ import { useMatchRoute } from "renderer/hooks/useMatchRoute";
 import { useParadevShell } from "renderer/hooks/useParadevShell";
 import { useQuickCreateWorkspace } from "renderer/hooks/useQuickCreateWorkspace";
 import { useHotkey } from "renderer/hotkeys";
-import { DashboardSidebar } from "renderer/routes/_authenticated/_dashboard/components/DashboardSidebar";
 import { DashboardSidebarPortsProvider } from "renderer/routes/_authenticated/_dashboard/components/DashboardSidebar/providers/DashboardSidebarPortsProvider";
 import { PortForwardsProvider } from "renderer/routes/_authenticated/_dashboard/components/DashboardSidebar/providers/PortForwardsProvider";
-import { WorkspaceSidebarPanel } from "renderer/routes/_authenticated/_dashboard/components/WorkspaceSidebarPanel";
 import { useHistoryNavigationShortcuts } from "renderer/routes/_authenticated/_dashboard/hooks/useHistoryNavigationShortcuts";
 import { useOpenNewWorkspaceInViewedProject } from "renderer/routes/_authenticated/_dashboard/hooks/useOpenNewWorkspaceInViewedProject";
 import { useResumeMovesToThisComputer } from "renderer/routes/_authenticated/_dashboard/hooks/useResumeMovesToThisComputer";
@@ -33,13 +31,10 @@ import { RestoreCloudWorkspaceMount } from "./components/RestoreCloudWorkspaceMo
 import { SaveAsEnvironmentMount } from "./components/SaveAsEnvironmentMount";
 import { TitleBar } from "./components/TitleBar";
 import { TitleBarSlotsProvider } from "./providers/TitleBarSlotsProvider";
-import { browserRuntimeRegistry } from "./workspace/$workspaceId/hooks/usePaneRegistry/components/BrowserPane/browserRuntimeRegistry";
 
 export const Route = createFileRoute("/_authenticated/_dashboard")({
 	component: DashboardLayout,
 });
-
-const browserPaneHold = browserRuntimeRegistry.createHold();
 
 function DashboardLayout() {
 	const navigate = useNavigate();
@@ -136,19 +131,6 @@ function DashboardLayout() {
 		{ enabled: !!currentWorkspaceId && !!currentWorkspace },
 	);
 
-	// The collapsed rail's top strip continues the page's header row, so the
-	// panel must not draw its own full-height border: the sidebar's inner
-	// border, which stops below the strip, is the only divider.
-	const railContinuesHeaderRow = isWorkspaceSidebarCollapsed;
-
-	const sidebarPanel = (
-		<WorkspaceSidebarPanel
-			className={railContinuesHeaderRow ? "border-r-0" : undefined}
-		>
-			<DashboardSidebar isCollapsed={isWorkspaceSidebarCollapsed} />
-		</WorkspaceSidebarPanel>
-	);
-
 	const content = (
 		<ContentBoundary>
 			<Outlet />
@@ -190,17 +172,7 @@ function DashboardLayout() {
 								<TitleBar />
 								<div className="flex min-h-0 flex-1">
 									<NavigationRail />
-									<WorkspaceSidebarPanel
-										collapsedWidth={0}
-										slides
-										hold={browserPaneHold}
-										className="mb-1.5 h-auto self-stretch rounded-l-[10px] border-y border-l border-r-0 bg-sidebar [--sidebar:var(--shell-sidebar)]"
-									>
-										<DashboardSidebar />
-									</WorkspaceSidebarPanel>
-									<ContentCard joinsSidebar={!isWorkspaceSidebarCollapsed}>
-										{content}
-									</ContentCard>
+									<ContentCard joinsSidebar={false}>{content}</ContentCard>
 								</div>
 							</div>
 						</TitleBarSlotsProvider>
@@ -209,7 +181,6 @@ function DashboardLayout() {
 				) : (
 					<div className="flex h-full w-full overflow-hidden">
 						<CommandPaletteHost />
-						{sidebarPanel}
 						<div className="flex flex-1 flex-col min-w-0 min-h-0">
 							<div className="flex flex-1 min-h-0 min-w-0 overflow-hidden">
 								<div className="relative flex flex-1 min-h-0 min-w-0">
