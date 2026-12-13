@@ -1,5 +1,4 @@
 import * as Sentry from "@sentry/core";
-import { DRIVE_VERSION, FIRST_VERSION } from "@superset/db/schema";
 import { sandboxAgentToolsDrive } from "@superset/shared/sandbox/contract";
 import { currentBundleSha } from "../../router/environment/current-bundle";
 import { findDrive } from "./vercel";
@@ -27,19 +26,9 @@ export async function regionHasDrives(
 			),
 			timedOut,
 		]);
-		return drive !== null;
+		return Boolean(drive);
 	} catch (error) {
 		Sentry.captureException(error, { tags: { region } });
 		return false;
 	}
-}
-
-/** The version a new environment records: drives wherever the region has them. */
-export async function newEnvironmentVersion(
-	region: string,
-	timeoutMs?: number,
-): Promise<number> {
-	return (await regionHasDrives(region, timeoutMs))
-		? DRIVE_VERSION
-		: FIRST_VERSION;
 }

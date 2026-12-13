@@ -141,7 +141,7 @@ msgstr "{0, plural, one {# automazione ripresa} other {# automazioni riprese}}"
 msgid "{0, plural, one {# changed file} other {# changed files}}"
 msgstr "{0, plural, one {# file modificato} other {# file modificati}}"
 
-#. placeholder {0}: titles.length
+#. placeholder {0}: chats.length
 msgid "{0, plural, one {# chat closed} other {# chats closed}}"
 msgstr "{0, plural, one {# chat chiusa} other {# chat chiuse}}"
 
@@ -283,6 +283,10 @@ msgstr "{0, plural, one {# riuscito} other {# riusciti}}"
 #. placeholder {0}: TASKS.length
 msgid "{0, plural, one {# task} other {# tasks}}"
 msgstr "{0, plural, one {# task} other {# task}}"
+
+#. placeholder {0}: terminals.length
+msgid "{0, plural, one {# terminal closed} other {# terminals closed}}"
+msgstr "{0, plural, one {# terminale chiuso} other {# terminali chiusi}}"
 
 #. placeholder {0}: person.runningTerminalCount
 msgid "{0, plural, one {# terminal running} other {# terminals running}}"
@@ -1172,14 +1176,11 @@ msgstr "Tema {kindLabel}"
 msgid "{label} access to {pluginName}"
 msgstr "Accesso {label} a {pluginName}"
 
-msgid "{label} left"
-msgstr "{label} rimanente"
-
 msgid "{label} quota used: {summary}. Open usage settings"
 msgstr "Quota usata di {label}: {summary}. Apri le impostazioni di utilizzo"
 
-msgid "{left}% left"
-msgstr "{left}% rimanente"
+msgid "{label} used"
+msgstr "{label} utilizzato"
 
 msgid "{level} · {gate} · {statusLabel}"
 msgstr "{level} · {gate} · {statusLabel}"
@@ -1970,9 +1971,6 @@ msgstr "Una pagina può salvare la risposta di ogni lettore, quindi un sondaggio
 
 msgid "A practical TypeScript problem, like the ones we solve every day. No algorithm puzzles."
 msgstr "Un problema pratico in TypeScript, come quelli che risolviamo ogni giorno. Niente rompicapi algoritmici."
-
-msgid "A process is still running in this tab"
-msgstr "In questa scheda c'è ancora un processo in esecuzione"
 
 msgid "A process is still running in this terminal"
 msgstr "In questo terminale c'è ancora un processo in esecuzione"
@@ -5058,9 +5056,6 @@ msgstr "Chiudi il filtro delle revisioni"
 msgid "Close session"
 msgstr "Chiudi la sessione"
 
-msgid "Close tab"
-msgstr "Chiudi la scheda"
-
 msgid "Close Tab"
 msgstr "Chiudi scheda"
 
@@ -5116,9 +5111,6 @@ msgstr "Chiudendo queste porte terminerai i processi che le usano."
 
 msgid "Closing this port will end the process using it."
 msgstr "Chiudendo questa porta terminerai il processo che la usa."
-
-msgid "Closing this tab will end the running process."
-msgstr "Chiudendo questa scheda terminerai il processo in esecuzione."
 
 msgid "Closing this terminal will end the running process."
 msgstr "Chiudendo questo terminale terminerai il processo in esecuzione."
@@ -5760,9 +5752,6 @@ msgstr "Connessione a {deviceName}…"
 msgid "Connecting to the desktop…"
 msgstr "Connessione al desktop…"
 
-msgid "Connecting to the workspace"
-msgstr "Connessione al workspace"
-
 msgid "Connecting…"
 msgstr "Connessione…"
 
@@ -6247,6 +6236,9 @@ msgstr "Impossibile elencare la directory"
 msgid "Could not load agents from {0}"
 msgstr "Impossibile caricare gli agenti da {0}"
 
+msgid "Could not load API keys."
+msgstr "Impossibile caricare le chiavi API."
+
 msgid "Could not load billing."
 msgstr "Impossibile caricare la fatturazione."
 
@@ -6259,17 +6251,29 @@ msgstr "Impossibile caricare gli ambienti."
 msgid "Could not load image"
 msgstr "Impossibile caricare l'immagine"
 
+msgid "Could not load invitations."
+msgstr "Impossibile caricare gli inviti."
+
 msgid "Could not load members."
 msgstr "Impossibile caricare i membri."
 
 msgid "Could not load plans."
 msgstr "Impossibile caricare i piani."
 
+msgid "Could not load plugins."
+msgstr "Impossibile caricare i plugin."
+
 msgid "Could not load plugins. Check your connection and try again."
 msgstr "Impossibile caricare i plugin. Controlla la connessione e riprova."
 
 msgid "Could not load presets from the host"
 msgstr "Impossibile caricare i preset dall'host"
+
+msgid "Could not load repositories."
+msgstr "Impossibile caricare i repository."
+
+msgid "Could not load teams."
+msgstr "Impossibile caricare i team."
 
 msgid "Could not load this diff"
 msgstr "Impossibile caricare questo diff"
@@ -6282,6 +6286,9 @@ msgstr "Impossibile caricare questa pull request."
 
 msgid "Could not load your agent accounts."
 msgstr "Impossibile caricare gli account dei tuoi agenti."
+
+msgid "Could not load your GitHub connection"
+msgstr "Impossibile caricare la tua connessione GitHub"
 
 msgid "Could not load your machines"
 msgstr "Impossibile caricare le tue macchine"
@@ -6521,6 +6528,9 @@ msgstr "Impossibile verificare lo spostamento"
 
 msgid "Couldn't check what removing this member affects"
 msgstr "Impossibile verificare cosa comporta la rimozione di questo membro"
+
+msgid "Couldn't close the terminal"
+msgstr "Non è stato possibile chiudere il terminale"
 
 msgid "Couldn't confirm star status. Check that the GitHub CLI (`gh`) is installed, signed in, and that you have a network connection"
 msgstr "Impossibile confermare lo stato della star. Controlla che la CLI di GitHub (`gh`) sia installata, che tu abbia effettuato l'accesso e che ci sia connessione di rete"
@@ -7019,6 +7029,9 @@ msgstr "Crea progetto…"
 msgid "Create pull request"
 msgstr "Crea la pull request"
 
+msgid "Create section"
+msgstr "Crea sezione"
+
 msgid "Create stack"
 msgstr "Crea stack"
 
@@ -7166,9 +7179,6 @@ msgstr "Creazione della PR…"
 msgctxt "Paradev tool"
 msgid "Creating project"
 msgstr "Creazione del progetto"
-
-msgid "Creating sandbox"
-msgstr "Creazione della sandbox"
 
 msgid "Creating session"
 msgstr "Creazione della sessione"
@@ -8298,9 +8308,6 @@ msgstr "Rilascia per allegare"
 
 msgid "Drop to import"
 msgstr "Rilascia per importare"
-
-msgid "Drop to pin"
-msgstr "Rilascia per fissare"
 
 msgid "Drop to unpin"
 msgstr "Rilascia per rimuovere dai fissati"
@@ -10327,6 +10334,9 @@ msgstr "Nome del gruppo"
 
 msgid "Group new branches under a folder."
 msgstr "Raggruppa i nuovi branch sotto una cartella."
+
+msgid "Group projects however you like"
+msgstr "Raggruppa i progetti come preferisci"
 
 msgid "Grouping"
 msgstr "Raggruppamento"
@@ -12581,9 +12591,6 @@ msgstr "Gestisci il piano"
 msgid "Manage plugins…"
 msgstr "Gestisci i plugin…"
 
-msgid "Manage sessions"
-msgstr "Gestisci le sessioni"
-
 msgid "Manage tasks from Slack conversations."
 msgstr "Gestisci i task dalle conversazioni Slack."
 
@@ -13265,6 +13272,9 @@ msgstr "Richiedono un collegamento a livello di app (stato dei form, dati dei gr
 msgid "need attention"
 msgstr "richiedono attenzione"
 
+msgid "Need help? Email <0>{supportEmail}</0>."
+msgstr "Serve aiuto? Contatta <0>{supportEmail}</0>."
+
 msgid "Need live chat/tool-call state (ToolUIPart, streams) or an app shell"
 msgstr "Richiede uno stato live di chat/chiamate agli strumenti (ToolUIPart, stream) o una shell dell'app"
 
@@ -13414,6 +13424,12 @@ msgstr "Nuovo progetto"
 
 msgid "New push to branch"
 msgstr "Nuovo push sul branch"
+
+msgid "New section"
+msgstr "Nuova sezione"
+
+msgid "New section…"
+msgstr "Nuova sezione…"
 
 msgid "New session"
 msgstr "Nuova sessione"
@@ -14116,9 +14132,6 @@ msgstr "Nessun ruolo fa per me. Devo comunque contattarvi?"
 
 msgid "No runs yet"
 msgstr "Nessuna esecuzione"
-
-msgid "No saved workspaces"
-msgstr "Nessun workspace salvato"
 
 msgid "No screenshots yet"
 msgstr "Ancora nessuno screenshot"
@@ -15393,6 +15406,9 @@ msgstr "Facoltativo. Ci aiuta a capire cosa funziona."
 
 msgid "Options"
 msgstr "Opzioni"
+
+msgid "Options for {groupName}"
+msgstr "Opzioni per {groupName}"
 
 msgid "or paste .env contents in Key input"
 msgstr "oppure incolla il contenuto di un .env nel campo Chiave"
@@ -17600,6 +17616,9 @@ msgstr "Rimuovi allegato"
 msgid "Remove filter"
 msgstr "Rimuovi filtro"
 
+msgid "Remove from {currentGroupName}"
+msgstr "Rimuovi da {currentGroupName}"
+
 msgid "Remove from favorites"
 msgstr "Rimuovi dai preferiti"
 
@@ -17662,6 +17681,9 @@ msgstr "Rimuovi repository"
 
 msgid "Remove script"
 msgstr "Rimuovi lo script"
+
+msgid "Remove section"
+msgstr "Rimuovi sezione"
 
 msgid "Remove team member?"
 msgstr "Rimuovere il membro del team?"
@@ -17768,6 +17790,9 @@ msgstr "Rinomina l'host"
 
 msgid "Rename page"
 msgstr "Rinomina pagina"
+
+msgid "Rename section"
+msgstr "Rinomina sezione"
 
 msgid "Rename session"
 msgstr "Rinomina la sessione"
@@ -19155,6 +19180,9 @@ msgstr "Secondario"
 msgid "Secret Shift Lead"
 msgstr "Caposquadra Segreto"
 
+msgid "Section"
+msgstr "Sezione"
+
 msgid "Section name"
 msgstr "Nome della sezione"
 
@@ -19395,9 +19423,6 @@ msgstr "Self-hosted"
 
 msgid "Send"
 msgstr "Invia"
-
-msgid "Send a message to start this chat."
-msgstr "Invia un messaggio per iniziare questa chat."
 
 msgid "Send an invitation to join {organizationName}. Expires in 48 hours."
 msgstr "Invia un invito a entrare in {organizationName}. Scade tra 48 ore."
@@ -20852,9 +20877,6 @@ msgstr "Avvio del workspace"
 msgid "Starting up. This should only take a moment."
 msgstr "Avvio in corso. Dovrebbe volerci solo un momento."
 
-msgid "Starting workspace"
-msgstr "Avvio del workspace"
-
 msgid "Starting…"
 msgstr "Avvio…"
 
@@ -21506,6 +21528,9 @@ msgstr "Terminale"
 msgid "Terminal agent launch configuration"
 msgstr "Configurazione di avvio dell'agente da terminale"
 
+msgid "Terminal closed"
+msgstr "Terminale chiuso"
+
 msgid "Terminal command"
 msgstr "Comando del terminale"
 
@@ -21770,6 +21795,9 @@ msgstr "La connessione è stata chiusa"
 
 msgid "The connection was lost."
 msgstr "La connessione si è interrotta."
+
+msgid "The current build has no template to build on; restore an earlier build, then build again"
+msgstr "La build attuale non ha un modello su cui costruire; ripristina una build precedente, poi esegui di nuovo la build"
 
 msgid "The current prompt will be replaced with the selected version. A new \"Restored\" entry will be added to history so you can undo this."
 msgstr "Il prompt attuale verrà sostituito con la versione selezionata. Verrà aggiunta alla cronologia una nuova voce \"Ripristinato\", così puoi annullare l'operazione."
@@ -22123,6 +22151,9 @@ msgstr "Il team"
 msgid "The team invitation has either expired or doesn't exist. Request a new link from the team owner or check the URL to make sure it is entered correctly."
 msgstr "L'invito al team è scaduto oppure non esiste. Chiedi un nuovo link al proprietario del team o controlla che l'URL sia corretto."
 
+msgid "The template for new workspaces could not be made; the current build was kept"
+msgstr "Non è stato possibile creare il modello per i nuovi spazi di lavoro; la build attuale è stata mantenuta"
+
 msgid "The title shows everywhere this page is listed and in its link preview."
 msgstr "Il titolo compare ovunque questa pagina sia elencata e nell'anteprima del suo link."
 
@@ -22376,6 +22407,9 @@ msgstr "Questo ambiente non ha repository. Crea un ambiente con repository nelle
 
 msgid "This environment opens {environmentRepository}, not {repository}"
 msgstr "Questo ambiente apre {environmentRepository}, non {repository}"
+
+msgid "This environment's current build has no template for new workspaces. Restore an earlier build in the environment's history, then start the workspace again"
+msgstr "La build attuale di questo ambiente non ha un modello per i nuovi spazi di lavoro. Ripristina una build precedente nella cronologia dell'ambiente, poi avvia di nuovo lo spazio di lavoro"
 
 msgid "this file"
 msgstr "questo file"
@@ -22701,6 +22735,9 @@ msgstr "Questo workspace non ha utilizzo in questo periodo."
 
 msgid "This workspace isn't on a host this app can reach."
 msgstr "Questo workspace non si trova su un host raggiungibile da questa app."
+
+msgid "This workspace keeps its files on the old storage layout, so it cannot be saved as an environment. Start a new workspace and save that one instead"
+msgstr "Questo spazio di lavoro conserva i file con il vecchio layout di archiviazione, quindi non può essere salvato come ambiente. Avvia un nuovo spazio di lavoro e salva quello"
 
 msgid "This workspace may have been removed, or you no longer have access to it."
 msgstr "Questo workspace potrebbe essere stato rimosso oppure non hai più accesso."

@@ -141,7 +141,7 @@ msgstr "{0, plural, one {# automation resumed} other {# automations resumed}}"
 msgid "{0, plural, one {# changed file} other {# changed files}}"
 msgstr "{0, plural, one {# changed file} other {# changed files}}"
 
-#. placeholder {0}: titles.length
+#. placeholder {0}: chats.length
 msgid "{0, plural, one {# chat closed} other {# chats closed}}"
 msgstr "{0, plural, one {# chat closed} other {# chats closed}}"
 
@@ -283,6 +283,10 @@ msgstr "{0, plural, one {# successful} other {# successful}}"
 #. placeholder {0}: TASKS.length
 msgid "{0, plural, one {# task} other {# tasks}}"
 msgstr "{0, plural, one {# task} other {# tasks}}"
+
+#. placeholder {0}: terminals.length
+msgid "{0, plural, one {# terminal closed} other {# terminals closed}}"
+msgstr "{0, plural, one {# terminal closed} other {# terminals closed}}"
 
 #. placeholder {0}: person.runningTerminalCount
 msgid "{0, plural, one {# terminal running} other {# terminals running}}"
@@ -1172,14 +1176,11 @@ msgstr "{kindLabel} theme"
 msgid "{label} access to {pluginName}"
 msgstr "{label} access to {pluginName}"
 
-msgid "{label} left"
-msgstr "{label} left"
-
 msgid "{label} quota used: {summary}. Open usage settings"
 msgstr "{label} quota used: {summary}. Open usage settings"
 
-msgid "{left}% left"
-msgstr "{left}% left"
+msgid "{label} used"
+msgstr "{label} used"
 
 msgid "{level} · {gate} · {statusLabel}"
 msgstr "{level} · {gate} · {statusLabel}"
@@ -1970,9 +1971,6 @@ msgstr "A page can save each reader's answer, so a poll works with no backend."
 
 msgid "A practical TypeScript problem, like the ones we solve every day. No algorithm puzzles."
 msgstr "A practical TypeScript problem, like the ones we solve every day. No algorithm puzzles."
-
-msgid "A process is still running in this tab"
-msgstr "A process is still running in this tab"
 
 msgid "A process is still running in this terminal"
 msgstr "A process is still running in this terminal"
@@ -5058,9 +5056,6 @@ msgstr "Close review filter"
 msgid "Close session"
 msgstr "Close session"
 
-msgid "Close tab"
-msgstr "Close tab"
-
 msgid "Close Tab"
 msgstr "Close Tab"
 
@@ -5116,9 +5111,6 @@ msgstr "Closing these ports will end the processes using them."
 
 msgid "Closing this port will end the process using it."
 msgstr "Closing this port will end the process using it."
-
-msgid "Closing this tab will end the running process."
-msgstr "Closing this tab will end the running process."
 
 msgid "Closing this terminal will end the running process."
 msgstr "Closing this terminal will end the running process."
@@ -5760,9 +5752,6 @@ msgstr "Connecting to {deviceName}…"
 msgid "Connecting to the desktop…"
 msgstr "Connecting to the desktop…"
 
-msgid "Connecting to the workspace"
-msgstr "Connecting to the workspace"
-
 msgid "Connecting…"
 msgstr "Connecting…"
 
@@ -6247,6 +6236,9 @@ msgstr "Could not list directory"
 msgid "Could not load agents from {0}"
 msgstr "Could not load agents from {0}"
 
+msgid "Could not load API keys."
+msgstr "Could not load API keys."
+
 msgid "Could not load billing."
 msgstr "Could not load billing."
 
@@ -6259,17 +6251,29 @@ msgstr "Could not load environments."
 msgid "Could not load image"
 msgstr "Could not load image"
 
+msgid "Could not load invitations."
+msgstr "Could not load invitations."
+
 msgid "Could not load members."
 msgstr "Could not load members."
 
 msgid "Could not load plans."
 msgstr "Could not load plans."
 
+msgid "Could not load plugins."
+msgstr "Could not load plugins."
+
 msgid "Could not load plugins. Check your connection and try again."
 msgstr "Could not load plugins. Check your connection and try again."
 
 msgid "Could not load presets from the host"
 msgstr "Could not load presets from the host"
+
+msgid "Could not load repositories."
+msgstr "Could not load repositories."
+
+msgid "Could not load teams."
+msgstr "Could not load teams."
 
 msgid "Could not load this diff"
 msgstr "Could not load this diff"
@@ -6282,6 +6286,9 @@ msgstr "Could not load this pull request."
 
 msgid "Could not load your agent accounts."
 msgstr "Could not load your agent accounts."
+
+msgid "Could not load your GitHub connection"
+msgstr "Could not load your GitHub connection"
 
 msgid "Could not load your machines"
 msgstr "Could not load your machines"
@@ -6521,6 +6528,9 @@ msgstr "Couldn't check the move"
 
 msgid "Couldn't check what removing this member affects"
 msgstr "Couldn't check what removing this member affects"
+
+msgid "Couldn't close the terminal"
+msgstr "Couldn't close the terminal"
 
 msgid "Couldn't confirm star status. Check that the GitHub CLI (`gh`) is installed, signed in, and that you have a network connection"
 msgstr "Couldn't confirm star status. Check that the GitHub CLI (`gh`) is installed, signed in, and that you have a network connection"
@@ -7019,6 +7029,9 @@ msgstr "Create project…"
 msgid "Create pull request"
 msgstr "Create pull request"
 
+msgid "Create section"
+msgstr "Create section"
+
 msgid "Create stack"
 msgstr "Create stack"
 
@@ -7166,9 +7179,6 @@ msgstr "Creating PR..."
 msgctxt "Paradev tool"
 msgid "Creating project"
 msgstr "Creating project"
-
-msgid "Creating sandbox"
-msgstr "Creating sandbox"
 
 msgid "Creating session"
 msgstr "Creating session"
@@ -8298,9 +8308,6 @@ msgstr "Drop to attach"
 
 msgid "Drop to import"
 msgstr "Drop to import"
-
-msgid "Drop to pin"
-msgstr "Drop to pin"
 
 msgid "Drop to unpin"
 msgstr "Drop to unpin"
@@ -10327,6 +10334,9 @@ msgstr "Group name"
 
 msgid "Group new branches under a folder."
 msgstr "Group new branches under a folder."
+
+msgid "Group projects however you like"
+msgstr "Group projects however you like"
 
 msgid "Grouping"
 msgstr "Grouping"
@@ -12581,9 +12591,6 @@ msgstr "Manage Plan"
 msgid "Manage plugins…"
 msgstr "Manage plugins…"
 
-msgid "Manage sessions"
-msgstr "Manage sessions"
-
 msgid "Manage tasks from Slack conversations."
 msgstr "Manage tasks from Slack conversations."
 
@@ -13265,6 +13272,9 @@ msgstr "Need app-level wiring (form state, chart data, app shell)"
 msgid "need attention"
 msgstr "need attention"
 
+msgid "Need help? Email <0>{supportEmail}</0>."
+msgstr "Need help? Email <0>{supportEmail}</0>."
+
 msgid "Need live chat/tool-call state (ToolUIPart, streams) or an app shell"
 msgstr "Need live chat/tool-call state (ToolUIPart, streams) or an app shell"
 
@@ -13414,6 +13424,12 @@ msgstr "New project"
 
 msgid "New push to branch"
 msgstr "New push to branch"
+
+msgid "New section"
+msgstr "New section"
+
+msgid "New section…"
+msgstr "New section…"
 
 msgid "New session"
 msgstr "New session"
@@ -14116,9 +14132,6 @@ msgstr "No role fits me. Should I still reach out?"
 
 msgid "No runs yet"
 msgstr "No runs yet"
-
-msgid "No saved workspaces"
-msgstr "No saved workspaces"
 
 msgid "No screenshots yet"
 msgstr "No screenshots yet"
@@ -15393,6 +15406,9 @@ msgstr "Optional. Helps us learn what works."
 
 msgid "Options"
 msgstr "Options"
+
+msgid "Options for {groupName}"
+msgstr "Options for {groupName}"
 
 msgid "or paste .env contents in Key input"
 msgstr "or paste .env contents in Key input"
@@ -17600,6 +17616,9 @@ msgstr "Remove attachment"
 msgid "Remove filter"
 msgstr "Remove filter"
 
+msgid "Remove from {currentGroupName}"
+msgstr "Remove from {currentGroupName}"
+
 msgid "Remove from favorites"
 msgstr "Remove from favorites"
 
@@ -17662,6 +17681,9 @@ msgstr "Remove repository"
 
 msgid "Remove script"
 msgstr "Remove script"
+
+msgid "Remove section"
+msgstr "Remove section"
 
 msgid "Remove team member?"
 msgstr "Remove team member?"
@@ -17768,6 +17790,9 @@ msgstr "Rename host"
 
 msgid "Rename page"
 msgstr "Rename page"
+
+msgid "Rename section"
+msgstr "Rename section"
 
 msgid "Rename session"
 msgstr "Rename session"
@@ -19155,6 +19180,9 @@ msgstr "Secondary"
 msgid "Secret Shift Lead"
 msgstr "Secret Shift Lead"
 
+msgid "Section"
+msgstr "Section"
+
 msgid "Section name"
 msgstr "Section name"
 
@@ -19395,9 +19423,6 @@ msgstr "Self-hosted"
 
 msgid "Send"
 msgstr "Send"
-
-msgid "Send a message to start this chat."
-msgstr "Send a message to start this chat."
 
 msgid "Send an invitation to join {organizationName}. Expires in 48 hours."
 msgstr "Send an invitation to join {organizationName}. Expires in 48 hours."
@@ -20852,9 +20877,6 @@ msgstr "Starting the workspace"
 msgid "Starting up. This should only take a moment."
 msgstr "Starting up. This should only take a moment."
 
-msgid "Starting workspace"
-msgstr "Starting workspace"
-
 msgid "Starting…"
 msgstr "Starting…"
 
@@ -21506,6 +21528,9 @@ msgstr "Terminal"
 msgid "Terminal agent launch configuration"
 msgstr "Terminal agent launch configuration"
 
+msgid "Terminal closed"
+msgstr "Terminal closed"
+
 msgid "Terminal command"
 msgstr "Terminal command"
 
@@ -21770,6 +21795,9 @@ msgstr "The connection was closed"
 
 msgid "The connection was lost."
 msgstr "The connection was lost."
+
+msgid "The current build has no template to build on; restore an earlier build, then build again"
+msgstr "The current build has no template to build on; restore an earlier build, then build again"
 
 msgid "The current prompt will be replaced with the selected version. A new \"Restored\" entry will be added to history so you can undo this."
 msgstr "The current prompt will be replaced with the selected version. A new \"Restored\" entry will be added to history so you can undo this."
@@ -22123,6 +22151,9 @@ msgstr "The team"
 msgid "The team invitation has either expired or doesn't exist. Request a new link from the team owner or check the URL to make sure it is entered correctly."
 msgstr "The team invitation has either expired or doesn't exist. Request a new link from the team owner or check the URL to make sure it is entered correctly."
 
+msgid "The template for new workspaces could not be made; the current build was kept"
+msgstr "The template for new workspaces could not be made; the current build was kept"
+
 msgid "The title shows everywhere this page is listed and in its link preview."
 msgstr "The title shows everywhere this page is listed and in its link preview."
 
@@ -22376,6 +22407,9 @@ msgstr "This environment has no repositories. Create an environment with reposit
 
 msgid "This environment opens {environmentRepository}, not {repository}"
 msgstr "This environment opens {environmentRepository}, not {repository}"
+
+msgid "This environment's current build has no template for new workspaces. Restore an earlier build in the environment's history, then start the workspace again"
+msgstr "This environment's current build has no template for new workspaces. Restore an earlier build in the environment's history, then start the workspace again"
 
 msgid "this file"
 msgstr "this file"
@@ -22701,6 +22735,9 @@ msgstr "This workspace has no usage in this period."
 
 msgid "This workspace isn't on a host this app can reach."
 msgstr "This workspace isn't on a host this app can reach."
+
+msgid "This workspace keeps its files on the old storage layout, so it cannot be saved as an environment. Start a new workspace and save that one instead"
+msgstr "This workspace keeps its files on the old storage layout, so it cannot be saved as an environment. Start a new workspace and save that one instead"
 
 msgid "This workspace may have been removed, or you no longer have access to it."
 msgstr "This workspace may have been removed, or you no longer have access to it."

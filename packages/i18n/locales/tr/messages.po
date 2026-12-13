@@ -141,7 +141,7 @@ msgstr "{0, plural, one {# otomasyon devam ettirildi} other {# otomasyon devam e
 msgid "{0, plural, one {# changed file} other {# changed files}}"
 msgstr "{0, plural, one {# değişen dosya} other {# değişen dosya}}"
 
-#. placeholder {0}: titles.length
+#. placeholder {0}: chats.length
 msgid "{0, plural, one {# chat closed} other {# chats closed}}"
 msgstr "{0, plural, other {# sohbet kapatıldı}}"
 
@@ -283,6 +283,10 @@ msgstr "{0, plural, one {# başarılı} other {# başarılı}}"
 #. placeholder {0}: TASKS.length
 msgid "{0, plural, one {# task} other {# tasks}}"
 msgstr "{0, plural, one {# görev} other {# görev}}"
+
+#. placeholder {0}: terminals.length
+msgid "{0, plural, one {# terminal closed} other {# terminals closed}}"
+msgstr "{0, plural, one {# terminal kapatıldı} other {# terminal kapatıldı}}"
 
 #. placeholder {0}: person.runningTerminalCount
 msgid "{0, plural, one {# terminal running} other {# terminals running}}"
@@ -1172,14 +1176,11 @@ msgstr "{kindLabel} tema"
 msgid "{label} access to {pluginName}"
 msgstr "{label} rolünün {pluginName} erişimi"
 
-msgid "{label} left"
-msgstr "{label} kalan"
-
 msgid "{label} quota used: {summary}. Open usage settings"
 msgstr "{label} kullanılan kota: {summary}. Kullanım ayarlarını aç"
 
-msgid "{left}% left"
-msgstr "%{left} kaldı"
+msgid "{label} used"
+msgstr "{label} kullanıldı"
 
 msgid "{level} · {gate} · {statusLabel}"
 msgstr "{level} · {gate} · {statusLabel}"
@@ -1970,9 +1971,6 @@ msgstr "Bir sayfa her okuyucunun yanıtını kaydedebilir, böylece anket arka u
 
 msgid "A practical TypeScript problem, like the ones we solve every day. No algorithm puzzles."
 msgstr "Her gün çözdüklerimize benzer, pratik bir TypeScript problemi. Algoritma bulmacası yok."
-
-msgid "A process is still running in this tab"
-msgstr "Bu sekmede hâlâ bir süreç çalışıyor"
 
 msgid "A process is still running in this terminal"
 msgstr "Bu terminalde hâlâ bir süreç çalışıyor"
@@ -5058,9 +5056,6 @@ msgstr "İnceleme filtresini kapat"
 msgid "Close session"
 msgstr "Oturumu kapat"
 
-msgid "Close tab"
-msgstr "Sekmeyi kapat"
-
 msgid "Close Tab"
 msgstr "Sekmeyi kapat"
 
@@ -5116,9 +5111,6 @@ msgstr "Bu portları kapatmak, onları kullanan süreçleri sonlandırır."
 
 msgid "Closing this port will end the process using it."
 msgstr "Bu portu kapatmak, onu kullanan süreci sonlandırır."
-
-msgid "Closing this tab will end the running process."
-msgstr "Bu sekmeyi kapatmak çalışan süreci sonlandırır."
 
 msgid "Closing this terminal will end the running process."
 msgstr "Bu terminali kapatmak çalışan süreci sonlandırır."
@@ -5760,9 +5752,6 @@ msgstr "{deviceName} cihazına bağlanılıyor…"
 msgid "Connecting to the desktop…"
 msgstr "Masaüstüne bağlanılıyor…"
 
-msgid "Connecting to the workspace"
-msgstr "Çalışma alanına bağlanılıyor"
-
 msgid "Connecting…"
 msgstr "Bağlanılıyor…"
 
@@ -6247,6 +6236,9 @@ msgstr "Dizin listelenemedi"
 msgid "Could not load agents from {0}"
 msgstr "{0} üzerinden ajanlar yüklenemedi"
 
+msgid "Could not load API keys."
+msgstr "API anahtarları yüklenemedi."
+
 msgid "Could not load billing."
 msgstr "Faturalandırma yüklenemedi."
 
@@ -6259,17 +6251,29 @@ msgstr "Ortamlar yüklenemedi."
 msgid "Could not load image"
 msgstr "Görsel yüklenemedi"
 
+msgid "Could not load invitations."
+msgstr "Davetler yüklenemedi."
+
 msgid "Could not load members."
 msgstr "Üyeler yüklenemedi."
 
 msgid "Could not load plans."
 msgstr "Planlar yüklenemedi."
 
+msgid "Could not load plugins."
+msgstr "Eklentiler yüklenemedi."
+
 msgid "Could not load plugins. Check your connection and try again."
 msgstr "Eklentiler yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin."
 
 msgid "Could not load presets from the host"
 msgstr "Host'tan hazır ayarlar yüklenemedi"
+
+msgid "Could not load repositories."
+msgstr "Depolar yüklenemedi."
+
+msgid "Could not load teams."
+msgstr "Takımlar yüklenemedi."
 
 msgid "Could not load this diff"
 msgstr "Bu fark yüklenemedi"
@@ -6282,6 +6286,9 @@ msgstr "Bu pull request yüklenemedi."
 
 msgid "Could not load your agent accounts."
 msgstr "Ajan hesaplarınız yüklenemedi."
+
+msgid "Could not load your GitHub connection"
+msgstr "GitHub bağlantınız yüklenemedi"
 
 msgid "Could not load your machines"
 msgstr "Makineleriniz yüklenemedi"
@@ -6521,6 +6528,9 @@ msgstr "Taşıma kontrol edilemedi"
 
 msgid "Couldn't check what removing this member affects"
 msgstr "Bu üyeyi kaldırmanın nelere etki edeceği kontrol edilemedi"
+
+msgid "Couldn't close the terminal"
+msgstr "Terminal kapatılamadı"
 
 msgid "Couldn't confirm star status. Check that the GitHub CLI (`gh`) is installed, signed in, and that you have a network connection"
 msgstr "Yıldız durumu doğrulanamadı. GitHub CLI'nin (`gh`) kurulu ve oturum açmış olduğunu ve ağ bağlantınızın bulunduğunu kontrol edin"
@@ -7019,6 +7029,9 @@ msgstr "Proje oluştur…"
 msgid "Create pull request"
 msgstr "Pull request oluştur"
 
+msgid "Create section"
+msgstr "Bölüm oluştur"
+
 msgid "Create stack"
 msgstr "Yığın oluştur"
 
@@ -7166,9 +7179,6 @@ msgstr "PR oluşturuluyor…"
 msgctxt "Paradev tool"
 msgid "Creating project"
 msgstr "Proje oluşturuluyor"
-
-msgid "Creating sandbox"
-msgstr "Sandbox oluşturuluyor"
 
 msgid "Creating session"
 msgstr "Oturum oluşturuluyor"
@@ -8298,9 +8308,6 @@ msgstr "Eklemek için bırakın"
 
 msgid "Drop to import"
 msgstr "İçe aktarmak için bırakın"
-
-msgid "Drop to pin"
-msgstr "Sabitlemek için bırakın"
 
 msgid "Drop to unpin"
 msgstr "Sabitlemeyi kaldırmak için bırakın"
@@ -10327,6 +10334,9 @@ msgstr "Grup adı"
 
 msgid "Group new branches under a folder."
 msgstr "Yeni dalları bir klasör altında toplayın."
+
+msgid "Group projects however you like"
+msgstr "Projeleri dilediğiniz gibi gruplayın"
 
 msgid "Grouping"
 msgstr "Gruplama"
@@ -12581,9 +12591,6 @@ msgstr "Planı yönet"
 msgid "Manage plugins…"
 msgstr "Eklentileri yönet…"
 
-msgid "Manage sessions"
-msgstr "Oturumları yönet"
-
 msgid "Manage tasks from Slack conversations."
 msgstr "Görevleri Slack konuşmalarından yönetin."
 
@@ -13265,6 +13272,9 @@ msgstr "Uygulama düzeyinde bağlantı gerekir (form durumu, grafik verisi, uygu
 msgid "need attention"
 msgstr "ilgi bekliyor"
 
+msgid "Need help? Email <0>{supportEmail}</0>."
+msgstr "Yardıma mı ihtiyacınız var? <0>{supportEmail}</0> adresine yazın."
+
 msgid "Need live chat/tool-call state (ToolUIPart, streams) or an app shell"
 msgstr "Canlı sohbet/araç çağrısı durumu (ToolUIPart, akışlar) veya bir uygulama kabuğu gerekir"
 
@@ -13414,6 +13424,12 @@ msgstr "Yeni proje"
 
 msgid "New push to branch"
 msgstr "Dala yeni push"
+
+msgid "New section"
+msgstr "Yeni bölüm"
+
+msgid "New section…"
+msgstr "Yeni bölüm…"
 
 msgid "New session"
 msgstr "Yeni oturum"
@@ -14116,9 +14132,6 @@ msgstr "Bana uyan bir pozisyon yok. Yine de iletişime geçmeli miyim?"
 
 msgid "No runs yet"
 msgstr "Henüz çalıştırma yok"
-
-msgid "No saved workspaces"
-msgstr "Kayıtlı çalışma alanı yok"
 
 msgid "No screenshots yet"
 msgstr "Henüz ekran görüntüsü yok"
@@ -15393,6 +15406,9 @@ msgstr "İsteğe bağlı. Neyin işe yaradığını anlamamıza yardımcı olur.
 
 msgid "Options"
 msgstr "Seçenekler"
+
+msgid "Options for {groupName}"
+msgstr "{groupName} seçenekleri"
 
 msgid "or paste .env contents in Key input"
 msgstr "veya .env içeriğini Anahtar alanına yapıştırın"
@@ -17600,6 +17616,9 @@ msgstr "Eki kaldır"
 msgid "Remove filter"
 msgstr "Filtreyi kaldır"
 
+msgid "Remove from {currentGroupName}"
+msgstr "{currentGroupName} bölümünden çıkar"
+
 msgid "Remove from favorites"
 msgstr "Favorilerden kaldır"
 
@@ -17662,6 +17681,9 @@ msgstr "Depoyu kaldır"
 
 msgid "Remove script"
 msgstr "Betiği kaldır"
+
+msgid "Remove section"
+msgstr "Bölümü kaldır"
 
 msgid "Remove team member?"
 msgstr "Takım üyesi kaldırılsın mı?"
@@ -17768,6 +17790,9 @@ msgstr "Host'u yeniden adlandır"
 
 msgid "Rename page"
 msgstr "Sayfayı yeniden adlandır"
+
+msgid "Rename section"
+msgstr "Bölümü yeniden adlandır"
 
 msgid "Rename session"
 msgstr "Oturumu yeniden adlandır"
@@ -19155,6 +19180,9 @@ msgstr "İkincil"
 msgid "Secret Shift Lead"
 msgstr "Gizli Vardiya Amiri"
 
+msgid "Section"
+msgstr "Bölüm"
+
 msgid "Section name"
 msgstr "Bölüm adı"
 
@@ -19395,9 +19423,6 @@ msgstr "Kendi sunucunuzda"
 
 msgid "Send"
 msgstr "Gönder"
-
-msgid "Send a message to start this chat."
-msgstr "Bu sohbeti başlatmak için bir mesaj gönderin."
 
 msgid "Send an invitation to join {organizationName}. Expires in 48 hours."
 msgstr "{organizationName} kuruluşuna katılmak için davet gönderin. 48 saat içinde sona erer."
@@ -20852,9 +20877,6 @@ msgstr "Çalışma alanı başlatılıyor"
 msgid "Starting up. This should only take a moment."
 msgstr "Başlatılıyor. Yalnızca kısa bir süre alacaktır."
 
-msgid "Starting workspace"
-msgstr "Çalışma alanı başlatılıyor"
-
 msgid "Starting…"
 msgstr "Başlatılıyor…"
 
@@ -21506,6 +21528,9 @@ msgstr "Terminal"
 msgid "Terminal agent launch configuration"
 msgstr "Terminal ajanı başlatma yapılandırması"
 
+msgid "Terminal closed"
+msgstr "Terminal kapatıldı"
+
 msgid "Terminal command"
 msgstr "Terminal komutu"
 
@@ -21770,6 +21795,9 @@ msgstr "Bağlantı kapatıldı"
 
 msgid "The connection was lost."
 msgstr "Bağlantı koptu."
+
+msgid "The current build has no template to build on; restore an earlier build, then build again"
+msgstr "Geçerli derlemede üzerine derleme yapılacak bir şablon yok; önceki bir derlemeyi geri yükleyin, ardından yeniden derleyin"
 
 msgid "The current prompt will be replaced with the selected version. A new \"Restored\" entry will be added to history so you can undo this."
 msgstr "Geçerli istem, seçilen sürümle değiştirilecek. Bunu geri alabilmeniz için geçmişe yeni bir \"Geri yüklendi\" kaydı eklenecek."
@@ -22123,6 +22151,9 @@ msgstr "Ekip"
 msgid "The team invitation has either expired or doesn't exist. Request a new link from the team owner or check the URL to make sure it is entered correctly."
 msgstr "Takım daveti ya süresi dolmuş ya da mevcut değil. Takım sahibinden yeni bir bağlantı isteyin veya URL'nin doğru girildiğini kontrol edin."
 
+msgid "The template for new workspaces could not be made; the current build was kept"
+msgstr "Yeni çalışma alanları için şablon oluşturulamadı; geçerli derleme korundu"
+
 msgid "The title shows everywhere this page is listed and in its link preview."
 msgstr "Başlık, bu sayfanın listelendiği her yerde ve bağlantı önizlemesinde görünür."
 
@@ -22376,6 +22407,9 @@ msgstr "Bu ortamda depo yok. Ayarlar'da depoları olan bir ortam oluşturun, ard
 
 msgid "This environment opens {environmentRepository}, not {repository}"
 msgstr "Bu ortam {repository} değil, {environmentRepository} açar"
+
+msgid "This environment's current build has no template for new workspaces. Restore an earlier build in the environment's history, then start the workspace again"
+msgstr "Bu ortamın geçerli derlemesinde yeni çalışma alanları için şablon yok. Ortamın geçmişinden önceki bir derlemeyi geri yükleyin, ardından çalışma alanını yeniden başlatın"
 
 msgid "this file"
 msgstr "bu dosya"
@@ -22701,6 +22735,9 @@ msgstr "Bu çalışma alanının bu dönemde kullanımı yok."
 
 msgid "This workspace isn't on a host this app can reach."
 msgstr "Bu çalışma alanı, uygulamanın ulaşabildiği bir ana makinede değil."
+
+msgid "This workspace keeps its files on the old storage layout, so it cannot be saved as an environment. Start a new workspace and save that one instead"
+msgstr "Bu çalışma alanı dosyalarını eski depolama düzeninde tutuyor, bu yüzden ortam olarak kaydedilemez. Yeni bir çalışma alanı başlatın ve onun yerine onu kaydedin"
 
 msgid "This workspace may have been removed, or you no longer have access to it."
 msgstr "Bu çalışma alanı kaldırılmış olabilir ya da artık erişiminiz olmayabilir."

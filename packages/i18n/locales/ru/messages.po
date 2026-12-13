@@ -141,7 +141,7 @@ msgstr "{0, plural, one {# автоматизация возобновлена} 
 msgid "{0, plural, one {# changed file} other {# changed files}}"
 msgstr "{0, plural, one {# изменённый файл} few {# изменённых файла} many {# изменённых файлов} other {# изменённых файла}}"
 
-#. placeholder {0}: titles.length
+#. placeholder {0}: chats.length
 msgid "{0, plural, one {# chat closed} other {# chats closed}}"
 msgstr "{0, plural, one {# чат закрыт} few {# чата закрыто} many {# чатов закрыто} other {# чата закрыто}}"
 
@@ -283,6 +283,10 @@ msgstr "{0, plural, one {# успешная} few {# успешные} many {# у
 #. placeholder {0}: TASKS.length
 msgid "{0, plural, one {# task} other {# tasks}}"
 msgstr "{0, plural, one {# задача} few {# задачи} many {# задач} other {# задачи}}"
+
+#. placeholder {0}: terminals.length
+msgid "{0, plural, one {# terminal closed} other {# terminals closed}}"
+msgstr "{0, plural, one {# терминал закрыт} few {# терминала закрыто} many {# терминалов закрыто} other {# терминала закрыто}}"
 
 #. placeholder {0}: person.runningTerminalCount
 msgid "{0, plural, one {# terminal running} other {# terminals running}}"
@@ -1172,14 +1176,11 @@ msgstr "{kindLabel} тема"
 msgid "{label} access to {pluginName}"
 msgstr "Доступ роли {label} к {pluginName}"
 
-msgid "{label} left"
-msgstr "Осталось {label}"
-
 msgid "{label} quota used: {summary}. Open usage settings"
 msgstr "Использовано лимита {label}: {summary}. Открыть настройки использования"
 
-msgid "{left}% left"
-msgstr "Осталось {left}%"
+msgid "{label} used"
+msgstr "{label}: расход"
 
 msgid "{level} · {gate} · {statusLabel}"
 msgstr "{level} · {gate} · {statusLabel}"
@@ -1970,9 +1971,6 @@ msgstr "Страница может сохранять ответ каждого
 
 msgid "A practical TypeScript problem, like the ones we solve every day. No algorithm puzzles."
 msgstr "Практическая задача на TypeScript, вроде тех, что мы решаем каждый день. Никаких алгоритмических головоломок."
-
-msgid "A process is still running in this tab"
-msgstr "В этой вкладке ещё работает процесс"
 
 msgid "A process is still running in this terminal"
 msgstr "В этом терминале ещё работает процесс"
@@ -5058,9 +5056,6 @@ msgstr "Закрыть фильтр по ревью"
 msgid "Close session"
 msgstr "Закрыть сессию"
 
-msgid "Close tab"
-msgstr "Закрыть вкладку"
-
 msgid "Close Tab"
 msgstr "Закрыть вкладку"
 
@@ -5116,9 +5111,6 @@ msgstr "Закрытие этих портов завершит использу
 
 msgid "Closing this port will end the process using it."
 msgstr "Закрытие этого порта завершит использующий его процесс."
-
-msgid "Closing this tab will end the running process."
-msgstr "Закрытие этой вкладки завершит работающий процесс."
 
 msgid "Closing this terminal will end the running process."
 msgstr "Закрытие этого терминала завершит работающий процесс."
@@ -5760,9 +5752,6 @@ msgstr "Подключение к {deviceName}…"
 msgid "Connecting to the desktop…"
 msgstr "Подключение к рабочему столу…"
 
-msgid "Connecting to the workspace"
-msgstr "Подключение к рабочей области"
-
 msgid "Connecting…"
 msgstr "Подключение…"
 
@@ -6247,6 +6236,9 @@ msgstr "Не удалось прочитать содержимое папки"
 msgid "Could not load agents from {0}"
 msgstr "Не удалось загрузить агентов с {0}"
 
+msgid "Could not load API keys."
+msgstr "Не удалось загрузить ключи API."
+
 msgid "Could not load billing."
 msgstr "Не удалось загрузить данные об оплате."
 
@@ -6259,17 +6251,29 @@ msgstr "Не удалось загрузить окружения."
 msgid "Could not load image"
 msgstr "Не удалось загрузить изображение"
 
+msgid "Could not load invitations."
+msgstr "Не удалось загрузить приглашения."
+
 msgid "Could not load members."
 msgstr "Не удалось загрузить участников."
 
 msgid "Could not load plans."
 msgstr "Не удалось загрузить тарифы."
 
+msgid "Could not load plugins."
+msgstr "Не удалось загрузить плагины."
+
 msgid "Could not load plugins. Check your connection and try again."
 msgstr "Не удалось загрузить плагины. Проверьте подключение и попробуйте снова."
 
 msgid "Could not load presets from the host"
 msgstr "Не удалось загрузить пресеты с хоста"
+
+msgid "Could not load repositories."
+msgstr "Не удалось загрузить репозитории."
+
+msgid "Could not load teams."
+msgstr "Не удалось загрузить команды."
 
 msgid "Could not load this diff"
 msgstr "Не удалось загрузить этот diff"
@@ -6282,6 +6286,9 @@ msgstr "Не удалось загрузить этот пул-реквест."
 
 msgid "Could not load your agent accounts."
 msgstr "Не удалось загрузить аккаунты агентов."
+
+msgid "Could not load your GitHub connection"
+msgstr "Не удалось загрузить подключение к GitHub"
 
 msgid "Could not load your machines"
 msgstr "Не удалось загрузить ваши машины"
@@ -6521,6 +6528,9 @@ msgstr "Не удалось проверить перенос"
 
 msgid "Couldn't check what removing this member affects"
 msgstr "Не удалось проверить, на что повлияет удаление этого участника"
+
+msgid "Couldn't close the terminal"
+msgstr "Не удалось закрыть терминал"
 
 msgid "Couldn't confirm star status. Check that the GitHub CLI (`gh`) is installed, signed in, and that you have a network connection"
 msgstr "Не удалось проверить статус звезды. Убедитесь, что GitHub CLI (`gh`) установлен, выполнен вход и есть подключение к сети"
@@ -7019,6 +7029,9 @@ msgstr "Создать проект…"
 msgid "Create pull request"
 msgstr "Создать пул-реквест"
 
+msgid "Create section"
+msgstr "Создать раздел"
+
 msgid "Create stack"
 msgstr "Создать стек"
 
@@ -7166,9 +7179,6 @@ msgstr "Создание PR…"
 msgctxt "Paradev tool"
 msgid "Creating project"
 msgstr "Создание проекта"
-
-msgid "Creating sandbox"
-msgstr "Создание песочницы"
 
 msgid "Creating session"
 msgstr "Создание сессии"
@@ -8298,9 +8308,6 @@ msgstr "Перетащите, чтобы прикрепить"
 
 msgid "Drop to import"
 msgstr "Перетащите, чтобы импортировать"
-
-msgid "Drop to pin"
-msgstr "Перетащите, чтобы закрепить"
 
 msgid "Drop to unpin"
 msgstr "Перетащите, чтобы открепить"
@@ -10327,6 +10334,9 @@ msgstr "Название группы"
 
 msgid "Group new branches under a folder."
 msgstr "Группировать новые ветки в папке."
+
+msgid "Group projects however you like"
+msgstr "Группируйте проекты как вам удобно"
 
 msgid "Grouping"
 msgstr "Группировка"
@@ -12581,9 +12591,6 @@ msgstr "Управление тарифом"
 msgid "Manage plugins…"
 msgstr "Управление плагинами…"
 
-msgid "Manage sessions"
-msgstr "Управление сессиями"
-
 msgid "Manage tasks from Slack conversations."
 msgstr "Управляйте задачами из обсуждений в Slack."
 
@@ -13265,6 +13272,9 @@ msgstr "Нужна обвязка на уровне приложения (сос
 msgid "need attention"
 msgstr "требуют внимания"
 
+msgid "Need help? Email <0>{supportEmail}</0>."
+msgstr "Нужна помощь? Напишите на <0>{supportEmail}</0>."
+
 msgid "Need live chat/tool-call state (ToolUIPart, streams) or an app shell"
 msgstr "Нужно живое состояние чата или вызова инструмента (ToolUIPart, стримы) либо оболочка приложения"
 
@@ -13414,6 +13424,12 @@ msgstr "Новый проект"
 
 msgid "New push to branch"
 msgstr "Новый push в ветку"
+
+msgid "New section"
+msgstr "Новый раздел"
+
+msgid "New section…"
+msgstr "Новый раздел…"
 
 msgid "New session"
 msgstr "Новая сессия"
@@ -14116,9 +14132,6 @@ msgstr "Мне не подходит ни одна вакансия. Стоит 
 
 msgid "No runs yet"
 msgstr "Запусков пока нет"
-
-msgid "No saved workspaces"
-msgstr "Нет сохранённых рабочих областей"
 
 msgid "No screenshots yet"
 msgstr "Скриншотов пока нет"
@@ -15393,6 +15406,9 @@ msgstr "Необязательно. Помогает понять, что раб
 
 msgid "Options"
 msgstr "Параметры"
+
+msgid "Options for {groupName}"
+msgstr "Параметры «{groupName}»"
 
 msgid "or paste .env contents in Key input"
 msgstr "или вставьте содержимое .env в поле «Ключ»"
@@ -17600,6 +17616,9 @@ msgstr "Удалить вложение"
 msgid "Remove filter"
 msgstr "Убрать фильтр"
 
+msgid "Remove from {currentGroupName}"
+msgstr "Убрать из «{currentGroupName}»"
+
 msgid "Remove from favorites"
 msgstr "Удалить из избранного"
 
@@ -17662,6 +17681,9 @@ msgstr "Удалить репозиторий"
 
 msgid "Remove script"
 msgstr "Удалить скрипт"
+
+msgid "Remove section"
+msgstr "Удалить раздел"
 
 msgid "Remove team member?"
 msgstr "Удалить участника команды?"
@@ -17768,6 +17790,9 @@ msgstr "Переименовать хост"
 
 msgid "Rename page"
 msgstr "Переименовать страницу"
+
+msgid "Rename section"
+msgstr "Переименовать раздел"
 
 msgid "Rename session"
 msgstr "Переименовать сессию"
@@ -19155,6 +19180,9 @@ msgstr "Вторичная"
 msgid "Secret Shift Lead"
 msgstr "Тайный начальник смены"
 
+msgid "Section"
+msgstr "Раздел"
+
 msgid "Section name"
 msgstr "Название раздела"
 
@@ -19395,9 +19423,6 @@ msgstr "Собственный хостинг"
 
 msgid "Send"
 msgstr "Отправить"
-
-msgid "Send a message to start this chat."
-msgstr "Отправьте сообщение, чтобы начать этот чат."
 
 msgid "Send an invitation to join {organizationName}. Expires in 48 hours."
 msgstr "Отправьте приглашение в {organizationName}. Действует 48 часов."
@@ -20852,9 +20877,6 @@ msgstr "Запуск рабочей области"
 msgid "Starting up. This should only take a moment."
 msgstr "Запускается. Это займёт всего несколько мгновений."
 
-msgid "Starting workspace"
-msgstr "Запуск рабочей области"
-
 msgid "Starting…"
 msgstr "Запуск…"
 
@@ -21506,6 +21528,9 @@ msgstr "Терминал"
 msgid "Terminal agent launch configuration"
 msgstr "Конфигурация запуска терминального агента"
 
+msgid "Terminal closed"
+msgstr "Терминал закрыт"
+
 msgid "Terminal command"
 msgstr "Команда терминала"
 
@@ -21770,6 +21795,9 @@ msgstr "Соединение было закрыто"
 
 msgid "The connection was lost."
 msgstr "Соединение потеряно."
+
+msgid "The current build has no template to build on; restore an earlier build, then build again"
+msgstr "У текущей сборки нет шаблона, на основе которого можно собирать; восстановите более раннюю сборку, затем соберите снова"
 
 msgid "The current prompt will be replaced with the selected version. A new \"Restored\" entry will be added to history so you can undo this."
 msgstr "Текущий промпт будет заменён выбранной версией. В историю добавится запись «Восстановлено», чтобы это можно было отменить."
@@ -22123,6 +22151,9 @@ msgstr "Команда"
 msgid "The team invitation has either expired or doesn't exist. Request a new link from the team owner or check the URL to make sure it is entered correctly."
 msgstr "Приглашение в команду истекло или не существует. Запросите новую ссылку у владельца команды или проверьте правильность URL."
 
+msgid "The template for new workspaces could not be made; the current build was kept"
+msgstr "Не удалось создать шаблон для новых рабочих пространств; текущая сборка сохранена"
+
 msgid "The title shows everywhere this page is listed and in its link preview."
 msgstr "Заголовок отображается везде, где указана эта страница, и в превью ссылки."
 
@@ -22376,6 +22407,9 @@ msgstr "В этом окружении нет репозиториев. Созд
 
 msgid "This environment opens {environmentRepository}, not {repository}"
 msgstr "Это окружение открывает {environmentRepository}, а не {repository}"
+
+msgid "This environment's current build has no template for new workspaces. Restore an earlier build in the environment's history, then start the workspace again"
+msgstr "У текущей сборки этого окружения нет шаблона для новых рабочих пространств. Восстановите более раннюю сборку в истории окружения, затем снова запустите рабочее пространство"
 
 msgid "this file"
 msgstr "этот файл"
@@ -22701,6 +22735,9 @@ msgstr "У этой рабочей области нет использован�
 
 msgid "This workspace isn't on a host this app can reach."
 msgstr "Это рабочее пространство находится на хосте, недоступном для приложения."
+
+msgid "This workspace keeps its files on the old storage layout, so it cannot be saved as an environment. Start a new workspace and save that one instead"
+msgstr "Это рабочее пространство хранит файлы в старой структуре хранилища, поэтому его нельзя сохранить как окружение. Запустите новое рабочее пространство и сохраните его"
 
 msgid "This workspace may have been removed, or you no longer have access to it."
 msgstr "Возможно, эта рабочая область удалена или у вас больше нет к ней доступа."

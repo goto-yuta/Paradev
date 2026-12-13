@@ -141,7 +141,7 @@ msgstr "{0, plural, one {Đã tiếp tục # tự động hóa} other {Đã ti�
 msgid "{0, plural, one {# changed file} other {# changed files}}"
 msgstr "{0, plural, one {# tệp thay đổi} other {# tệp thay đổi}}"
 
-#. placeholder {0}: titles.length
+#. placeholder {0}: chats.length
 msgid "{0, plural, one {# chat closed} other {# chats closed}}"
 msgstr "{0, plural, other {Đã đóng # cuộc trò chuyện}}"
 
@@ -283,6 +283,10 @@ msgstr "{0, plural, one {# thành công} other {# thành công}}"
 #. placeholder {0}: TASKS.length
 msgid "{0, plural, one {# task} other {# tasks}}"
 msgstr "{0, plural, one {# tác vụ} other {# tác vụ}}"
+
+#. placeholder {0}: terminals.length
+msgid "{0, plural, one {# terminal closed} other {# terminals closed}}"
+msgstr "{0, plural, other {Đã đóng # terminal}}"
 
 #. placeholder {0}: person.runningTerminalCount
 msgid "{0, plural, one {# terminal running} other {# terminals running}}"
@@ -1172,14 +1176,11 @@ msgstr "Chủ đề {kindLabel}"
 msgid "{label} access to {pluginName}"
 msgstr "Quyền {label} với {pluginName}"
 
-msgid "{label} left"
-msgstr "Còn lại {label}"
-
 msgid "{label} quota used: {summary}. Open usage settings"
 msgstr "Hạn mức đã dùng của {label}: {summary}. Mở cài đặt mức dùng"
 
-msgid "{left}% left"
-msgstr "Còn lại {left}%"
+msgid "{label} used"
+msgstr "Đã dùng {label}"
 
 msgid "{level} · {gate} · {statusLabel}"
 msgstr "{level} · {gate} · {statusLabel}"
@@ -1970,9 +1971,6 @@ msgstr "Một trang có thể lưu câu trả lời của từng người đọc
 
 msgid "A practical TypeScript problem, like the ones we solve every day. No algorithm puzzles."
 msgstr "Một bài toán TypeScript thực tế, giống những gì chúng tôi giải quyết hằng ngày. Không có câu đố thuật toán."
-
-msgid "A process is still running in this tab"
-msgstr "Vẫn còn một tiến trình đang chạy trong tab này"
 
 msgid "A process is still running in this terminal"
 msgstr "Vẫn còn một tiến trình đang chạy trong terminal này"
@@ -5058,9 +5056,6 @@ msgstr "Đóng bộ lọc review"
 msgid "Close session"
 msgstr "Đóng phiên"
 
-msgid "Close tab"
-msgstr "Đóng tab"
-
 msgid "Close Tab"
 msgstr "Đóng tab"
 
@@ -5116,9 +5111,6 @@ msgstr "Đóng các cổng này sẽ kết thúc những tiến trình đang dù
 
 msgid "Closing this port will end the process using it."
 msgstr "Đóng cổng này sẽ kết thúc tiến trình đang dùng nó."
-
-msgid "Closing this tab will end the running process."
-msgstr "Đóng tab này sẽ kết thúc tiến trình đang chạy."
 
 msgid "Closing this terminal will end the running process."
 msgstr "Đóng terminal này sẽ kết thúc tiến trình đang chạy."
@@ -5760,9 +5752,6 @@ msgstr "Đang kết nối với {deviceName}…"
 msgid "Connecting to the desktop…"
 msgstr "Đang kết nối tới màn hình nền…"
 
-msgid "Connecting to the workspace"
-msgstr "Đang kết nối tới workspace"
-
 msgid "Connecting…"
 msgstr "Đang kết nối…"
 
@@ -6247,6 +6236,9 @@ msgstr "Không thể liệt kê thư mục"
 msgid "Could not load agents from {0}"
 msgstr "Không thể tải agent từ {0}"
 
+msgid "Could not load API keys."
+msgstr "Không thể tải khóa API."
+
 msgid "Could not load billing."
 msgstr "Không thể tải thông tin thanh toán."
 
@@ -6259,17 +6251,29 @@ msgstr "Không thể tải environments."
 msgid "Could not load image"
 msgstr "Không thể tải ảnh"
 
+msgid "Could not load invitations."
+msgstr "Không thể tải lời mời."
+
 msgid "Could not load members."
 msgstr "Không thể tải danh sách thành viên."
 
 msgid "Could not load plans."
 msgstr "Không thể tải các gói."
 
+msgid "Could not load plugins."
+msgstr "Không tải được plugin."
+
 msgid "Could not load plugins. Check your connection and try again."
 msgstr "Không tải được plugin. Hãy kiểm tra kết nối và thử lại."
 
 msgid "Could not load presets from the host"
 msgstr "Không thể tải preset từ host"
+
+msgid "Could not load repositories."
+msgstr "Không tải được kho mã."
+
+msgid "Could not load teams."
+msgstr "Không thể tải danh sách nhóm."
 
 msgid "Could not load this diff"
 msgstr "Không thể tải diff này"
@@ -6282,6 +6286,9 @@ msgstr "Không thể tải pull request này."
 
 msgid "Could not load your agent accounts."
 msgstr "Không tải được tài khoản agent của bạn."
+
+msgid "Could not load your GitHub connection"
+msgstr "Không tải được kết nối GitHub của bạn"
 
 msgid "Could not load your machines"
 msgstr "Không thể tải danh sách máy của bạn"
@@ -6521,6 +6528,9 @@ msgstr "Không thể kiểm tra việc chuyển"
 
 msgid "Couldn't check what removing this member affects"
 msgstr "Không kiểm tra được việc gỡ thành viên này ảnh hưởng đến những gì"
+
+msgid "Couldn't close the terminal"
+msgstr "Không thể đóng terminal"
 
 msgid "Couldn't confirm star status. Check that the GitHub CLI (`gh`) is installed, signed in, and that you have a network connection"
 msgstr "Không xác nhận được trạng thái sao. Hãy kiểm tra GitHub CLI (`gh`) đã cài, đã đăng nhập và bạn có kết nối mạng"
@@ -7019,6 +7029,9 @@ msgstr "Tạo dự án…"
 msgid "Create pull request"
 msgstr "Tạo pull request"
 
+msgid "Create section"
+msgstr "Tạo mục"
+
 msgid "Create stack"
 msgstr "Tạo stack"
 
@@ -7166,9 +7179,6 @@ msgstr "Đang tạo PR…"
 msgctxt "Paradev tool"
 msgid "Creating project"
 msgstr "Đang tạo dự án"
-
-msgid "Creating sandbox"
-msgstr "Đang tạo sandbox"
 
 msgid "Creating session"
 msgstr "Đang tạo phiên"
@@ -8298,9 +8308,6 @@ msgstr "Thả để đính kèm"
 
 msgid "Drop to import"
 msgstr "Thả để nhập"
-
-msgid "Drop to pin"
-msgstr "Thả để ghim"
 
 msgid "Drop to unpin"
 msgstr "Thả để bỏ ghim"
@@ -10327,6 +10334,9 @@ msgstr "Tên nhóm"
 
 msgid "Group new branches under a folder."
 msgstr "Gom các nhánh mới vào một thư mục."
+
+msgid "Group projects however you like"
+msgstr "Nhóm các dự án theo ý bạn"
 
 msgid "Grouping"
 msgstr "Nhóm theo"
@@ -12581,9 +12591,6 @@ msgstr "Quản lý gói"
 msgid "Manage plugins…"
 msgstr "Quản lý plugin…"
 
-msgid "Manage sessions"
-msgstr "Quản lý phiên"
-
 msgid "Manage tasks from Slack conversations."
 msgstr "Quản lý tác vụ từ hội thoại Slack."
 
@@ -13265,6 +13272,9 @@ msgstr "Cần đấu nối ở tầng ứng dụng (trạng thái form, dữ li�
 msgid "need attention"
 msgstr "cần chú ý"
 
+msgid "Need help? Email <0>{supportEmail}</0>."
+msgstr "Cần trợ giúp? Hãy liên hệ <0>{supportEmail}</0>."
+
 msgid "Need live chat/tool-call state (ToolUIPart, streams) or an app shell"
 msgstr "Cần trạng thái chat/tool-call trực tiếp (ToolUIPart, stream) hoặc một app shell"
 
@@ -13414,6 +13424,12 @@ msgstr "Dự án mới"
 
 msgid "New push to branch"
 msgstr "Push mới lên nhánh"
+
+msgid "New section"
+msgstr "Mục mới"
+
+msgid "New section…"
+msgstr "Mục mới…"
 
 msgid "New session"
 msgstr "Phiên mới"
@@ -14116,9 +14132,6 @@ msgstr "Không có vị trí nào phù hợp với tôi. Tôi có nên liên h�
 
 msgid "No runs yet"
 msgstr "Chưa có lần chạy nào"
-
-msgid "No saved workspaces"
-msgstr "Không có workspace đã lưu"
 
 msgid "No screenshots yet"
 msgstr "Chưa có ảnh chụp màn hình nào"
@@ -15393,6 +15406,9 @@ msgstr "Không bắt buộc. Giúp chúng tôi biết kênh nào hiệu quả."
 
 msgid "Options"
 msgstr "Tùy chọn"
+
+msgid "Options for {groupName}"
+msgstr "Tùy chọn cho {groupName}"
 
 msgid "or paste .env contents in Key input"
 msgstr "hoặc dán nội dung .env vào ô Khóa"
@@ -17600,6 +17616,9 @@ msgstr "Xóa tệp đính kèm"
 msgid "Remove filter"
 msgstr "Bỏ bộ lọc"
 
+msgid "Remove from {currentGroupName}"
+msgstr "Gỡ khỏi {currentGroupName}"
+
 msgid "Remove from favorites"
 msgstr "Xóa khỏi mục yêu thích"
 
@@ -17662,6 +17681,9 @@ msgstr "Gỡ repository"
 
 msgid "Remove script"
 msgstr "Gỡ script"
+
+msgid "Remove section"
+msgstr "Xóa mục"
 
 msgid "Remove team member?"
 msgstr "Gỡ thành viên khỏi nhóm?"
@@ -17768,6 +17790,9 @@ msgstr "Đổi tên host"
 
 msgid "Rename page"
 msgstr "Đổi tên trang"
+
+msgid "Rename section"
+msgstr "Đổi tên mục"
 
 msgid "Rename session"
 msgstr "Đổi tên phiên"
@@ -19155,6 +19180,9 @@ msgstr "Secondary"
 msgid "Secret Shift Lead"
 msgstr "Trưởng ca bí mật"
 
+msgid "Section"
+msgstr "Mục"
+
 msgid "Section name"
 msgstr "Tên mục"
 
@@ -19395,9 +19423,6 @@ msgstr "Tự lưu trữ"
 
 msgid "Send"
 msgstr "Gửi"
-
-msgid "Send a message to start this chat."
-msgstr "Gửi tin nhắn để bắt đầu cuộc trò chuyện này."
 
 msgid "Send an invitation to join {organizationName}. Expires in 48 hours."
 msgstr "Gửi lời mời tham gia {organizationName}. Hết hạn sau 48 giờ."
@@ -20852,9 +20877,6 @@ msgstr "Đang khởi động workspace"
 msgid "Starting up. This should only take a moment."
 msgstr "Đang khởi động. Sẽ chỉ mất một lát."
 
-msgid "Starting workspace"
-msgstr "Đang khởi động workspace"
-
 msgid "Starting…"
 msgstr "Đang khởi động…"
 
@@ -21506,6 +21528,9 @@ msgstr "Terminal"
 msgid "Terminal agent launch configuration"
 msgstr "Cấu hình khởi chạy agent terminal"
 
+msgid "Terminal closed"
+msgstr "Đã đóng terminal"
+
 msgid "Terminal command"
 msgstr "Lệnh terminal"
 
@@ -21770,6 +21795,9 @@ msgstr "Kết nối đã bị đóng"
 
 msgid "The connection was lost."
 msgstr "Mất kết nối."
+
+msgid "The current build has no template to build on; restore an earlier build, then build again"
+msgstr "Bản build hiện tại không có mẫu để build tiếp; hãy khôi phục một bản build trước đó, rồi build lại"
 
 msgid "The current prompt will be replaced with the selected version. A new \"Restored\" entry will be added to history so you can undo this."
 msgstr "Prompt hiện tại sẽ được thay bằng phiên bản đã chọn. Một mục \"Đã khôi phục\" sẽ được thêm vào lịch sử để bạn có thể hoàn tác."
@@ -22123,6 +22151,9 @@ msgstr "Đội ngũ"
 msgid "The team invitation has either expired or doesn't exist. Request a new link from the team owner or check the URL to make sure it is entered correctly."
 msgstr "Lời mời vào nhóm đã hết hạn hoặc không tồn tại. Hãy xin liên kết mới từ chủ sở hữu nhóm hoặc kiểm tra lại URL xem đã nhập đúng chưa."
 
+msgid "The template for new workspaces could not be made; the current build was kept"
+msgstr "Không thể tạo mẫu cho không gian làm việc mới; bản build hiện tại được giữ nguyên"
+
 msgid "The title shows everywhere this page is listed and in its link preview."
 msgstr "Tiêu đề hiển thị ở mọi nơi trang này được liệt kê và trong bản xem trước liên kết."
 
@@ -22376,6 +22407,9 @@ msgstr "Environment này không có repository nào. Hãy tạo một environmen
 
 msgid "This environment opens {environmentRepository}, not {repository}"
 msgstr "Môi trường này mở {environmentRepository}, không phải {repository}"
+
+msgid "This environment's current build has no template for new workspaces. Restore an earlier build in the environment's history, then start the workspace again"
+msgstr "Bản build hiện tại của môi trường này không có mẫu cho không gian làm việc mới. Hãy khôi phục một bản build trước đó trong lịch sử của môi trường, rồi khởi động lại không gian làm việc"
 
 msgid "this file"
 msgstr "tệp này"
@@ -22701,6 +22735,9 @@ msgstr "Workspace này không có mức sử dụng trong kỳ này."
 
 msgid "This workspace isn't on a host this app can reach."
 msgstr "Workspace này không nằm trên máy chủ mà ứng dụng có thể truy cập."
+
+msgid "This workspace keeps its files on the old storage layout, so it cannot be saved as an environment. Start a new workspace and save that one instead"
+msgstr "Không gian làm việc này lưu tệp theo bố cục lưu trữ cũ nên không thể lưu thành môi trường. Hãy khởi động một không gian làm việc mới và lưu không gian đó"
 
 msgid "This workspace may have been removed, or you no longer have access to it."
 msgstr "Workspace này có thể đã bị gỡ, hoặc bạn không còn quyền truy cập."

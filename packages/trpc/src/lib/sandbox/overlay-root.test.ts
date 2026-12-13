@@ -2,7 +2,7 @@ import { expect, test } from "bun:test";
 import * as Sentry from "@sentry/core";
 import { stub } from "../../../test/stub";
 import * as currentBundle from "../../router/environment/current-bundle";
-import { newEnvironmentVersion } from "./overlay-root";
+import { regionHasDrives } from "./overlay-root";
 import * as vercel from "./vercel";
 
 let lookup: "answers" | "fails" | "hangs" = "answers";
@@ -23,26 +23,27 @@ stub(Sentry, {
 	},
 });
 
-test("a new environment takes 2 in a region with today's agents drive, else 1", async () => {
-	expect(await newEnvironmentVersion("iad1")).toBe(2);
-	expect(await newEnvironmentVersion("fra1")).toBe(1);
+test("a region has drives only when today's agents drive is there", async () => {
+	expect(await regionHasDrives("iad1")).toBe(true);
+	expect(await regionHasDrives("hnd1")).toBe(false);
 });
 
-test("a failed agents drive lookup reports the error and makes the environment version 1", async () => {
+test("a failed agents drive lookup reports the error and answers no", async () => {
 	lookup = "fails";
+	captured.length = 0;
 	try {
-		expect(await newEnvironmentVersion("iad1")).toBe(1);
+		expect(await regionHasDrives("iad1")).toBe(false);
 		expect(captured).toHaveLength(1);
 	} finally {
 		lookup = "answers";
 	}
 });
 
-test("an agents drive lookup that hangs past its timeout makes the environment version 1", async () => {
+test("an agents drive lookup that hangs past its timeout answers no", async () => {
 	lookup = "hangs";
 	captured.length = 0;
 	try {
-		expect(await newEnvironmentVersion("iad1", 5)).toBe(1);
+		expect(await regionHasDrives("iad1", 5)).toBe(false);
 		expect(captured).toHaveLength(1);
 	} finally {
 		lookup = "answers";

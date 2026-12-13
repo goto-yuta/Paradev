@@ -141,7 +141,7 @@ msgstr "{0, plural, one {# automatizace obnovena} few {# automatizace obnoveny} 
 msgid "{0, plural, one {# changed file} other {# changed files}}"
 msgstr "{0, plural, one {# změněný soubor} few {# změněné soubory} many {# změněného souboru} other {# změněných souborů}}"
 
-#. placeholder {0}: titles.length
+#. placeholder {0}: chats.length
 msgid "{0, plural, one {# chat closed} other {# chats closed}}"
 msgstr "{0, plural, one {# chat zavřen} few {# chaty zavřeny} many {# chatů zavřeno} other {# chatů zavřeno}}"
 
@@ -283,6 +283,10 @@ msgstr "{0, plural, one {# úspěšná} few {# úspěšné} many {# úspěšnýc
 #. placeholder {0}: TASKS.length
 msgid "{0, plural, one {# task} other {# tasks}}"
 msgstr "{0, plural, one {# úkol} few {# úkoly} many {# úkolu} other {# úkolů}}"
+
+#. placeholder {0}: terminals.length
+msgid "{0, plural, one {# terminal closed} other {# terminals closed}}"
+msgstr "{0, plural, one {# terminál zavřen} few {# terminály zavřeny} many {# terminálu zavřeno} other {# terminálů zavřeno}}"
 
 #. placeholder {0}: person.runningTerminalCount
 msgid "{0, plural, one {# terminal running} other {# terminals running}}"
@@ -1172,14 +1176,11 @@ msgstr "{kindLabel} motiv"
 msgid "{label} access to {pluginName}"
 msgstr "Přístup role {label} k {pluginName}"
 
-msgid "{label} left"
-msgstr "{label} zbývá"
-
 msgid "{label} quota used: {summary}. Open usage settings"
 msgstr "Využitá kvóta {label}: {summary}. Otevřít nastavení využití"
 
-msgid "{left}% left"
-msgstr "{left} % zbývá"
+msgid "{label} used"
+msgstr "Využito {label}"
 
 msgid "{level} · {gate} · {statusLabel}"
 msgstr "{level} · {gate} · {statusLabel}"
@@ -1970,9 +1971,6 @@ msgstr "Stránka umí uložit odpověď každého čtenáře, takže anketa fung
 
 msgid "A practical TypeScript problem, like the ones we solve every day. No algorithm puzzles."
 msgstr "Praktická úloha v TypeScriptu, jaké řešíme každý den. Žádné algoritmické hádanky."
-
-msgid "A process is still running in this tab"
-msgstr "V této kartě pořád běží proces"
 
 msgid "A process is still running in this terminal"
 msgstr "V tomto terminálu pořád běží proces"
@@ -5058,9 +5056,6 @@ msgstr "Zavřít filtr revizí"
 msgid "Close session"
 msgstr "Zavřít relaci"
 
-msgid "Close tab"
-msgstr "Zavřít kartu"
-
 msgid "Close Tab"
 msgstr "Zavřít kartu"
 
@@ -5116,9 +5111,6 @@ msgstr "Zavřením těchto portů ukončíte procesy, které je používají."
 
 msgid "Closing this port will end the process using it."
 msgstr "Zavřením tohoto portu ukončíte proces, který ho používá."
-
-msgid "Closing this tab will end the running process."
-msgstr "Zavřením této karty ukončíte běžící proces."
 
 msgid "Closing this terminal will end the running process."
 msgstr "Zavřením tohoto terminálu ukončíte běžící proces."
@@ -5760,9 +5752,6 @@ msgstr "Připojování k {deviceName}…"
 msgid "Connecting to the desktop…"
 msgstr "Připojování k ploše…"
 
-msgid "Connecting to the workspace"
-msgstr "Připojuji se k pracovnímu prostoru"
-
 msgid "Connecting…"
 msgstr "Připojuji…"
 
@@ -6247,6 +6236,9 @@ msgstr "Nepodařilo se vypsat adresář"
 msgid "Could not load agents from {0}"
 msgstr "Nepodařilo se načíst agenty z {0}"
 
+msgid "Could not load API keys."
+msgstr "Klíče API se nepodařilo načíst."
+
 msgid "Could not load billing."
 msgstr "Fakturaci se nepodařilo načíst."
 
@@ -6259,17 +6251,29 @@ msgstr "Nepodařilo se načíst prostředí."
 msgid "Could not load image"
 msgstr "Obrázek se nepodařilo načíst"
 
+msgid "Could not load invitations."
+msgstr "Pozvánky se nepodařilo načíst."
+
 msgid "Could not load members."
 msgstr "Členy se nepodařilo načíst."
 
 msgid "Could not load plans."
 msgstr "Plány se nepodařilo načíst."
 
+msgid "Could not load plugins."
+msgstr "Pluginy se nepodařilo načíst."
+
 msgid "Could not load plugins. Check your connection and try again."
 msgstr "Pluginy se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu."
 
 msgid "Could not load presets from the host"
 msgstr "Nepodařilo se načíst přednastavení z hosta"
+
+msgid "Could not load repositories."
+msgstr "Repozitáře se nepodařilo načíst."
+
+msgid "Could not load teams."
+msgstr "Týmy se nepodařilo načíst."
 
 msgid "Could not load this diff"
 msgstr "Tento rozdíl se nepodařilo načíst"
@@ -6282,6 +6286,9 @@ msgstr "Tento pull request se nepodařilo načíst."
 
 msgid "Could not load your agent accounts."
 msgstr "Účty agentů se nepodařilo načíst."
+
+msgid "Could not load your GitHub connection"
+msgstr "Nepodařilo se načíst vaše připojení ke GitHubu"
 
 msgid "Could not load your machines"
 msgstr "Nepodařilo se načíst vaše počítače"
@@ -6521,6 +6528,9 @@ msgstr "Přesun se nepodařilo zkontrolovat"
 
 msgid "Couldn't check what removing this member affects"
 msgstr "Nepodařilo se zjistit, čeho se odebrání tohoto člena dotkne"
+
+msgid "Couldn't close the terminal"
+msgstr "Terminál se nepodařilo zavřít"
 
 msgid "Couldn't confirm star status. Check that the GitHub CLI (`gh`) is installed, signed in, and that you have a network connection"
 msgstr "Nepodařilo se ověřit stav hvězdy. Zkontrolujte, že je nainstalované GitHub CLI (`gh`), že jste přihlášeni a že máte připojení k síti"
@@ -7019,6 +7029,9 @@ msgstr "Vytvořit projekt…"
 msgid "Create pull request"
 msgstr "Vytvořit pull request"
 
+msgid "Create section"
+msgstr "Vytvořit sekci"
+
 msgid "Create stack"
 msgstr "Vytvořit stack"
 
@@ -7166,9 +7179,6 @@ msgstr "Vytváření PR…"
 msgctxt "Paradev tool"
 msgid "Creating project"
 msgstr "Vytvářím projekt"
-
-msgid "Creating sandbox"
-msgstr "Vytvářím sandbox"
 
 msgid "Creating session"
 msgstr "Vytvářím relaci"
@@ -8298,9 +8308,6 @@ msgstr "Přetažením přiložíte"
 
 msgid "Drop to import"
 msgstr "Přetažením naimportujete"
-
-msgid "Drop to pin"
-msgstr "Přetažením připnete"
 
 msgid "Drop to unpin"
 msgstr "Přetažením odepnete"
@@ -10327,6 +10334,9 @@ msgstr "Název skupiny"
 
 msgid "Group new branches under a folder."
 msgstr "Seskupit nové větve pod složku."
+
+msgid "Group projects however you like"
+msgstr "Seskupte projekty podle sebe"
 
 msgid "Grouping"
 msgstr "Seskupení"
@@ -12581,9 +12591,6 @@ msgstr "Spravovat tarif"
 msgid "Manage plugins…"
 msgstr "Spravovat pluginy…"
 
-msgid "Manage sessions"
-msgstr "Spravovat relace"
-
 msgid "Manage tasks from Slack conversations."
 msgstr "Spravujte úkoly z konverzací ve Slacku."
 
@@ -13265,6 +13272,9 @@ msgstr "Vyžadují zapojení na úrovni aplikace (stav formuláře, data grafu, 
 msgid "need attention"
 msgstr "vyžaduje pozornost"
 
+msgid "Need help? Email <0>{supportEmail}</0>."
+msgstr "Potřebujete pomoc? Napište na <0>{supportEmail}</0>."
+
 msgid "Need live chat/tool-call state (ToolUIPart, streams) or an app shell"
 msgstr "Potřebuje živý stav chatu/volání nástrojů (ToolUIPart, streamy) nebo app shell"
 
@@ -13414,6 +13424,12 @@ msgstr "Nový projekt"
 
 msgid "New push to branch"
 msgstr "Nový push do větve"
+
+msgid "New section"
+msgstr "Nová sekce"
+
+msgid "New section…"
+msgstr "Nová sekce…"
 
 msgid "New session"
 msgstr "Nová relace"
@@ -14116,9 +14132,6 @@ msgstr "Žádná pozice mi nesedí. Mám se i tak ozvat?"
 
 msgid "No runs yet"
 msgstr "Zatím žádné běhy"
-
-msgid "No saved workspaces"
-msgstr "Žádné uložené pracovní prostory"
 
 msgid "No screenshots yet"
 msgstr "Zatím žádné snímky obrazovky"
@@ -15393,6 +15406,9 @@ msgstr "Nepovinné. Pomůže nám zjistit, co funguje."
 
 msgid "Options"
 msgstr "Možnosti"
+
+msgid "Options for {groupName}"
+msgstr "Možnosti pro {groupName}"
 
 msgid "or paste .env contents in Key input"
 msgstr "nebo vložte obsah souboru .env do pole Klíč"
@@ -17600,6 +17616,9 @@ msgstr "Odebrat přílohu"
 msgid "Remove filter"
 msgstr "Odebrat filtr"
 
+msgid "Remove from {currentGroupName}"
+msgstr "Odebrat z {currentGroupName}"
+
 msgid "Remove from favorites"
 msgstr "Odebrat z oblíbených"
 
@@ -17662,6 +17681,9 @@ msgstr "Odebrat repozitář"
 
 msgid "Remove script"
 msgstr "Odebrat skript"
+
+msgid "Remove section"
+msgstr "Odebrat sekci"
 
 msgid "Remove team member?"
 msgstr "Odebrat člena týmu?"
@@ -17768,6 +17790,9 @@ msgstr "Přejmenovat hosta"
 
 msgid "Rename page"
 msgstr "Přejmenovat stránku"
+
+msgid "Rename section"
+msgstr "Přejmenovat sekci"
 
 msgid "Rename session"
 msgstr "Přejmenovat relaci"
@@ -19155,6 +19180,9 @@ msgstr "Secondary"
 msgid "Secret Shift Lead"
 msgstr "Tajný vedoucí směny"
 
+msgid "Section"
+msgstr "Sekce"
+
 msgid "Section name"
 msgstr "Název sekce"
 
@@ -19395,9 +19423,6 @@ msgstr "Vlastní hosting"
 
 msgid "Send"
 msgstr "Odeslat"
-
-msgid "Send a message to start this chat."
-msgstr "Pošlete zprávu a začněte tento chat."
 
 msgid "Send an invitation to join {organizationName}. Expires in 48 hours."
 msgstr "Pošlete pozvánku do {organizationName}. Platnost vyprší za 48 hodin."
@@ -20852,9 +20877,6 @@ msgstr "Spouštění pracovního prostoru"
 msgid "Starting up. This should only take a moment."
 msgstr "Spouští se. Mělo by to trvat jen chvilku."
 
-msgid "Starting workspace"
-msgstr "Spouštím pracovní prostor"
-
 msgid "Starting…"
 msgstr "Spouštím…"
 
@@ -21506,6 +21528,9 @@ msgstr "Terminál"
 msgid "Terminal agent launch configuration"
 msgstr "Konfigurace spuštění terminálového agenta"
 
+msgid "Terminal closed"
+msgstr "Terminál zavřen"
+
 msgid "Terminal command"
 msgstr "Příkaz terminálu"
 
@@ -21770,6 +21795,9 @@ msgstr "Spojení bylo uzavřeno"
 
 msgid "The connection was lost."
 msgstr "Spojení bylo přerušeno."
+
+msgid "The current build has no template to build on; restore an earlier build, then build again"
+msgstr "Aktuální sestavení nemá šablonu, na které by šlo stavět; obnovte dřívější sestavení a pak sestavte znovu"
 
 msgid "The current prompt will be replaced with the selected version. A new \"Restored\" entry will be added to history so you can undo this."
 msgstr "Současný prompt bude nahrazen vybranou verzí. Do historie přibude nový záznam „Obnoveno“, takže půjde vrátit zpět."
@@ -22123,6 +22151,9 @@ msgstr "Tým"
 msgid "The team invitation has either expired or doesn't exist. Request a new link from the team owner or check the URL to make sure it is entered correctly."
 msgstr "Pozvánka do týmu buď vypršela, nebo neexistuje. Vyžádejte si od vlastníka týmu nový odkaz nebo zkontrolujte, že je URL zadaná správně."
 
+msgid "The template for new workspaces could not be made; the current build was kept"
+msgstr "Šablonu pro nové pracovní prostory se nepodařilo vytvořit; aktuální sestavení bylo zachováno"
+
 msgid "The title shows everywhere this page is listed and in its link preview."
 msgstr "Název se zobrazuje všude, kde je tato stránka uvedena, a v náhledu odkazu."
 
@@ -22376,6 +22407,9 @@ msgstr "Toto prostředí nemá žádné repozitáře. V Nastavení vytvořte pro
 
 msgid "This environment opens {environmentRepository}, not {repository}"
 msgstr "Toto prostředí otevírá {environmentRepository}, ne {repository}"
+
+msgid "This environment's current build has no template for new workspaces. Restore an earlier build in the environment's history, then start the workspace again"
+msgstr "Aktuální sestavení tohoto prostředí nemá šablonu pro nové pracovní prostory. Obnovte dřívější sestavení v historii prostředí a pak pracovní prostor spusťte znovu"
 
 msgid "this file"
 msgstr "tento soubor"
@@ -22701,6 +22735,9 @@ msgstr "Tento pracovní prostor nemá v tomto období žádné využití."
 
 msgid "This workspace isn't on a host this app can reach."
 msgstr "Tento pracovní prostor není na hostiteli, ke kterému se aplikace dostane."
+
+msgid "This workspace keeps its files on the old storage layout, so it cannot be saved as an environment. Start a new workspace and save that one instead"
+msgstr "Tento pracovní prostor uchovává soubory ve starém rozložení úložiště, takže jej nelze uložit jako prostředí. Spusťte nový pracovní prostor a uložte místo toho ten"
 
 msgid "This workspace may have been removed, or you no longer have access to it."
 msgstr "Tento pracovní prostor mohl být odstraněn, nebo k němu už nemáte přístup."

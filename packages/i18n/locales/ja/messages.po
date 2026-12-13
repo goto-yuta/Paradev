@@ -141,7 +141,7 @@ msgstr "{0, plural, one {#件のオートメーションを再開しました} o
 msgid "{0, plural, one {# changed file} other {# changed files}}"
 msgstr "{0, plural, one {#件の変更ファイル} other {#件の変更ファイル}}"
 
-#. placeholder {0}: titles.length
+#. placeholder {0}: chats.length
 msgid "{0, plural, one {# chat closed} other {# chats closed}}"
 msgstr "{0, plural, other {# 件のチャットを閉じました}}"
 
@@ -283,6 +283,10 @@ msgstr "{0, plural, one {#件成功} other {#件成功}}"
 #. placeholder {0}: TASKS.length
 msgid "{0, plural, one {# task} other {# tasks}}"
 msgstr "{0, plural, one {#件のタスク} other {#件のタスク}}"
+
+#. placeholder {0}: terminals.length
+msgid "{0, plural, one {# terminal closed} other {# terminals closed}}"
+msgstr "{0, plural, other {# 個のターミナルを閉じました}}"
 
 #. placeholder {0}: person.runningTerminalCount
 msgid "{0, plural, one {# terminal running} other {# terminals running}}"
@@ -1172,14 +1176,11 @@ msgstr "{kindLabel}テーマ"
 msgid "{label} access to {pluginName}"
 msgstr "{label} の {pluginName} へのアクセス"
 
-msgid "{label} left"
-msgstr "{label} 残り"
-
 msgid "{label} quota used: {summary}. Open usage settings"
 msgstr "{label} の使用済みクォータ: {summary}。使用量の設定を開く"
 
-msgid "{left}% left"
-msgstr "残り {left}%"
+msgid "{label} used"
+msgstr "{label} 使用済み"
 
 msgid "{level} · {gate} · {statusLabel}"
 msgstr "{level} · {gate} · {statusLabel}"
@@ -1970,9 +1971,6 @@ msgstr "ページは読み手ごとの回答を保存できるので、バック
 
 msgid "A practical TypeScript problem, like the ones we solve every day. No algorithm puzzles."
 msgstr "普段私たちが取り組んでいるような、実践的なTypeScriptの課題です。アルゴリズムパズルは出しません。"
-
-msgid "A process is still running in this tab"
-msgstr "このタブではプロセスがまだ実行中です"
 
 msgid "A process is still running in this terminal"
 msgstr "このターミナルではプロセスがまだ実行中です"
@@ -5058,9 +5056,6 @@ msgstr "レビューフィルターを閉じる"
 msgid "Close session"
 msgstr "セッションを閉じる"
 
-msgid "Close tab"
-msgstr "タブを閉じる"
-
 msgid "Close Tab"
 msgstr "タブを閉じる"
 
@@ -5116,9 +5111,6 @@ msgstr "これらのポートを閉じると、使用中のプロセスが終了
 
 msgid "Closing this port will end the process using it."
 msgstr "このポートを閉じると、使用中のプロセスが終了します。"
-
-msgid "Closing this tab will end the running process."
-msgstr "このタブを閉じると実行中のプロセスが終了します。"
 
 msgid "Closing this terminal will end the running process."
 msgstr "このターミナルを閉じると実行中のプロセスが終了します。"
@@ -5760,9 +5752,6 @@ msgstr "{deviceName} に接続中…"
 msgid "Connecting to the desktop…"
 msgstr "デスクトップに接続しています…"
 
-msgid "Connecting to the workspace"
-msgstr "ワークスペースに接続中"
-
 msgid "Connecting…"
 msgstr "接続中…"
 
@@ -6247,6 +6236,9 @@ msgstr "ディレクトリを一覧表示できませんでした"
 msgid "Could not load agents from {0}"
 msgstr "{0}からエージェントを読み込めませんでした"
 
+msgid "Could not load API keys."
+msgstr "API キーを読み込めませんでした。"
+
 msgid "Could not load billing."
 msgstr "請求情報を読み込めませんでした。"
 
@@ -6259,17 +6251,29 @@ msgstr "環境を読み込めませんでした。"
 msgid "Could not load image"
 msgstr "画像を読み込めませんでした"
 
+msgid "Could not load invitations."
+msgstr "招待を読み込めませんでした。"
+
 msgid "Could not load members."
 msgstr "メンバーを読み込めませんでした。"
 
 msgid "Could not load plans."
 msgstr "プランを読み込めませんでした。"
 
+msgid "Could not load plugins."
+msgstr "プラグインを読み込めませんでした。"
+
 msgid "Could not load plugins. Check your connection and try again."
 msgstr "プラグインを読み込めませんでした。接続を確認して再試行してください。"
 
 msgid "Could not load presets from the host"
 msgstr "ホストからプリセットを読み込めませんでした"
+
+msgid "Could not load repositories."
+msgstr "リポジトリを読み込めませんでした。"
+
+msgid "Could not load teams."
+msgstr "チームを読み込めませんでした。"
 
 msgid "Could not load this diff"
 msgstr "この差分を読み込めませんでした"
@@ -6282,6 +6286,9 @@ msgstr "このプルリクエストを読み込めませんでした。"
 
 msgid "Could not load your agent accounts."
 msgstr "エージェントのアカウントを読み込めませんでした。"
+
+msgid "Could not load your GitHub connection"
+msgstr "GitHub 接続を読み込めませんでした"
 
 msgid "Could not load your machines"
 msgstr "マシンを読み込めませんでした"
@@ -6521,6 +6528,9 @@ msgstr "移動を確認できませんでした"
 
 msgid "Couldn't check what removing this member affects"
 msgstr "このメンバーの削除による影響を確認できませんでした"
+
+msgid "Couldn't close the terminal"
+msgstr "ターミナルを閉じられませんでした"
 
 msgid "Couldn't confirm star status. Check that the GitHub CLI (`gh`) is installed, signed in, and that you have a network connection"
 msgstr "スター状態を確認できませんでした。GitHub CLI (`gh`) がインストール・サインイン済みで、ネットワーク接続があることを確認してください"
@@ -7019,6 +7029,9 @@ msgstr "プロジェクトを作成…"
 msgid "Create pull request"
 msgstr "プルリクエストを作成"
 
+msgid "Create section"
+msgstr "セクションを作成"
+
 msgid "Create stack"
 msgstr "スタックを作成"
 
@@ -7166,9 +7179,6 @@ msgstr "PRを作成中…"
 msgctxt "Paradev tool"
 msgid "Creating project"
 msgstr "プロジェクトを作成中"
-
-msgid "Creating sandbox"
-msgstr "サンドボックスを作成中"
 
 msgid "Creating session"
 msgstr "セッションを作成中"
@@ -8298,9 +8308,6 @@ msgstr "ドロップして添付"
 
 msgid "Drop to import"
 msgstr "ドロップしてインポート"
-
-msgid "Drop to pin"
-msgstr "ドロップしてピン留め"
 
 msgid "Drop to unpin"
 msgstr "ドロップしてピン留めを解除"
@@ -10327,6 +10334,9 @@ msgstr "グループ名"
 
 msgid "Group new branches under a folder."
 msgstr "新しいブランチをフォルダにまとめます。"
+
+msgid "Group projects however you like"
+msgstr "プロジェクトを自由にグループ化できます"
 
 msgid "Grouping"
 msgstr "グループ化"
@@ -12581,9 +12591,6 @@ msgstr "プランを管理"
 msgid "Manage plugins…"
 msgstr "プラグインを管理…"
 
-msgid "Manage sessions"
-msgstr "セッションを管理"
-
 msgid "Manage tasks from Slack conversations."
 msgstr "Slackの会話からタスクを管理します。"
 
@@ -13265,6 +13272,9 @@ msgstr "アプリ側の配線が必要です(フォームの状態、チャー�
 msgid "need attention"
 msgstr "件が要対応"
 
+msgid "Need help? Email <0>{supportEmail}</0>."
+msgstr "お困りですか?<0>{supportEmail}</0>までご連絡ください。"
+
 msgid "Need live chat/tool-call state (ToolUIPart, streams) or an app shell"
 msgstr "ライブのチャット/ツール呼び出し状態(ToolUIPart、ストリーム)またはアプリシェルが必要です"
 
@@ -13414,6 +13424,12 @@ msgstr "新規プロジェクト"
 
 msgid "New push to branch"
 msgstr "ブランチへの新規プッシュ"
+
+msgid "New section"
+msgstr "新しいセクション"
+
+msgid "New section…"
+msgstr "新しいセクション…"
 
 msgid "New session"
 msgstr "新規セッション"
@@ -14116,9 +14132,6 @@ msgstr "合うポジションがありません。それでも連絡してよい
 
 msgid "No runs yet"
 msgstr "実行はまだありません"
-
-msgid "No saved workspaces"
-msgstr "保存されたワークスペースはありません"
 
 msgid "No screenshots yet"
 msgstr "スクリーンショットはまだありません"
@@ -15393,6 +15406,9 @@ msgstr "任意。効果的な施策を知るのに役立ちます。"
 
 msgid "Options"
 msgstr "オプション"
+
+msgid "Options for {groupName}"
+msgstr "{groupName} のオプション"
 
 msgid "or paste .env contents in Key input"
 msgstr "または .env の内容をキー欄に貼り付け"
@@ -17600,6 +17616,9 @@ msgstr "添付ファイルを削除"
 msgid "Remove filter"
 msgstr "フィルターを削除"
 
+msgid "Remove from {currentGroupName}"
+msgstr "{currentGroupName} から外す"
+
 msgid "Remove from favorites"
 msgstr "お気に入りから削除"
 
@@ -17662,6 +17681,9 @@ msgstr "リポジトリを削除"
 
 msgid "Remove script"
 msgstr "スクリプトを削除"
+
+msgid "Remove section"
+msgstr "セクションを削除"
 
 msgid "Remove team member?"
 msgstr "チームメンバーを削除しますか?"
@@ -17768,6 +17790,9 @@ msgstr "ホストの名前を変更"
 
 msgid "Rename page"
 msgstr "ページの名前を変更"
+
+msgid "Rename section"
+msgstr "セクション名を変更"
 
 msgid "Rename session"
 msgstr "セッションの名前を変更"
@@ -19155,6 +19180,9 @@ msgstr "Secondary"
 msgid "Secret Shift Lead"
 msgstr "秘密のシフトリーダー"
 
+msgid "Section"
+msgstr "セクション"
+
 msgid "Section name"
 msgstr "セクション名"
 
@@ -19395,9 +19423,6 @@ msgstr "セルフホスト"
 
 msgid "Send"
 msgstr "送信"
-
-msgid "Send a message to start this chat."
-msgstr "メッセージを送信して、このチャットを開始してください。"
 
 msgid "Send an invitation to join {organizationName}. Expires in 48 hours."
 msgstr "{organizationName}への招待を送ります。48時間で失効します。"
@@ -20852,9 +20877,6 @@ msgstr "ワークスペースを起動しています"
 msgid "Starting up. This should only take a moment."
 msgstr "起動中です。まもなく準備が整います。"
 
-msgid "Starting workspace"
-msgstr "ワークスペースを開始中"
-
 msgid "Starting…"
 msgstr "起動中…"
 
@@ -21506,6 +21528,9 @@ msgstr "ターミナル"
 msgid "Terminal agent launch configuration"
 msgstr "ターミナルエージェントの起動設定"
 
+msgid "Terminal closed"
+msgstr "ターミナルを閉じました"
+
 msgid "Terminal command"
 msgstr "ターミナルのコマンド"
 
@@ -21770,6 +21795,9 @@ msgstr "接続が閉じられました"
 
 msgid "The connection was lost."
 msgstr "接続が切れました。"
+
+msgid "The current build has no template to build on; restore an earlier build, then build again"
+msgstr "現在のビルドには元になるテンプレートがありません。以前のビルドを復元してから、もう一度ビルドしてください"
 
 msgid "The current prompt will be replaced with the selected version. A new \"Restored\" entry will be added to history so you can undo this."
 msgstr "現在のプロンプトが選択したバージョンで置き換えられます。履歴に新しい「復元済み」エントリが追加されるので、元に戻せます。"
@@ -22123,6 +22151,9 @@ msgstr "チーム"
 msgid "The team invitation has either expired or doesn't exist. Request a new link from the team owner or check the URL to make sure it is entered correctly."
 msgstr "チームの招待は期限切れか、存在しません。チームのオーナーに新しいリンクを依頼するか、URLが正しく入力されているか確認してください。"
 
+msgid "The template for new workspaces could not be made; the current build was kept"
+msgstr "新しいワークスペース用のテンプレートを作成できませんでした。現在のビルドはそのまま保持されています"
+
 msgid "The title shows everywhere this page is listed and in its link preview."
 msgstr "タイトルはこのページが一覧表示される場所すべてと、リンクのプレビューに表示されます。"
 
@@ -22376,6 +22407,9 @@ msgstr "この環境にはリポジトリがありません。設定でリポジ
 
 msgid "This environment opens {environmentRepository}, not {repository}"
 msgstr "この環境は {repository} ではなく {environmentRepository} を開きます"
+
+msgid "This environment's current build has no template for new workspaces. Restore an earlier build in the environment's history, then start the workspace again"
+msgstr "この環境の現在のビルドには、新しいワークスペース用のテンプレートがありません。環境の履歴から以前のビルドを復元してから、もう一度ワークスペースを開始してください"
 
 msgid "this file"
 msgstr "このファイル"
@@ -22701,6 +22735,9 @@ msgstr "このワークスペースはこの期間に使用されていません
 
 msgid "This workspace isn't on a host this app can reach."
 msgstr "このワークスペースは、このアプリから接続できるホストにありません。"
+
+msgid "This workspace keeps its files on the old storage layout, so it cannot be saved as an environment. Start a new workspace and save that one instead"
+msgstr "このワークスペースはファイルを古いストレージ構成で保持しているため、環境として保存できません。新しいワークスペースを開始し、そちらを保存してください"
 
 msgid "This workspace may have been removed, or you no longer have access to it."
 msgstr "このワークスペースは削除されたか、アクセス権がなくなった可能性があります。"
