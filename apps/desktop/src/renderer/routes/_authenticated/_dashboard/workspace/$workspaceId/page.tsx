@@ -22,6 +22,7 @@ import { RoundedClip } from "renderer/routes/_authenticated/_dashboard/component
 import { StateScreenShell } from "renderer/routes/_authenticated/_dashboard/components/StateScreenShell";
 import { WindowChrome } from "renderer/routes/_authenticated/_dashboard/components/WindowChrome";
 import { WindowControlsInset } from "renderer/routes/_authenticated/_dashboard/components/WindowControlsInset";
+import { WorkspaceSwitchButton } from "renderer/routes/_authenticated/_dashboard/components/WorkspaceSwitchButton";
 import {
 	titleBarTabBarProps,
 	useTitleBarMainSlot,
@@ -869,6 +870,11 @@ export function WorkspaceView({
 													isRightPaneAreaEnabled && "pr-1",
 												)}
 											>
+												{isWindowView && (
+													<WorkspaceSwitchButton
+														currentWorkspaceId={workspaceId}
+													/>
+												)}
 												<CloudWorkspaceTabBarControls
 													workspaceId={workspaceId}
 												/>

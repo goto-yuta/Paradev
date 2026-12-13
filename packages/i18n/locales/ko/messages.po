@@ -14425,6 +14425,9 @@ msgstr "참고"
 msgid "Notes"
 msgstr "노트"
 
+msgid "Nothing else is open."
+msgstr "다른 건 열려 있지 않습니다."
+
 msgid "Nothing finished yet."
 msgstr "아직 완료된 작업이 없습니다."
 
@@ -14898,6 +14901,12 @@ msgstr "다시 열기"
 
 msgid "Open agents in chat"
 msgstr "에이전트를 채팅에서 열기"
+
+msgid "Open another"
+msgstr "다른 것 열기"
+
+msgid "Open another workspace"
+msgstr "다른 워크스페이스 열기"
 
 msgid "Open anyway"
 msgstr "그래도 열기"

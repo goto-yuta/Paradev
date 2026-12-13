@@ -14425,6 +14425,9 @@ msgstr "メモ"
 msgid "Notes"
 msgstr "ノート"
 
+msgid "Nothing else is open."
+msgstr "ほかに開いているものはありません。"
+
 msgid "Nothing finished yet."
 msgstr "完了したものはまだありません。"
 
@@ -14898,6 +14901,12 @@ msgstr "もう一度開く"
 
 msgid "Open agents in chat"
 msgstr "エージェントをチャットで開く"
+
+msgid "Open another"
+msgstr "別のを開く"
+
+msgid "Open another workspace"
+msgstr "別のワークスペースを開く"
 
 msgid "Open anyway"
 msgstr "それでも開く"

@@ -14425,6 +14425,9 @@ msgstr "注意"
 msgid "Notes"
 msgstr "筆記"
 
+msgid "Nothing else is open."
+msgstr "沒有別的開著。"
+
 msgid "Nothing finished yet."
 msgstr "尚無已完成的任務。"
 
@@ -14898,6 +14901,12 @@ msgstr "再次開啟"
 
 msgid "Open agents in chat"
 msgstr "在聊天中開啟代理程式"
+
+msgid "Open another"
+msgstr "打開別的"
+
+msgid "Open another workspace"
+msgstr "打開另一個工作區"
 
 msgid "Open anyway"
 msgstr "仍然開啟"

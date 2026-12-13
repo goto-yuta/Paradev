@@ -14425,6 +14425,9 @@ msgstr "Poznámka"
 msgid "Notes"
 msgstr "Poznámky"
 
+msgid "Nothing else is open."
+msgstr "Nic dalšího není otevřené."
+
 msgid "Nothing finished yet."
 msgstr "Zatím nic dokončeného."
 
@@ -14898,6 +14901,12 @@ msgstr "Otevřít znovu"
 
 msgid "Open agents in chat"
 msgstr "Otevírat agenty v chatu"
+
+msgid "Open another"
+msgstr "Otevřít jiný"
+
+msgid "Open another workspace"
+msgstr "Otevřít jiný workspace"
 
 msgid "Open anyway"
 msgstr "Přesto otevřít"

@@ -14425,6 +14425,9 @@ msgstr "Catatan"
 msgid "Notes"
 msgstr "Catatan"
 
+msgid "Nothing else is open."
+msgstr "Tidak ada yang lain terbuka."
+
 msgid "Nothing finished yet."
 msgstr "Belum ada yang selesai."
 
@@ -14898,6 +14901,12 @@ msgstr "Buka lagi"
 
 msgid "Open agents in chat"
 msgstr "Buka agen di chat"
+
+msgid "Open another"
+msgstr "Buka yang lain"
+
+msgid "Open another workspace"
+msgstr "Buka workspace lain"
 
 msgid "Open anyway"
 msgstr "Tetap buka"

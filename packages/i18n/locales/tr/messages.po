@@ -14425,6 +14425,9 @@ msgstr "Not"
 msgid "Notes"
 msgstr "Notlar"
 
+msgid "Nothing else is open."
+msgstr "Başka bir şey açık değil."
+
 msgid "Nothing finished yet."
 msgstr "Henüz biten bir şey yok."
 
@@ -14898,6 +14901,12 @@ msgstr "Yeniden aç"
 
 msgid "Open agents in chat"
 msgstr "Ajanları sohbette aç"
+
+msgid "Open another"
+msgstr "Başkasını aç"
+
+msgid "Open another workspace"
+msgstr "Başka bir çalışma alanı aç"
 
 msgid "Open anyway"
 msgstr "Yine de aç"

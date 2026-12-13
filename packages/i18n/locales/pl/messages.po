@@ -14425,6 +14425,9 @@ msgstr "Uwaga"
 msgid "Notes"
 msgstr "Notatki"
 
+msgid "Nothing else is open."
+msgstr "Nic więcej nie jest otwarte."
+
 msgid "Nothing finished yet."
 msgstr "Nic jeszcze nie ukończono."
 
@@ -14898,6 +14901,12 @@ msgstr "Otwórz ponownie"
 
 msgid "Open agents in chat"
 msgstr "Otwieraj agentów w czacie"
+
+msgid "Open another"
+msgstr "Otwórz inny"
+
+msgid "Open another workspace"
+msgstr "Otwórz inny workspace"
 
 msgid "Open anyway"
 msgstr "Otwórz mimo to"
