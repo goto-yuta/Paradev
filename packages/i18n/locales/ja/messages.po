@@ -6824,6 +6824,9 @@ msgstr "クラウドワークスペースを開始できませんでした"
 msgid "Couldn't start design mode on this page"
 msgstr "このページでデザインモードを開始できませんでした"
 
+msgid "Couldn't start that workspace"
+msgstr "そのワークスペースを始められませんでした"
+
 msgid "Couldn't start voice mode"
 msgstr "音声モードを開始できませんでした"
 
@@ -14440,9 +14443,6 @@ msgstr "完了したものはまだありません。"
 msgid "Nothing here yet."
 msgstr "まだ何もありません。"
 
-msgid "Nothing here yet. Pick a workspace above."
-msgstr "まだ何もありません。上から選んでください。"
-
 msgid "Nothing here."
 msgstr "何もありません。"
 
@@ -16890,6 +16890,9 @@ msgstr "プッシュ中…"
 
 msgid "Put recurring work on a schedule or an event. Agents run on their own and land in a workspace for you to review."
 msgstr "繰り返しの作業をスケジュールやイベントで実行しましょう。エージェントは自動で動き、結果はレビュー用のワークスペースに入ります。"
+
+msgid "Put this workspace beside an empty half, and start something there — any project"
+msgstr "いまのワークスペースの隣に空の半分を置き、そこで何かを始める — どのプロジェクトでも"
 
 msgctxt "Paradev tool"
 msgid "Put workspace to sleep"
@@ -20574,6 +20577,9 @@ msgstr "垂直に分割"
 msgid "Split view"
 msgstr "分割表示"
 
+msgid "Split With Another Project"
+msgstr "別のプロジェクトで分割"
+
 msgid "Split with Desktop"
 msgstr "デスクトップで分割"
 
@@ -20771,6 +20777,9 @@ msgstr "ワークスペースの実行コマンドを開始または停止する
 
 msgid "Start script"
 msgstr "起動スクリプト"
+
+msgid "Start something here. Any project — not just this one."
+msgstr "ここで何かを始める。このプロジェクトに限りません。"
 
 msgid "Start something in one sentence"
 msgstr "一文で始める"

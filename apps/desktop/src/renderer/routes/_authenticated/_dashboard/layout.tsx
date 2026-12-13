@@ -11,6 +11,8 @@ import { PortForwardsProvider } from "renderer/routes/_authenticated/_dashboard/
 import { useHistoryNavigationShortcuts } from "renderer/routes/_authenticated/_dashboard/hooks/useHistoryNavigationShortcuts";
 import { useOpenNewWorkspaceInViewedProject } from "renderer/routes/_authenticated/_dashboard/hooks/useOpenNewWorkspaceInViewedProject";
 import { useResumeMovesToThisComputer } from "renderer/routes/_authenticated/_dashboard/hooks/useResumeMovesToThisComputer";
+import { splitWithNewStart } from "renderer/routes/_authenticated/_dashboard/side-by-side/utils/splitWithNewStart";
+import { serializeTileIds } from "renderer/routes/_authenticated/_dashboard/side-by-side/utils/tileIds";
 import { useCloudSidebarStore } from "renderer/routes/_authenticated/_dashboard/stores/cloudSidebarStore";
 import { useDevSeedSidebar } from "renderer/routes/_authenticated/hooks/useDevSeedSidebar";
 import { useHostWorkspaces } from "renderer/routes/_authenticated/providers/HostWorkspacesProvider";
@@ -114,6 +116,30 @@ function DashboardLayout() {
 	});
 	useHotkey("TOGGLE_WORKSPACE_SIDEBAR", toggleWorkspaceSidebarCollapsed);
 	useHotkey("NEW_WORKSPACE", () => openNewWorkspaceInViewedProject());
+	// Leaves this screen for the side-by-side one. The side-by-side screen
+	// answers the same key itself — by adding a tile to the row it already
+	// has — so this one stands down while that one is up.
+	useHotkey(
+		"SPLIT_WITH_NEW_PROJECT",
+		() => {
+			void navigate({
+				to: "/side-by-side",
+				search: {
+					ids: serializeTileIds(
+						splitWithNewStart(
+							currentWorkspaceId,
+							hostWorkspaces.map((workspace) => ({
+								id: workspace.id,
+								archivedAt: workspace.archivedAt ?? null,
+								touchedAt: workspace.lastActivityAt ?? 0,
+							})),
+						),
+					),
+				},
+			});
+		},
+		{ enabled: matchRoute({ to: "/side-by-side" }) === false },
+	);
 	useHotkey("QUICK_CREATE_WORKSPACE", () =>
 		quickCreateWorkspace(currentWorkspace?.projectId ?? null),
 	);

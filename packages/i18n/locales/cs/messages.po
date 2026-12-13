@@ -6824,6 +6824,9 @@ msgstr "Nepodařilo se spustit cloudový pracovní prostor"
 msgid "Couldn't start design mode on this page"
 msgstr "Na této stránce se nepodařilo spustit režim designu"
 
+msgid "Couldn't start that workspace"
+msgstr "Tento pracovní prostor se nepodařilo spustit"
+
 msgid "Couldn't start voice mode"
 msgstr "Hlasový režim se nepodařilo spustit"
 
@@ -14440,9 +14443,6 @@ msgstr "Zatím nic dokončeného."
 msgid "Nothing here yet."
 msgstr "Zatím tu nic není."
 
-msgid "Nothing here yet. Pick a workspace above."
-msgstr "Zatím tu nic není. Vyber něco nahoře."
-
 msgid "Nothing here."
 msgstr "Nic tu není."
 
@@ -16890,6 +16890,9 @@ msgstr "Pushování…"
 
 msgid "Put recurring work on a schedule or an event. Agents run on their own and land in a workspace for you to review."
 msgstr "Naplánujte opakující se práci podle rozvrhu nebo události. Agenti běží sami a výsledek skončí v pracovním prostoru, kde ho zkontrolujete."
+
+msgid "Put this workspace beside an empty half, and start something there — any project"
+msgstr "Umístěte tento pracovní prostor vedle prázdné poloviny a začněte tam něco — v jakémkoli projektu"
 
 msgctxt "Paradev tool"
 msgid "Put workspace to sleep"
@@ -20574,6 +20577,9 @@ msgstr "Rozdělit svisle"
 msgid "Split view"
 msgstr "Rozdělené zobrazení"
 
+msgid "Split With Another Project"
+msgstr "Rozdělit s jiným projektem"
+
 msgid "Split with Desktop"
 msgstr "Rozdělit s plochou"
 
@@ -20771,6 +20777,9 @@ msgstr "Spustit nebo zastavit spouštěcí příkaz pracovního prostoru"
 
 msgid "Start script"
 msgstr "Spouštěcí skript"
+
+msgid "Start something here. Any project — not just this one."
+msgstr "Začněte tu něco. Jakýkoli projekt — nejen tento."
 
 msgid "Start something in one sentence"
 msgstr "Začít něco jednou větou"

@@ -74,7 +74,9 @@ export const HOTKEYS_REGISTRY = {
 	},
 	QUICK_OPEN: {
 		key: {
-			mac: L("meta+p"),
+			// ⌘P now opens a second workspace beside this one, and ⇧⌘P was
+			// already the pull request, so the file finder sits on ⌥⌘P.
+			mac: L("meta+alt+p"),
 			windows: L("ctrl+shift+p"),
 			linux: L("ctrl+shift+p"),
 		},
@@ -441,6 +443,21 @@ export const HOTKEYS_REGISTRY = {
 		category: "Layout",
 		description: msg({
 			message: "Split the current pane and open a new browser pane",
+		}),
+	},
+	SPLIT_WITH_NEW_PROJECT: {
+		key: {
+			mac: L("meta+p"),
+			windows: L("ctrl+alt+p"),
+			linux: L("ctrl+alt+p"),
+		},
+		label: msg({
+			message: "Split With Another Project",
+		}),
+		category: "Layout",
+		description: msg({
+			message:
+				"Put this workspace beside an empty half, and start something there — any project",
 		}),
 	},
 	SPLIT_WITH_DESKTOP: {

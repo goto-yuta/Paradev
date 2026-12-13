@@ -6824,6 +6824,9 @@ msgstr "Tidak bisa memulai workspace cloud"
 msgid "Couldn't start design mode on this page"
 msgstr "Tidak bisa memulai mode desain di halaman ini"
 
+msgid "Couldn't start that workspace"
+msgstr "Tidak bisa memulai workspace itu"
+
 msgid "Couldn't start voice mode"
 msgstr "Tidak dapat memulai mode suara"
 
@@ -14440,9 +14443,6 @@ msgstr "Belum ada yang selesai."
 msgid "Nothing here yet."
 msgstr "Belum ada apa-apa di sini."
 
-msgid "Nothing here yet. Pick a workspace above."
-msgstr "Belum ada apa-apa di sini. Pilih satu di atas."
-
 msgid "Nothing here."
 msgstr "Tidak ada apa-apa di sini."
 
@@ -16890,6 +16890,9 @@ msgstr "Melakukan push…"
 
 msgid "Put recurring work on a schedule or an event. Agents run on their own and land in a workspace for you to review."
 msgstr "Jadwalkan pekerjaan berulang berdasarkan waktu atau picu lewat event. Agen berjalan sendiri dan hasilnya mendarat di sebuah workspace untuk Anda tinjau."
+
+msgid "Put this workspace beside an empty half, and start something there — any project"
+msgstr "Letakkan workspace ini di samping separuh yang kosong, lalu mulai sesuatu di sana — proyek apa pun"
 
 msgctxt "Paradev tool"
 msgid "Put workspace to sleep"
@@ -20574,6 +20577,9 @@ msgstr "Bagi Vertikal"
 msgid "Split view"
 msgstr "Tampilan terpisah"
 
+msgid "Split With Another Project"
+msgstr "Bagi dengan proyek lain"
+
 msgid "Split with Desktop"
 msgstr "Bagi dengan Desktop"
 
@@ -20771,6 +20777,9 @@ msgstr "Mulai atau hentikan perintah run workspace"
 
 msgid "Start script"
 msgstr "Skrip mulai"
+
+msgid "Start something here. Any project — not just this one."
+msgstr "Mulai sesuatu di sini. Proyek apa pun — bukan hanya yang ini."
 
 msgid "Start something in one sentence"
 msgstr "Mulai sesuatu dengan satu kalimat"

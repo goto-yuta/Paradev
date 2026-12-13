@@ -6824,6 +6824,9 @@ msgstr "Bulut çalışma alanı başlatılamadı"
 msgid "Couldn't start design mode on this page"
 msgstr "Bu sayfada tasarım modu başlatılamadı"
 
+msgid "Couldn't start that workspace"
+msgstr "O çalışma alanı başlatılamadı"
+
 msgid "Couldn't start voice mode"
 msgstr "Sesli mod başlatılamadı"
 
@@ -14440,9 +14443,6 @@ msgstr "Henüz biten bir şey yok."
 msgid "Nothing here yet."
 msgstr "Burada henüz bir şey yok."
 
-msgid "Nothing here yet. Pick a workspace above."
-msgstr "Burada henüz bir şey yok. Yukarıdan birini seç."
-
 msgid "Nothing here."
 msgstr "Burada bir şey yok."
 
@@ -16890,6 +16890,9 @@ msgstr "Push ediliyor…"
 
 msgid "Put recurring work on a schedule or an event. Agents run on their own and land in a workspace for you to review."
 msgstr "Tekrarlayan işleri bir zamanlamaya veya olaya bağlayın. Ajanlar kendi başına çalışır ve sonuç, incelemeniz için bir çalışma alanına düşer."
+
+msgid "Put this workspace beside an empty half, and start something there — any project"
+msgstr "Bu çalışma alanını boş bir yarımın yanına koy ve orada bir şey başlat — herhangi bir projede"
 
 msgctxt "Paradev tool"
 msgid "Put workspace to sleep"
@@ -20574,6 +20577,9 @@ msgstr "Dikey böl"
 msgid "Split view"
 msgstr "Bölünmüş görünüm"
 
+msgid "Split With Another Project"
+msgstr "Başka bir projeyle böl"
+
 msgid "Split with Desktop"
 msgstr "Masaüstüyle böl"
 
@@ -20771,6 +20777,9 @@ msgstr "Çalışma alanı çalıştırma komutunu başlat veya durdur"
 
 msgid "Start script"
 msgstr "Başlangıç betiği"
+
+msgid "Start something here. Any project — not just this one."
+msgstr "Burada bir şey başlat. Herhangi bir proje — sadece bu değil."
 
 msgid "Start something in one sentence"
 msgstr "Tek cümleyle bir şey başlat"

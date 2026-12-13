@@ -18,6 +18,7 @@ import {
 } from "../../../workspace/$workspaceId/page";
 import { WorkspaceProvider } from "../../../workspace/providers/WorkspaceProvider";
 import { repoTintFor } from "../../utils/repoTint";
+import { TileStart } from "../TileStart";
 
 interface SideBySideTileProps {
 	workspaceId: string | null;
@@ -164,13 +165,15 @@ export function SideBySideTile({
 
 			<div className="relative flex min-h-0 min-w-0 flex-1">
 				{workspace === null ? (
-					<div className="flex flex-1 items-center justify-center p-6 text-center text-muted-foreground text-sm">
-						{workspaceId === null ? (
-							<Trans>Nothing here yet. Pick a workspace above.</Trans>
-						) : (
+					workspaceId === null ? (
+						// An empty tile is where something new begins, so it holds the
+						// sentence box rather than an apology.
+						<TileStart onStarted={onPick} autoFocus={hasFocus} />
+					) : (
+						<div className="flex flex-1 items-center justify-center p-6 text-center text-muted-foreground text-sm">
 							<Trans>That workspace is not on this device.</Trans>
-						)}
-					</div>
+						</div>
+					)
 				) : (
 					<WorkspaceProvider key={workspace.id} workspace={workspace}>
 						<WorkspaceView

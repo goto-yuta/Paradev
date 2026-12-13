@@ -8,6 +8,7 @@ import {
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { LuPlus } from "react-icons/lu";
+import { useHotkey } from "renderer/hotkeys";
 import { useBareContentCard } from "renderer/routes/_authenticated/_dashboard/components/ContentCard";
 import { useAccessibleWorkspaces } from "renderer/routes/_authenticated/_dashboard/workspaces/hooks/useAccessibleWorkspaces";
 import { SideBySideTile } from "./components/SideBySideTile";
@@ -84,6 +85,16 @@ function SideBySidePage() {
 			replace: true,
 		});
 	};
+
+	// The same key that brought you here adds one more half, beside the one
+	// you are working in. The empty tile starts out focused, so the sentence
+	// box has the caret and you can simply type.
+	useHotkey("SPLIT_WITH_NEW_PROJECT", () => {
+		if (tiles.length >= MAX_TILES) return;
+		const at = Math.min(focusedIndex, tiles.length - 1);
+		setTiles(withTileAddedAfter(tiles, at));
+		setFocusedIndex(at + 1);
+	});
 
 	const tileAt = (index: number) => (
 		<SideBySideTile

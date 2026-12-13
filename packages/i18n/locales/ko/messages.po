@@ -6824,6 +6824,9 @@ msgstr "클라우드 워크스페이스를 시작하지 못했습니다"
 msgid "Couldn't start design mode on this page"
 msgstr "이 페이지에서 디자인 모드를 시작할 수 없습니다"
 
+msgid "Couldn't start that workspace"
+msgstr "해당 워크스페이스를 시작하지 못했습니다"
+
 msgid "Couldn't start voice mode"
 msgstr "음성 모드를 시작할 수 없습니다"
 
@@ -14440,9 +14443,6 @@ msgstr "아직 완료된 작업이 없습니다."
 msgid "Nothing here yet."
 msgstr "아직 아무것도 없습니다."
 
-msgid "Nothing here yet. Pick a workspace above."
-msgstr "아직 아무것도 없습니다. 위에서 고르세요."
-
 msgid "Nothing here."
 msgstr "아무것도 없습니다."
 
@@ -16890,6 +16890,9 @@ msgstr "푸시 중…"
 
 msgid "Put recurring work on a schedule or an event. Agents run on their own and land in a workspace for you to review."
 msgstr "반복되는 작업을 일정이나 이벤트에 맡기세요. 에이전트가 알아서 실행되고 결과는 검토할 수 있도록 워크스페이스에 도착합니다."
+
+msgid "Put this workspace beside an empty half, and start something there — any project"
+msgstr "이 워크스페이스를 빈 절반 옆에 두고 거기서 무언가를 시작합니다 — 어떤 프로젝트든"
 
 msgctxt "Paradev tool"
 msgid "Put workspace to sleep"
@@ -20574,6 +20577,9 @@ msgstr "세로로 분할"
 msgid "Split view"
 msgstr "분할 보기"
 
+msgid "Split With Another Project"
+msgstr "다른 프로젝트와 분할"
+
 msgid "Split with Desktop"
 msgstr "데스크톱으로 분할"
 
@@ -20771,6 +20777,9 @@ msgstr "워크스페이스 실행 명령을 시작하거나 중지합니다"
 
 msgid "Start script"
 msgstr "시작 스크립트"
+
+msgid "Start something here. Any project — not just this one."
+msgstr "여기서 무언가를 시작하세요. 어떤 프로젝트든 — 이 프로젝트만이 아닙니다."
 
 msgid "Start something in one sentence"
 msgstr "한 문장으로 시작하기"

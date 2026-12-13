@@ -6824,6 +6824,9 @@ msgstr "Impossible de démarrer l'espace de travail cloud"
 msgid "Couldn't start design mode on this page"
 msgstr "Impossible de démarrer le mode design sur cette page"
 
+msgid "Couldn't start that workspace"
+msgstr "Impossible de démarrer cet espace de travail"
+
 msgid "Couldn't start voice mode"
 msgstr "Impossible de démarrer le mode vocal"
 
@@ -14440,9 +14443,6 @@ msgstr "Rien de terminé pour le moment."
 msgid "Nothing here yet."
 msgstr "Rien pour l'instant."
 
-msgid "Nothing here yet. Pick a workspace above."
-msgstr "Rien ici pour l'instant. Choisis-en un au-dessus."
-
 msgid "Nothing here."
 msgstr "Rien ici."
 
@@ -16890,6 +16890,9 @@ msgstr "Push en cours…"
 
 msgid "Put recurring work on a schedule or an event. Agents run on their own and land in a workspace for you to review."
 msgstr "Planifiez le travail récurrent selon un horaire ou un événement. Les agents s'exécutent seuls et le résultat arrive dans un espace de travail à passer en revue."
+
+msgid "Put this workspace beside an empty half, and start something there — any project"
+msgstr "Placer cet espace de travail à côté d'une moitié vide et y démarrer quelque chose — dans n'importe quel projet"
 
 msgctxt "Paradev tool"
 msgid "Put workspace to sleep"
@@ -20574,6 +20577,9 @@ msgstr "Fractionner verticalement"
 msgid "Split view"
 msgstr "Vue côte à côte"
 
+msgid "Split With Another Project"
+msgstr "Fractionner avec un autre projet"
+
 msgid "Split with Desktop"
 msgstr "Diviser avec le bureau"
 
@@ -20771,6 +20777,9 @@ msgstr "Démarrer ou arrêter la commande de l'espace de travail"
 
 msgid "Start script"
 msgstr "Script de démarrage"
+
+msgid "Start something here. Any project — not just this one."
+msgstr "Démarrez quelque chose ici. N'importe quel projet — pas seulement celui-ci."
 
 msgid "Start something in one sentence"
 msgstr "Démarrer quelque chose en une phrase"

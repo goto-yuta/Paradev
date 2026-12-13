@@ -6824,6 +6824,9 @@ msgstr "Kan cloudwerkruimte niet starten"
 msgid "Couldn't start design mode on this page"
 msgstr "Kan de designmodus niet starten op deze pagina"
 
+msgid "Couldn't start that workspace"
+msgstr "Kon die werkruimte niet starten"
+
 msgid "Couldn't start voice mode"
 msgstr "Spraakmodus kon niet worden gestart"
 
@@ -14440,9 +14443,6 @@ msgstr "Nog niets afgerond."
 msgid "Nothing here yet."
 msgstr "Hier is nog niets."
 
-msgid "Nothing here yet. Pick a workspace above."
-msgstr "Hier is nog niets. Kies er hierboven een."
-
 msgid "Nothing here."
 msgstr "Hier is niets."
 
@@ -16890,6 +16890,9 @@ msgstr "Bezig met pushen…"
 
 msgid "Put recurring work on a schedule or an event. Agents run on their own and land in a workspace for you to review."
 msgstr "Zet terugkerend werk op een schema of laat het starten door een gebeurtenis. Agents draaien vanzelf en zetten het resultaat klaar in een werkruimte om te beoordelen."
+
+msgid "Put this workspace beside an empty half, and start something there — any project"
+msgstr "Zet deze werkruimte naast een lege helft en start daar iets — in elk project"
 
 msgctxt "Paradev tool"
 msgid "Put workspace to sleep"
@@ -20574,6 +20577,9 @@ msgstr "Verticaal splitsen"
 msgid "Split view"
 msgstr "Gesplitste weergave"
 
+msgid "Split With Another Project"
+msgstr "Splitsen met een ander project"
+
 msgid "Split with Desktop"
 msgstr "Splitsen met bureaublad"
 
@@ -20771,6 +20777,9 @@ msgstr "Het run-commando van de werkruimte starten of stoppen"
 
 msgid "Start script"
 msgstr "Startscript"
+
+msgid "Start something here. Any project — not just this one."
+msgstr "Start hier iets. Elk project — niet alleen dit project."
 
 msgid "Start something in one sentence"
 msgstr "Start iets met één zin"

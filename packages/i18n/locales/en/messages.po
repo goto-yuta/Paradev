@@ -6824,6 +6824,9 @@ msgstr "Couldn't start cloud workspace"
 msgid "Couldn't start design mode on this page"
 msgstr "Couldn't start design mode on this page"
 
+msgid "Couldn't start that workspace"
+msgstr "Couldn't start that workspace"
+
 msgid "Couldn't start voice mode"
 msgstr "Couldn't start voice mode"
 
@@ -14440,9 +14443,6 @@ msgstr "Nothing finished yet."
 msgid "Nothing here yet."
 msgstr "Nothing here yet."
 
-msgid "Nothing here yet. Pick a workspace above."
-msgstr "Nothing here yet. Pick a workspace above."
-
 msgid "Nothing here."
 msgstr "Nothing here."
 
@@ -16890,6 +16890,9 @@ msgstr "Pushing..."
 
 msgid "Put recurring work on a schedule or an event. Agents run on their own and land in a workspace for you to review."
 msgstr "Put recurring work on a schedule or an event. Agents run on their own and land in a workspace for you to review."
+
+msgid "Put this workspace beside an empty half, and start something there — any project"
+msgstr "Put this workspace beside an empty half, and start something there — any project"
 
 msgctxt "Paradev tool"
 msgid "Put workspace to sleep"
@@ -20574,6 +20577,9 @@ msgstr "Split Vertically"
 msgid "Split view"
 msgstr "Split view"
 
+msgid "Split With Another Project"
+msgstr "Split With Another Project"
+
 msgid "Split with Desktop"
 msgstr "Split with Desktop"
 
@@ -20771,6 +20777,9 @@ msgstr "Start or stop the workspace run command"
 
 msgid "Start script"
 msgstr "Start script"
+
+msgid "Start something here. Any project — not just this one."
+msgstr "Start something here. Any project — not just this one."
 
 msgid "Start something in one sentence"
 msgstr "Start something in one sentence"

@@ -6824,6 +6824,9 @@ msgstr "無法啟動雲端工作區"
 msgid "Couldn't start design mode on this page"
 msgstr "無法在此頁面啟動設計模式"
 
+msgid "Couldn't start that workspace"
+msgstr "無法啟動該工作區"
+
 msgid "Couldn't start voice mode"
 msgstr "無法啟動語音模式"
 
@@ -14440,9 +14443,6 @@ msgstr "尚無已完成的任務。"
 msgid "Nothing here yet."
 msgstr "這裡還沒有內容。"
 
-msgid "Nothing here yet. Pick a workspace above."
-msgstr "這裡還什麼都沒有。在上面選一個。"
-
 msgid "Nothing here."
 msgstr "這裡沒有內容。"
 
@@ -16890,6 +16890,9 @@ msgstr "正在推送…"
 
 msgid "Put recurring work on a schedule or an event. Agents run on their own and land in a workspace for you to review."
 msgstr "將重複性工作排入排程，或設定為由事件觸發。代理程式會自行執行，並將結果放入工作區供你審查。"
+
+msgid "Put this workspace beside an empty half, and start something there — any project"
+msgstr "把這個工作區放在空白的一半旁邊，在那裡開始新的工作 — 任何專案都可以"
 
 msgctxt "Paradev tool"
 msgid "Put workspace to sleep"
@@ -20574,6 +20577,9 @@ msgstr "垂直拆分"
 msgid "Split view"
 msgstr "分欄檢視"
 
+msgid "Split With Another Project"
+msgstr "與其他專案分割"
+
 msgid "Split with Desktop"
 msgstr "分割並開啟桌面"
 
@@ -20771,6 +20777,9 @@ msgstr "啟動或停止工作區執行命令"
 
 msgid "Start script"
 msgstr "啟動指令碼"
+
+msgid "Start something here. Any project — not just this one."
+msgstr "在這裡開始新的工作。任何專案 — 不只是目前這個。"
 
 msgid "Start something in one sentence"
 msgstr "用一句話開始"

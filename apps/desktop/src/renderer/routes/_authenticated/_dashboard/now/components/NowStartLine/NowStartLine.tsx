@@ -42,6 +42,8 @@ interface NowStartLineProps {
 	onAddRepo: (repo: LocalRepository) => void;
 	onNewProject: () => void;
 	onStart: () => void;
+	/** The box takes the caret on mount: a tile opened by a shortcut is here to be typed into. */
+	autoFocus?: boolean;
 }
 
 /**
@@ -64,6 +66,7 @@ export function NowStartLine({
 	onAddRepo,
 	onNewProject,
 	onStart,
+	autoFocus = false,
 }: NowStartLineProps) {
 	const { t } = useLingui();
 	const canStart = value.trim().length > 0 && target !== null && !isStarting;
@@ -123,6 +126,7 @@ export function NowStartLine({
 		<section className="flex flex-col gap-2 rounded-[10px] border border-border bg-card px-4 py-3.5">
 			<div className="flex flex-wrap items-center gap-2">
 				<Input
+					autoFocus={autoFocus}
 					value={value}
 					onChange={(event) => onChange(event.target.value)}
 					onKeyDown={(event) => {

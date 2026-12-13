@@ -6818,6 +6818,9 @@ msgstr "Не вдалося запустити хмарний робочий п�
 msgid "Couldn't start design mode on this page"
 msgstr "Не вдалося запустити режим дизайну на цій сторінці"
 
+msgid "Couldn't start that workspace"
+msgstr "Не вдалося запустити цей робочий простір"
+
 msgid "Couldn't start voice mode"
 msgstr "Не вдалося запустити голосовий режим"
 
@@ -14434,9 +14437,6 @@ msgstr "Поки нічого не завершено."
 msgid "Nothing here yet."
 msgstr "Тут поки нічого немає."
 
-msgid "Nothing here yet. Pick a workspace above."
-msgstr "Тут поки нічого немає. Виберіть зверху."
-
 msgid "Nothing here."
 msgstr "Тут нічого немає."
 
@@ -16884,6 +16884,9 @@ msgstr "Пуш..."
 
 msgid "Put recurring work on a schedule or an event. Agents run on their own and land in a workspace for you to review."
 msgstr "Запускайте регулярну роботу за розкладом або за подією. Агенти працюють самостійно, а результат з'являється в робочому просторі для вашого рев'ю."
+
+msgid "Put this workspace beside an empty half, and start something there — any project"
+msgstr "Розмістіть цей робочий простір поруч із порожньою половиною і почніть щось там — у будь-якому проєкті"
 
 msgctxt "Paradev tool"
 msgid "Put workspace to sleep"
@@ -20568,6 +20571,9 @@ msgstr "Розділити вертикально"
 msgid "Split view"
 msgstr "Розділений вигляд"
 
+msgid "Split With Another Project"
+msgstr "Розділити з іншим проєктом"
+
 msgid "Split with Desktop"
 msgstr "Розділити з робочим столом"
 
@@ -20765,6 +20771,9 @@ msgstr "Запустити або зупинити команду запуску
 
 msgid "Start script"
 msgstr "Скрипт запуску"
+
+msgid "Start something here. Any project — not just this one."
+msgstr "Почніть щось тут. У будь-якому проєкті — не лише в цьому."
 
 msgid "Start something in one sentence"
 msgstr "Почати щось одним реченням"

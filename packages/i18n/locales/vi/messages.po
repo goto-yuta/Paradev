@@ -6824,6 +6824,9 @@ msgstr "Không thể khởi động workspace trên cloud"
 msgid "Couldn't start design mode on this page"
 msgstr "Không thể bật chế độ thiết kế trên trang này"
 
+msgid "Couldn't start that workspace"
+msgstr "Không thể bắt đầu workspace đó"
+
 msgid "Couldn't start voice mode"
 msgstr "Không thể bắt đầu chế độ giọng nói"
 
@@ -14440,9 +14443,6 @@ msgstr "Chưa có gì hoàn thành."
 msgid "Nothing here yet."
 msgstr "Chưa có gì ở đây."
 
-msgid "Nothing here yet. Pick a workspace above."
-msgstr "Chưa có gì ở đây. Chọn một cái ở trên."
-
 msgid "Nothing here."
 msgstr "Không có gì ở đây."
 
@@ -16890,6 +16890,9 @@ msgstr "Đang push…"
 
 msgid "Put recurring work on a schedule or an event. Agents run on their own and land in a workspace for you to review."
 msgstr "Đặt công việc lặp lại theo lịch hoặc sự kiện. Agent tự chạy và kết quả nằm trong một workspace để bạn xem lại."
+
+msgid "Put this workspace beside an empty half, and start something there — any project"
+msgstr "Đặt workspace này bên cạnh một nửa trống và bắt đầu việc gì đó ở đó — với bất kỳ dự án nào"
 
 msgctxt "Paradev tool"
 msgid "Put workspace to sleep"
@@ -20574,6 +20577,9 @@ msgstr "Chia theo chiều dọc"
 msgid "Split view"
 msgstr "Xem chia đôi"
 
+msgid "Split With Another Project"
+msgstr "Chia với dự án khác"
+
 msgid "Split with Desktop"
 msgstr "Chia với Màn hình nền"
 
@@ -20771,6 +20777,9 @@ msgstr "Bắt đầu hoặc dừng lệnh chạy của workspace"
 
 msgid "Start script"
 msgstr "Script khởi động"
+
+msgid "Start something here. Any project — not just this one."
+msgstr "Bắt đầu việc gì đó ở đây. Bất kỳ dự án nào — không chỉ dự án này."
 
 msgid "Start something in one sentence"
 msgstr "Bắt đầu một việc bằng một câu"

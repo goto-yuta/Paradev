@@ -103,7 +103,7 @@ describe("HOTKEYS_REGISTRY shape", () => {
 		// (e.g. only digits revert to physical) gets caught here too.
 		expect(HOTKEYS_REGISTRY.QUICK_OPEN.key.mac).toMatchObject({
 			mode: "logical",
-			chord: "meta+p",
+			chord: "meta+alt+p",
 		});
 		expect(HOTKEYS_REGISTRY.JUMP_TO_WORKSPACE_1.key.mac).toMatchObject({
 			mode: "logical",

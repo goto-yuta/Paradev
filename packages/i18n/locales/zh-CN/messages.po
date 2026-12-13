@@ -6824,6 +6824,9 @@ msgstr "无法启动云端工作区"
 msgid "Couldn't start design mode on this page"
 msgstr "无法在此页面启动设计模式"
 
+msgid "Couldn't start that workspace"
+msgstr "无法启动该工作区"
+
 msgid "Couldn't start voice mode"
 msgstr "无法启动语音模式"
 
@@ -14440,9 +14443,6 @@ msgstr "暂无已完成的任务。"
 msgid "Nothing here yet."
 msgstr "这里还没有内容。"
 
-msgid "Nothing here yet. Pick a workspace above."
-msgstr "这里还什么都没有。在上面选一个。"
-
 msgid "Nothing here."
 msgstr "这里没有内容。"
 
@@ -16890,6 +16890,9 @@ msgstr "正在推送…"
 
 msgid "Put recurring work on a schedule or an event. Agents run on their own and land in a workspace for you to review."
 msgstr "按计划或事件触发重复性工作。智能体会自行运行，结果会落在一个工作区里供你审查。"
+
+msgid "Put this workspace beside an empty half, and start something there — any project"
+msgstr "把这个工作区放在空白的一半旁边，在那里开始新的工作 — 任何项目都可以"
 
 msgctxt "Paradev tool"
 msgid "Put workspace to sleep"
@@ -20574,6 +20577,9 @@ msgstr "垂直拆分"
 msgid "Split view"
 msgstr "分栏视图"
 
+msgid "Split With Another Project"
+msgstr "与其他项目分屏"
+
 msgid "Split with Desktop"
 msgstr "拆分并打开桌面"
 
@@ -20771,6 +20777,9 @@ msgstr "启动或停止工作区运行命令"
 
 msgid "Start script"
 msgstr "启动脚本"
+
+msgid "Start something here. Any project — not just this one."
+msgstr "在这里开始新的工作。任何项目 — 不只是当前这个。"
 
 msgid "Start something in one sentence"
 msgstr "用一句话开始"
