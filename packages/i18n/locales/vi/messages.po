@@ -8380,9 +8380,6 @@ msgstr "Mỗi lần build thành công sẽ lưu một ảnh chụp. Workspace m
 msgid "Each surface has its own typography. Changes appear immediately in the live previews."
 msgstr "Mỗi bề mặt có kiểu chữ riêng. Thay đổi hiện ra ngay trong phần xem trước trực tiếp."
 
-msgid "Each tile keeps its own tabs."
-msgstr "Mỗi ô giữ tab của riêng nó."
-
 msgid "Each workspace gets its own cloud machine and keeps working when your laptop is closed. Check in from your desktop or phone."
 msgstr "Mỗi không gian làm việc có một máy đám mây riêng và vẫn làm việc khi laptop của bạn đã gập. Theo dõi từ máy tính hoặc điện thoại."
 

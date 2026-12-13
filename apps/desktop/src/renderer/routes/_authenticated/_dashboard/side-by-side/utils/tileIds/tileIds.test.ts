@@ -4,6 +4,7 @@ import {
 	parseTileIds,
 	serializeTileIds,
 	withTileAdded,
+	withTileAddedAfter,
 	withTileAt,
 	withTileRemoved,
 } from "./tileIds";
@@ -51,6 +52,17 @@ describe("withTileAt", () => {
 describe("withTileRemoved", () => {
 	it("drops the tile", () => {
 		expect(withTileRemoved(["a", "b", "c"], 1)).toEqual(["a", "c"]);
+	});
+});
+
+describe("withTileAddedAfter", () => {
+	it("opens an empty tile right after the one you asked from", () => {
+		expect(withTileAddedAfter(["a", "b", "c"], 0)).toEqual([
+			"a",
+			null,
+			"b",
+			"c",
+		]);
 	});
 });
 

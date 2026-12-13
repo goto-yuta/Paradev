@@ -8380,9 +8380,6 @@ msgstr "Her başarılı derleme bir anlık görüntü kaydeder. Yeni çalışma 
 msgid "Each surface has its own typography. Changes appear immediately in the live previews."
 msgstr "Her yüzeyin kendi tipografisi vardır. Değişiklikler canlı önizlemelerde hemen görünür."
 
-msgid "Each tile keeps its own tabs."
-msgstr "Her bölme kendi sekmelerini tutar."
-
 msgid "Each workspace gets its own cloud machine and keeps working when your laptop is closed. Check in from your desktop or phone."
 msgstr "Her çalışma alanı kendi bulut makinesini alır ve dizüstünüz kapalıyken de çalışmaya devam eder. Masaüstünden veya telefonunuzdan kontrol edin."
 

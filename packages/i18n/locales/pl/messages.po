@@ -8380,9 +8380,6 @@ msgstr "Każda udana kompilacja zapisuje migawkę. Nowe obszary robocze startuj�
 msgid "Each surface has its own typography. Changes appear immediately in the live previews."
 msgstr "Każda powierzchnia ma własną typografię. Zmiany widać od razu w podglądach na żywo."
 
-msgid "Each tile keeps its own tabs."
-msgstr "Każdy kafelek ma własne karty."
-
 msgid "Each workspace gets its own cloud machine and keeps working when your laptop is closed. Check in from your desktop or phone."
 msgstr "Każdy obszar roboczy dostaje własną maszynę w chmurze i działa dalej, gdy laptop jest zamknięty. Sprawdzaj postępy na komputerze lub telefonie."
 

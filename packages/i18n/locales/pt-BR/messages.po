@@ -8380,9 +8380,6 @@ msgstr "Cada build bem-sucedido salva um snapshot. Novas áreas de trabalho come
 msgid "Each surface has its own typography. Changes appear immediately in the live previews."
 msgstr "Cada superfície tem a própria tipografia. As mudanças aparecem na hora nas prévias ao vivo."
 
-msgid "Each tile keeps its own tabs."
-msgstr "Cada quadro mantém suas próprias abas."
-
 msgid "Each workspace gets its own cloud machine and keeps working when your laptop is closed. Check in from your desktop or phone."
 msgstr "Cada área de trabalho tem sua própria máquina na nuvem e continua trabalhando com o notebook fechado. Acompanhe pelo desktop ou pelo celular."
 

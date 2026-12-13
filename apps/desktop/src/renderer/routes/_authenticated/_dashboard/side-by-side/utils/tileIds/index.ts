@@ -3,6 +3,7 @@ export {
 	parseTileIds,
 	serializeTileIds,
 	withTileAdded,
+	withTileAddedAfter,
 	withTileAt,
 	withTileRemoved,
 } from "./tileIds";

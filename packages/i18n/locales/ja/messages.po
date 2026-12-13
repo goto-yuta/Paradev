@@ -8380,9 +8380,6 @@ msgstr "ビルドが成功するたびにスナップショットが保存され
 msgid "Each surface has its own typography. Changes appear immediately in the live previews."
 msgstr "サーフェスごとに独自のタイポグラフィがあります。変更はライブプレビューに即座に反映されます。"
 
-msgid "Each tile keeps its own tabs."
-msgstr "どの枠も、自分のタブのまま。"
-
 msgid "Each workspace gets its own cloud machine and keeps working when your laptop is closed. Check in from your desktop or phone."
 msgstr "ワークスペースごとに専用のクラウドマシンが割り当てられ、ノートパソコンを閉じても動き続けます。デスクトップやスマートフォンから様子を確認できます。"
 

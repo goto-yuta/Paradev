@@ -8380,9 +8380,6 @@ msgstr "Chaque build réussi enregistre un instantané. Les nouveaux espaces de 
 msgid "Each surface has its own typography. Changes appear immediately in the live previews."
 msgstr "Chaque surface a sa propre typographie. Les changements apparaissent immédiatement dans les aperçus en direct."
 
-msgid "Each tile keeps its own tabs."
-msgstr "Chaque tuile garde ses propres onglets."
-
 msgid "Each workspace gets its own cloud machine and keeps working when your laptop is closed. Check in from your desktop or phone."
 msgstr "Chaque espace de travail a sa propre machine cloud et continue de tourner quand votre portable est fermé. Suivez-le depuis votre ordinateur ou votre téléphone."
 

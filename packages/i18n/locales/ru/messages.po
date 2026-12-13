@@ -8380,9 +8380,6 @@ msgstr "Каждая успешная сборка сохраняет снимо
 msgid "Each surface has its own typography. Changes appear immediately in the live previews."
 msgstr "У каждой поверхности своя типографика. Изменения сразу видны в живом предпросмотре."
 
-msgid "Each tile keeps its own tabs."
-msgstr "У каждой плитки свои вкладки."
-
 msgid "Each workspace gets its own cloud machine and keeps working when your laptop is closed. Check in from your desktop or phone."
 msgstr "Каждая рабочая область получает свою облачную машину и продолжает работать, когда ноутбук закрыт. Следите за ней с компьютера или телефона."
 

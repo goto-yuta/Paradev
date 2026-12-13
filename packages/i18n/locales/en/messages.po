@@ -8380,9 +8380,6 @@ msgstr "Each successful build saves a snapshot. New workspaces start from the cu
 msgid "Each surface has its own typography. Changes appear immediately in the live previews."
 msgstr "Each surface has its own typography. Changes appear immediately in the live previews."
 
-msgid "Each tile keeps its own tabs."
-msgstr "Each tile keeps its own tabs."
-
 msgid "Each workspace gets its own cloud machine and keeps working when your laptop is closed. Check in from your desktop or phone."
 msgstr "Each workspace gets its own cloud machine and keeps working when your laptop is closed. Check in from your desktop or phone."
 

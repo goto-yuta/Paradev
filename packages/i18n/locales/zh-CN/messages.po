@@ -8380,9 +8380,6 @@ msgstr "每次构建成功都会保存一个快照。新工作区从当前快照
 msgid "Each surface has its own typography. Changes appear immediately in the live previews."
 msgstr "每个界面都有各自的排版设置。更改会立即体现在实时预览中。"
 
-msgid "Each tile keeps its own tabs."
-msgstr "每一格都保留自己的标签页。"
-
 msgid "Each workspace gets its own cloud machine and keeps working when your laptop is closed. Check in from your desktop or phone."
 msgstr "每个工作区都有独立的云端机器，笔记本合上也能继续工作。可在桌面端或手机上查看进度。"
 

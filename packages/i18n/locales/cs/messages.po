@@ -8380,9 +8380,6 @@ msgstr "Každé úspěšné sestavení uloží snímek. Nové pracovní prostory
 msgid "Each surface has its own typography. Changes appear immediately in the live previews."
 msgstr "Každá plocha má vlastní typografii. Změny se okamžitě projeví v živých náhledech."
 
-msgid "Each tile keeps its own tabs."
-msgstr "Každá dlaždice si drží vlastní karty."
-
 msgid "Each workspace gets its own cloud machine and keeps working when your laptop is closed. Check in from your desktop or phone."
 msgstr "Každý pracovní prostor dostane vlastní cloudový stroj a pracuje dál i se zavřeným notebookem. Stav sledujte na počítači nebo telefonu."
 

@@ -35,8 +35,19 @@ export function withTileRemoved(
 	return ids.filter((_, at) => at !== index);
 }
 
+/** `index` is the tile to add after; the new one is empty. */
+export function withTileAddedAfter(
+	ids: readonly (string | null)[],
+	index: number,
+): (string | null)[] {
+	if (ids.length >= MAX_TILES) return [...ids];
+	const next = [...ids];
+	next.splice(index + 1, 0, null);
+	return next;
+}
+
 export function withTileAdded(
 	ids: readonly (string | null)[],
 ): (string | null)[] {
-	return ids.length >= MAX_TILES ? [...ids] : [...ids, null];
+	return withTileAddedAfter(ids, ids.length - 1);
 }

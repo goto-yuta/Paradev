@@ -8380,9 +8380,6 @@ msgstr "Setiap build yang berhasil menyimpan snapshot. Workspace baru dimulai da
 msgid "Each surface has its own typography. Changes appear immediately in the live previews."
 msgstr "Tiap permukaan punya tipografinya sendiri. Perubahan langsung terlihat di pratinjau."
 
-msgid "Each tile keeps its own tabs."
-msgstr "Tiap petak menyimpan tabnya sendiri."
-
 msgid "Each workspace gets its own cloud machine and keeps working when your laptop is closed. Check in from your desktop or phone."
 msgstr "Setiap workspace mendapat mesin cloud sendiri dan tetap bekerja saat laptop Anda tertutup. Pantau dari desktop atau ponsel Anda."
 

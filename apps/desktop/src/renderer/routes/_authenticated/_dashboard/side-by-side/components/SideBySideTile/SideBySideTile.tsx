@@ -8,7 +8,7 @@ import {
 } from "@superset/ui/dropdown-menu";
 import { cn } from "@superset/ui/utils";
 import { useMemo } from "react";
-import { LuChevronDown, LuX } from "react-icons/lu";
+import { LuChevronDown, LuPlus, LuX } from "react-icons/lu";
 import { WorkspaceProjectIcon } from "renderer/routes/_authenticated/_dashboard/workspaces/components/WorkspaceProjectIcon";
 import type { AccessibleV2Workspace } from "renderer/routes/_authenticated/_dashboard/workspaces/hooks/useAccessibleWorkspaces";
 import { useHostWorkspaces } from "renderer/routes/_authenticated/providers/HostWorkspacesProvider";
@@ -27,6 +27,8 @@ interface SideBySideTileProps {
 	/** Everything that can be put in this tile, newest first. */
 	choices: readonly AccessibleV2Workspace[];
 	onPick: (workspaceId: string) => void;
+	onAdd: () => void;
+	canAdd: boolean;
 	onRemove: () => void;
 }
 
@@ -44,6 +46,8 @@ export function SideBySideTile({
 	onTakeFocus,
 	choices,
 	onPick,
+	onAdd,
+	canAdd,
 	onRemove,
 }: SideBySideTileProps) {
 	const { t } = useLingui();
@@ -136,6 +140,17 @@ export function SideBySideTile({
 					</Button>,
 				)}
 				<span className="grow" />
+				{canAdd && (
+					<Button
+						type="button"
+						size="icon-sm"
+						variant="ghost"
+						aria-label={t({ message: "Add a tile" })}
+						onClick={onAdd}
+					>
+						<LuPlus aria-hidden="true" />
+					</Button>
+				)}
 				<Button
 					type="button"
 					size="icon-sm"

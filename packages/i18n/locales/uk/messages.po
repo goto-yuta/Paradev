@@ -8374,9 +8374,6 @@ msgstr "Кожна успішна збірка зберігає знімок. Н
 msgid "Each surface has its own typography. Changes appear immediately in the live previews."
 msgstr "Кожна поверхня має власну типографіку. Зміни одразу видно в живому попередньому перегляді."
 
-msgid "Each tile keeps its own tabs."
-msgstr "У кожної плитки свої вкладки."
-
 msgid "Each workspace gets its own cloud machine and keeps working when your laptop is closed. Check in from your desktop or phone."
 msgstr "Кожен робочий простір отримує власну хмарну машину і працює далі, коли ноутбук закрито. Стежте за ним з комп'ютера або телефона."
 

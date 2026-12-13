@@ -5,7 +5,7 @@ import {
 	ResizablePanel,
 	ResizablePanelGroup,
 } from "@superset/ui/resizable";
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { LuPlus } from "react-icons/lu";
 import { useBareContentCard } from "renderer/routes/_authenticated/_dashboard/components/ContentCard";
@@ -16,6 +16,7 @@ import {
 	parseTileIds,
 	serializeTileIds,
 	withTileAdded,
+	withTileAddedAfter,
 	withTileAt,
 	withTileRemoved,
 } from "./utils/tileIds";
@@ -91,6 +92,8 @@ function SideBySidePage() {
 			onTakeFocus={() => setFocusedIndex(index)}
 			choices={choices}
 			onPick={(workspaceId) => setTiles(withTileAt(tiles, index, workspaceId))}
+			canAdd={tiles.length < MAX_TILES}
+			onAdd={() => setTiles(withTileAddedAfter(tiles, index))}
 			onRemove={() => {
 				setTiles(withTileRemoved(tiles, index));
 				setFocusedIndex((focused) => (focused > index ? focused - 1 : focused));
@@ -100,31 +103,6 @@ function SideBySidePage() {
 
 	return (
 		<div className="flex h-full min-h-0 w-full min-w-0 grow flex-col">
-			<header className="flex h-10 shrink-0 items-center gap-3 border-border border-b px-4">
-				<h1 className="font-semibold text-sm tracking-tight">
-					<Trans>Side by side</Trans>
-				</h1>
-				<span className="text-muted-foreground text-xs">
-					<Trans>Each tile keeps its own tabs.</Trans>
-				</span>
-				<span className="grow" />
-				<Button
-					type="button"
-					size="sm"
-					variant="outline"
-					disabled={tiles.length >= MAX_TILES}
-					onClick={() => setTiles(withTileAdded(tiles))}
-				>
-					<LuPlus aria-hidden="true" />
-					<Trans>Add a tile</Trans>
-				</Button>
-				<Button asChild size="sm" variant="outline">
-					<Link to="/now">
-						<Trans>Now</Trans>
-					</Link>
-				</Button>
-			</header>
-
 			{tiles.length === 0 ? (
 				<div className="flex flex-1 flex-col items-center justify-center gap-3 text-muted-foreground text-sm">
 					<Trans>No tiles. Add one to get started.</Trans>
