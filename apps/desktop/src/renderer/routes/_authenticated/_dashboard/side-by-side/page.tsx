@@ -148,22 +148,24 @@ function SideBySidePage() {
 					</ResizablePanel>
 				</ResizablePanelGroup>
 			) : (
-				// Past two, a row across would leave every tile unusably narrow.
-				// The tiles wrap instead, and the screen scrolls rather than
-				// squashing them.
-				<div
-					className="grid min-h-0 flex-1 gap-px overflow-y-auto bg-border"
-					style={{
-						gridTemplateColumns: `repeat(auto-fit, minmax(${MIN_TILE_WIDTH}px, 1fr))`,
-						gridAutoRows: `minmax(${MIN_TILE_HEIGHT}px, 1fr)`,
-					}}
-				>
+				// Past two, a row across would leave every tile unusably narrow,
+				// so the tiles wrap. Wrapping with flex rather than a grid on
+				// purpose: a grid keeps its columns, so three tiles in a
+				// two-column screen leave a quarter of it empty. Here the last
+				// row's tiles grow into whatever is left, and the rows share the
+				// height — nothing on screen goes unused. Only when even the
+				// smallest usable size does not fit does the screen scroll.
+				<div className="flex min-h-0 flex-1 flex-wrap content-stretch gap-px overflow-y-auto bg-border">
 					{tiles.map((id, index) => (
 						<div
 							// A tile's place in the row is its identity: two empty ones
 							// are not the same tile.
 							key={`${id ?? "empty"}-${index}`}
-							className="min-h-0 min-w-0 bg-background"
+							className="flex min-w-0 grow bg-background"
+							style={{
+								flexBasis: `${MIN_TILE_WIDTH}px`,
+								minHeight: `${MIN_TILE_HEIGHT}px`,
+							}}
 						>
 							{tileAt(index)}
 						</div>
