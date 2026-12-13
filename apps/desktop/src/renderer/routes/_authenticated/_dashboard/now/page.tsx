@@ -157,17 +157,23 @@ function NowPage() {
 					name: repo.name,
 					mode: { kind: "importLocal", repoPath: repo.path },
 				});
-				// The app's own after-create step. Skipping it leaves the host's
-				// cached project list stale, and the create surface then reads the
-				// brand-new project as "not set up" and sends you to its settings
-				// instead of starting.
+				// The app's own after-create step: without it the project is not
+				// in the sidebar and its caches stay stale.
 				finalizeProjectSetup(activeHostUrl, {
 					projectId: created.projectId,
 					repoPath: repo.path,
 				});
-				await queryClient.invalidateQueries({
-					queryKey: ["host-service", "projects", "list"],
-				});
+				// Awaited, and a refetch rather than an invalidation: the create
+				// surface reads "is this project set up on this host?" straight off
+				// this list, so leaving before it lands sends you to the project's
+				// settings instead of starting. The key is matched by prefix so it
+				// covers the list under whichever host URL spelling is cached.
+				await Promise.all([
+					queryClient.refetchQueries({ queryKey: ["project", "list"] }),
+					queryClient.refetchQueries({
+						queryKey: ["host-service", "projects", "list"],
+					}),
+				]);
 				void queryClient.invalidateQueries({
 					queryKey: ["now-local-repositories"],
 				});

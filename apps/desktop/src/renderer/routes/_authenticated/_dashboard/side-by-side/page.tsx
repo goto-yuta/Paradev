@@ -6,7 +6,7 @@ import {
 	ResizablePanelGroup,
 } from "@superset/ui/resizable";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useBareContentCard } from "renderer/routes/_authenticated/_dashboard/components/ContentCard";
 import { useAccessibleWorkspaces } from "renderer/routes/_authenticated/_dashboard/workspaces/hooks/useAccessibleWorkspaces";
 import { SideBySideTile } from "./components/SideBySideTile";
@@ -34,6 +34,9 @@ function SideBySidePage() {
 	const navigate = useNavigate();
 	const { left, right } = Route.useSearch();
 	const { all } = useAccessibleWorkspaces();
+	// Shortcuts are global, so exactly one side answers them. The side you
+	// last touched is that side; a split lands where you are looking.
+	const [focusedSide, setFocusedSide] = useState<"left" | "right">("left");
 	useBareContentCard();
 
 	// Only local rows: a tile renders the device's own workspace view.
@@ -83,6 +86,8 @@ function SideBySidePage() {
 				<ResizablePanel defaultSize={50} minSize={25}>
 					<SideBySideTile
 						workspaceId={left ?? null}
+						hasFocus={focusedSide === "left"}
+						onTakeFocus={() => setFocusedSide("left")}
 						choices={choices}
 						onPick={(workspaceId) => setSide("left", workspaceId)}
 						onClear={() => setSide("left", undefined)}
@@ -95,6 +100,8 @@ function SideBySidePage() {
 				<ResizablePanel defaultSize={50} minSize={25}>
 					<SideBySideTile
 						workspaceId={right ?? null}
+						hasFocus={focusedSide === "right"}
+						onTakeFocus={() => setFocusedSide("right")}
 						choices={choices}
 						onPick={(workspaceId) => setSide("right", workspaceId)}
 						onClear={() => setSide("right", undefined)}

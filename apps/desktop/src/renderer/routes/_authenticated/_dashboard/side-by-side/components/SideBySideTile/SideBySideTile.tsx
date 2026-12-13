@@ -6,6 +6,7 @@ import {
 	DropdownMenuItem,
 	DropdownMenuTrigger,
 } from "@superset/ui/dropdown-menu";
+import { cn } from "@superset/ui/utils";
 import { useMemo } from "react";
 import { LuChevronDown, LuX } from "react-icons/lu";
 import { WorkspaceProjectIcon } from "renderer/routes/_authenticated/_dashboard/workspaces/components/WorkspaceProjectIcon";
@@ -19,6 +20,9 @@ import { WorkspaceProvider } from "../../../workspace/providers/WorkspaceProvide
 
 interface SideBySideTileProps {
 	workspaceId: string | null;
+	/** The side you are working in: keyboard shortcuts act on this one. */
+	hasFocus: boolean;
+	onTakeFocus: () => void;
 	/** Everything that can be put in this tile, newest first. */
 	choices: readonly AccessibleV2Workspace[];
 	onPick: (workspaceId: string) => void;
@@ -35,6 +39,8 @@ const noop = () => {};
  */
 export function SideBySideTile({
 	workspaceId,
+	hasFocus,
+	onTakeFocus,
 	choices,
 	onPick,
 	onClear,
@@ -79,8 +85,22 @@ export function SideBySideTile({
 	);
 
 	return (
-		<section className="flex h-full min-h-0 min-w-0 flex-col">
-			<div className="flex h-8 shrink-0 items-center gap-2 border-border border-b px-2.5">
+		<section
+			// Focus first, so a keystroke that follows a click lands here. Capture
+			// phase: the pane underneath stops plenty of these on its own.
+			onFocusCapture={onTakeFocus}
+			onPointerDownCapture={onTakeFocus}
+			className={cn(
+				"flex h-full min-h-0 min-w-0 flex-col",
+				!hasFocus && "opacity-80",
+			)}
+		>
+			<div
+				className={cn(
+					"flex h-8 shrink-0 items-center gap-2 border-b px-2.5",
+					hasFocus ? "border-highlight/60" : "border-border",
+				)}
+			>
 				{picker(
 					<Button
 						type="button"
@@ -134,6 +154,7 @@ export function SideBySideTile({
 							consumeSearch={noop}
 							titleBarSlot={undefined}
 							isWindowView={false}
+							hasFocus={hasFocus}
 						/>
 					</WorkspaceProvider>
 				)}

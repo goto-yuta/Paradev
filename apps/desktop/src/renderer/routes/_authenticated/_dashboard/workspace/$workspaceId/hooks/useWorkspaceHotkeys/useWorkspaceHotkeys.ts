@@ -8,7 +8,8 @@ import {
 	type WorkspaceStore,
 } from "@superset/panes";
 import { useCallback, useMemo, useRef } from "react";
-import { useHotkey } from "renderer/hotkeys";
+import type { Options as HotkeyOptions } from "react-hotkeys-hook";
+import { type HotkeyId, useHotkey } from "renderer/hotkeys";
 import type { TerminalPresetRow } from "renderer/routes/_authenticated/providers/CollectionsProvider/dashboardSidebarLocal";
 import type { StoreApi } from "zustand";
 import {
@@ -29,6 +30,20 @@ import { replaceNewTabPane } from "../../utils/replaceNewTabPane";
 import { useDefaultBrowserUrl } from "../useDefaultBrowserUrl";
 import type { TerminalLauncher } from "../useTerminalLauncher";
 
+/**
+ * A workspace hotkey only fires for the view that has focus. The
+ * side-by-side screen mounts two workspace views at once, and without this
+ * every one of these would fire in both — one Cmd+D would split both sides.
+ */
+function useViewHotkey(
+	enabled: boolean,
+	id: HotkeyId,
+	callback: (event: KeyboardEvent) => void,
+	options?: HotkeyOptions,
+) {
+	return useHotkey(id, callback, { ...options, enabled });
+}
+
 export function useWorkspaceHotkeys({
 	store,
 	viewer,
@@ -41,6 +56,7 @@ export function useWorkspaceHotkeys({
 	getCloseTarget,
 	isSandbox,
 	isMobilePaneEnabled,
+	enabled,
 }: {
 	store: StoreApi<WorkspaceStore<PaneViewerData>>;
 	viewer: PaneTarget;
@@ -52,6 +68,8 @@ export function useWorkspaceHotkeys({
 	launcher: TerminalLauncher;
 	isSandbox: boolean;
 	isMobilePaneEnabled: boolean;
+	/** False for a workspace view that is on screen but not the focused one. */
+	enabled: boolean;
 	getCloseTarget: () => {
 		store: StoreApi<WorkspaceStore<PaneViewerData>>;
 		onBeforeCloseTab?: WorkspaceProps<PaneViewerData>["onBeforeCloseTab"];
@@ -80,12 +98,12 @@ export function useWorkspaceHotkeys({
 		return true;
 	};
 
-	useHotkey("NEW_GROUP", async () => {
+	useViewHotkey(enabled, "NEW_GROUP", async () => {
 		if (replaceFocusedNewTab("terminal")) return;
 		await addTerminalTab();
 	});
 
-	useHotkey("NEW_BROWSER", () => {
+	useViewHotkey(enabled, "NEW_BROWSER", () => {
 		if (replaceFocusedNewTab("browser")) return;
 		viewer.reveal();
 		viewer.store.getState().addTab({
@@ -100,7 +118,7 @@ export function useWorkspaceHotkeys({
 		});
 	});
 
-	useHotkey("OPEN_DIFF_VIEWER", () => {
+	useViewHotkey(enabled, "OPEN_DIFF_VIEWER", () => {
 		if (replaceFocusedNewTab("diff")) return;
 		openChangesPane();
 	});
@@ -108,7 +126,7 @@ export function useWorkspaceHotkeys({
 	// --- Tab management ---
 
 	const isClosingPaneRef = useRef(false);
-	useHotkey("CLOSE_PANE", async () => {
+	useViewHotkey(enabled, "CLOSE_PANE", async () => {
 		if (isClosingPaneRef.current) return;
 		isClosingPaneRef.current = true;
 		try {
@@ -127,7 +145,7 @@ export function useWorkspaceHotkeys({
 	});
 
 	const isClosingTabRef = useRef(false);
-	useHotkey("CLOSE_TAB", async () => {
+	useViewHotkey(enabled, "CLOSE_TAB", async () => {
 		if (isClosingTabRef.current) return;
 		isClosingTabRef.current = true;
 		try {
@@ -145,10 +163,10 @@ export function useWorkspaceHotkeys({
 		}
 	});
 
-	useHotkey("PREV_TAB", () => cycleActiveTab(store, -1));
-	useHotkey("NEXT_TAB", () => cycleActiveTab(store, 1));
-	useHotkey("PREV_TAB_ALT", () => cycleActiveTab(store, -1));
-	useHotkey("NEXT_TAB_ALT", () => cycleActiveTab(store, 1));
+	useViewHotkey(enabled, "PREV_TAB", () => cycleActiveTab(store, -1));
+	useViewHotkey(enabled, "NEXT_TAB", () => cycleActiveTab(store, 1));
+	useViewHotkey(enabled, "PREV_TAB_ALT", () => cycleActiveTab(store, -1));
+	useViewHotkey(enabled, "NEXT_TAB_ALT", () => cycleActiveTab(store, 1));
 
 	const switchToTab = useCallback(
 		(index: number) => {
@@ -159,15 +177,15 @@ export function useWorkspaceHotkeys({
 		[store],
 	);
 
-	useHotkey("JUMP_TO_TAB_1", () => switchToTab(0));
-	useHotkey("JUMP_TO_TAB_2", () => switchToTab(1));
-	useHotkey("JUMP_TO_TAB_3", () => switchToTab(2));
-	useHotkey("JUMP_TO_TAB_4", () => switchToTab(3));
-	useHotkey("JUMP_TO_TAB_5", () => switchToTab(4));
-	useHotkey("JUMP_TO_TAB_6", () => switchToTab(5));
-	useHotkey("JUMP_TO_TAB_7", () => switchToTab(6));
-	useHotkey("JUMP_TO_TAB_8", () => switchToTab(7));
-	useHotkey("JUMP_TO_TAB_9", () => switchToTab(8));
+	useViewHotkey(enabled, "JUMP_TO_TAB_1", () => switchToTab(0));
+	useViewHotkey(enabled, "JUMP_TO_TAB_2", () => switchToTab(1));
+	useViewHotkey(enabled, "JUMP_TO_TAB_3", () => switchToTab(2));
+	useViewHotkey(enabled, "JUMP_TO_TAB_4", () => switchToTab(3));
+	useViewHotkey(enabled, "JUMP_TO_TAB_5", () => switchToTab(4));
+	useViewHotkey(enabled, "JUMP_TO_TAB_6", () => switchToTab(5));
+	useViewHotkey(enabled, "JUMP_TO_TAB_7", () => switchToTab(6));
+	useViewHotkey(enabled, "JUMP_TO_TAB_8", () => switchToTab(7));
+	useViewHotkey(enabled, "JUMP_TO_TAB_9", () => switchToTab(8));
 
 	// --- Pane management ---
 
@@ -186,12 +204,14 @@ export function useWorkspaceHotkeys({
 		[store],
 	);
 
-	useHotkey("FOCUS_PANE_LEFT", () => moveFocusDirectional("left"));
-	useHotkey("FOCUS_PANE_RIGHT", () => moveFocusDirectional("right"));
-	useHotkey("FOCUS_PANE_UP", () => moveFocusDirectional("up"));
-	useHotkey("FOCUS_PANE_DOWN", () => moveFocusDirectional("down"));
+	useViewHotkey(enabled, "FOCUS_PANE_LEFT", () => moveFocusDirectional("left"));
+	useViewHotkey(enabled, "FOCUS_PANE_RIGHT", () =>
+		moveFocusDirectional("right"),
+	);
+	useViewHotkey(enabled, "FOCUS_PANE_UP", () => moveFocusDirectional("up"));
+	useViewHotkey(enabled, "FOCUS_PANE_DOWN", () => moveFocusDirectional("down"));
 
-	useHotkey("SPLIT_AUTO", () => {
+	useViewHotkey(enabled, "SPLIT_AUTO", () => {
 		const state = store.getState();
 		const active = state.getActivePane();
 		if (!active) return;
@@ -214,7 +234,7 @@ export function useWorkspaceHotkeys({
 		});
 	});
 
-	useHotkey("SPLIT_RIGHT", () => {
+	useViewHotkey(enabled, "SPLIT_RIGHT", () => {
 		const state = store.getState();
 		const active = state.getActivePane();
 		if (!active) return;
@@ -232,7 +252,7 @@ export function useWorkspaceHotkeys({
 		});
 	});
 
-	useHotkey("SPLIT_DOWN", () => {
+	useViewHotkey(enabled, "SPLIT_DOWN", () => {
 		const state = store.getState();
 		const active = state.getActivePane();
 		if (!active) return;
@@ -270,7 +290,8 @@ export function useWorkspaceHotkeys({
 		[store, viewer],
 	);
 
-	useHotkey(
+	useViewHotkey(
+		enabled,
 		"SPLIT_WITH_DESKTOP",
 		() =>
 			splitWithViewerPane({
@@ -280,7 +301,8 @@ export function useWorkspaceHotkeys({
 		{ enabled: isSandbox },
 	);
 
-	useHotkey(
+	useViewHotkey(
+		enabled,
 		"SPLIT_WITH_MOBILE",
 		() =>
 			splitWithViewerPane({
@@ -290,14 +312,14 @@ export function useWorkspaceHotkeys({
 		{ enabled: isMobilePaneEnabled },
 	);
 
-	useHotkey("SPLIT_WITH_BROWSER", () =>
+	useViewHotkey(enabled, "SPLIT_WITH_BROWSER", () =>
 		splitWithViewerPane({
 			kind: "browser",
 			data: { url: defaultBrowserUrl } as BrowserPaneData,
 		}),
 	);
 
-	useHotkey("EQUALIZE_PANE_SPLITS", () => {
+	useViewHotkey(enabled, "EQUALIZE_PANE_SPLITS", () => {
 		const state = store.getState();
 		const tab = state.getActiveTab();
 		if (!tab) return;
@@ -314,13 +336,13 @@ export function useWorkspaceHotkeys({
 		[visiblePresets, executePreset],
 	);
 
-	useHotkey("OPEN_PRESET_1", () => openPresetByIndex(0));
-	useHotkey("OPEN_PRESET_2", () => openPresetByIndex(1));
-	useHotkey("OPEN_PRESET_3", () => openPresetByIndex(2));
-	useHotkey("OPEN_PRESET_4", () => openPresetByIndex(3));
-	useHotkey("OPEN_PRESET_5", () => openPresetByIndex(4));
-	useHotkey("OPEN_PRESET_6", () => openPresetByIndex(5));
-	useHotkey("OPEN_PRESET_7", () => openPresetByIndex(6));
-	useHotkey("OPEN_PRESET_8", () => openPresetByIndex(7));
-	useHotkey("OPEN_PRESET_9", () => openPresetByIndex(8));
+	useViewHotkey(enabled, "OPEN_PRESET_1", () => openPresetByIndex(0));
+	useViewHotkey(enabled, "OPEN_PRESET_2", () => openPresetByIndex(1));
+	useViewHotkey(enabled, "OPEN_PRESET_3", () => openPresetByIndex(2));
+	useViewHotkey(enabled, "OPEN_PRESET_4", () => openPresetByIndex(3));
+	useViewHotkey(enabled, "OPEN_PRESET_5", () => openPresetByIndex(4));
+	useViewHotkey(enabled, "OPEN_PRESET_6", () => openPresetByIndex(5));
+	useViewHotkey(enabled, "OPEN_PRESET_7", () => openPresetByIndex(6));
+	useViewHotkey(enabled, "OPEN_PRESET_8", () => openPresetByIndex(7));
+	useViewHotkey(enabled, "OPEN_PRESET_9", () => openPresetByIndex(8));
 }

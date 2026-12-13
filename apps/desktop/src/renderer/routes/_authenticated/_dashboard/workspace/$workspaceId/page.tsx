@@ -241,6 +241,12 @@ export interface WorkspaceViewProps {
 	titleBarSlot: HTMLElement | null | undefined;
 	/** False in a tile: it is not the window, so it draws no window chrome. */
 	isWindowView: boolean;
+	/**
+	 * False for a view that is on screen but not the one you are working in.
+	 * Keyboard shortcuts are global, so two views that both answer them would
+	 * both act on one keystroke.
+	 */
+	hasFocus?: boolean;
 }
 
 /** Deep links belong to the route; a tile starts with none. */
@@ -251,6 +257,7 @@ export function WorkspaceView({
 	consumeSearch,
 	titleBarSlot,
 	isWindowView,
+	hasFocus = true,
 }: WorkspaceViewProps) {
 	const {
 		sessionId,
@@ -643,22 +650,27 @@ export function WorkspaceView({
 		getCloseTarget,
 		isSandbox,
 		isMobilePaneEnabled,
+		enabled: hasFocus,
 	});
-	useWorkspaceOpenInHotkey(workspaceId);
+	useWorkspaceOpenInHotkey(workspaceId, hasFocus);
 	useRightSidebarHotkeys({
 		centerStore: store,
 		rightStore,
-		enabled: isRightPaneAreaEnabled,
+		enabled: isRightPaneAreaEnabled && hasFocus,
 		isOpen: sidebarOpen,
 		isExpanded: rightPaneMode === "expanded",
 		open: openRightSidebar,
 		activeAreaRef,
 	});
-	useHotkey("QUICK_OPEN", handleQuickOpen);
-	useHotkey("NEW_CHAT", addChatTab);
-	useHotkey("RUN_WORKSPACE_COMMAND", () => {
-		void workspaceRun.toggleWorkspaceRun();
-	});
+	useHotkey("QUICK_OPEN", handleQuickOpen, { enabled: hasFocus });
+	useHotkey("NEW_CHAT", addChatTab, { enabled: hasFocus });
+	useHotkey(
+		"RUN_WORKSPACE_COMMAND",
+		() => {
+			void workspaceRun.toggleWorkspaceRun();
+		},
+		{ enabled: hasFocus },
+	);
 
 	const { data: platform } = electronTrpc.window.getPlatform.useQuery();
 	// Default to Mac while loading so window controls don't flash in.
