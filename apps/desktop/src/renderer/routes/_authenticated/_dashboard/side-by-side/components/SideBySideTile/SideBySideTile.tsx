@@ -17,6 +17,7 @@ import {
 	WorkspaceView,
 } from "../../../workspace/$workspaceId/page";
 import { WorkspaceProvider } from "../../../workspace/providers/WorkspaceProvider";
+import { repoTintFor } from "../../utils/repoTint";
 
 interface SideBySideTileProps {
 	workspaceId: string | null;
@@ -56,6 +57,11 @@ export function SideBySideTile({
 		[hostWorkspaces, workspaceId],
 	);
 	const row = choices.find((candidate) => candidate.id === workspaceId) ?? null;
+	// Which repository this tile holds, said in a colour so a screen full of
+	// tiles can be told apart at a glance. Keyed on the project, not on the
+	// workspace: two worktrees of one repository are the same area of the
+	// screen, so they wear the same frame. State keeps its own colours inside.
+	const tint = repoTintFor(row?.projectId ?? null);
 
 	const picker = (trigger: React.ReactNode) => (
 		<DropdownMenu modal={false}>
@@ -92,14 +98,19 @@ export function SideBySideTile({
 			onPointerDownCapture={onTakeFocus}
 			className={cn(
 				"flex h-full min-h-0 min-w-0 flex-col",
+				tint !== null && "border-2",
 				!hasFocus && "opacity-80",
 			)}
+			style={tint === null ? undefined : { borderColor: tint.line }}
 		>
 			<div
 				className={cn(
 					"flex h-8 shrink-0 items-center gap-2 border-b px-2.5",
 					hasFocus ? "border-highlight/60" : "border-border",
 				)}
+				// The strip is tinted, the strip's edge is not: the edge is where
+				// focus is said, and the two must not be the same mark.
+				style={tint === null ? undefined : { backgroundColor: tint.soft }}
 			>
 				{picker(
 					<Button
