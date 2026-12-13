@@ -248,6 +248,14 @@ export interface WorkspaceViewProps {
 	 * both act on one keystroke.
 	 */
 	hasFocus?: boolean;
+	/**
+	 * Put at the left end of the tab bar, where the window chrome goes in the
+	 * window view. A tile hands its own controls here rather than spending a
+	 * second row on them.
+	 */
+	tabBarLeading?: React.ReactNode;
+	/** Put at the right end of the tab bar, before this view's own controls. */
+	tabBarTrailing?: React.ReactNode;
 }
 
 /** Deep links belong to the route; a tile starts with none. */
@@ -259,6 +267,8 @@ export function WorkspaceView({
 	titleBarSlot,
 	isWindowView,
 	hasFocus = true,
+	tabBarLeading,
+	tabBarTrailing,
 }: WorkspaceViewProps) {
 	const {
 		sessionId,
@@ -861,7 +871,11 @@ export function WorkspaceView({
 											<ActivityPanelAside workspaceId={workspaceId} />
 										)}
 										renderTabBarLeading={
-											isWindowView ? () => <WindowChrome /> : undefined
+											isWindowView
+												? () => <WindowChrome />
+												: tabBarLeading
+													? () => tabBarLeading
+													: undefined
 										}
 										renderTabBarTrailing={() => (
 											<div
@@ -870,6 +884,7 @@ export function WorkspaceView({
 													isRightPaneAreaEnabled && "pr-1",
 												)}
 											>
+												{tabBarTrailing}
 												{isWindowView && (
 													<WorkspaceSwitchButton
 														currentWorkspaceId={workspaceId}

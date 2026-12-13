@@ -95,6 +95,60 @@ export function SideBySideTile({
 		</DropdownMenu>
 	);
 
+	// The tile's own controls. With a workspace in the tile they ride in the
+	// tab bar the view already draws — a second row of its own would cost
+	// every tile another 48px for one name and two buttons.
+	const nameChip = picker(
+		<Button
+			type="button"
+			size="sm"
+			variant="ghost"
+			className="h-7 min-w-0 max-w-[24rem] gap-1.5 px-2"
+		>
+			{row !== null && (
+				<WorkspaceProjectIcon
+					projectName={row.projectName ?? row.name}
+					iconUrl={row.projectIconUrl}
+					size="sm"
+				/>
+			)}
+			<span className="hidden truncate text-muted-foreground text-xs @3xl:inline">
+				{row?.projectName}
+			</span>
+			<span className="truncate font-medium text-sm">
+				{row?.name ?? t({ message: "Pick a workspace" })}
+			</span>
+			<LuChevronDown aria-hidden="true" />
+		</Button>,
+	);
+
+	// Set apart by a line: in the tab bar the tab's own "+" is right there,
+	// and "one more tab" and "one more tile" must not read as the same button.
+	const tileButtons = (
+		<div className="ml-0.5 flex items-center gap-0.5 border-border border-l pl-1">
+			{canAdd && (
+				<Button
+					type="button"
+					size="icon-sm"
+					variant="ghost"
+					aria-label={t({ message: "Add a tile" })}
+					onClick={onAdd}
+				>
+					<LuPlus aria-hidden="true" />
+				</Button>
+			)}
+			<Button
+				type="button"
+				size="icon-sm"
+				variant="ghost"
+				aria-label={t({ message: "Close this tile" })}
+				onClick={onRemove}
+			>
+				<LuX aria-hidden="true" />
+			</Button>
+		</div>
+	);
+
 	return (
 		<section
 			// Focus first, so a keystroke that follows a click lands here. Capture
@@ -102,79 +156,40 @@ export function SideBySideTile({
 			onFocusCapture={onTakeFocus}
 			onPointerDownCapture={onTakeFocus}
 			className={cn(
-				"flex h-full min-h-0 min-w-0 grow flex-col",
+				// A container, so what rides in the tab bar can give up its
+				// less important words when this tile is the narrow one.
+				"@container flex h-full min-h-0 min-w-0 grow flex-col",
 				tint !== null && "border-2",
-				!hasFocus && "opacity-80",
+				// The frame says which repository; the inner line says which tile
+				// answers the keyboard. Two marks, so neither reads as the other.
+				hasFocus ? "ring-1 ring-highlight/60 ring-inset" : "opacity-80",
 			)}
 			style={tint === null ? undefined : { borderColor: tint.line }}
 		>
-			<div
-				className={cn(
-					"flex h-8 shrink-0 items-center gap-2 border-b px-2.5",
-					hasFocus ? "border-highlight/60" : "border-border",
-				)}
-				// The strip is tinted, the strip's edge is not: the edge is where
-				// focus is said, and the two must not be the same mark.
-				style={tint === null ? undefined : { backgroundColor: tint.soft }}
-			>
-				{picker(
-					<Button
-						type="button"
-						size="sm"
-						variant="ghost"
-						className="h-6 min-w-0 gap-1.5 px-1.5"
+			{workspace === null ? (
+				<>
+					<div
+						className="flex h-9 shrink-0 items-center gap-2 border-border border-b px-2"
+						style={tint === null ? undefined : { backgroundColor: tint.soft }}
 					>
-						{row !== null && (
-							<WorkspaceProjectIcon
-								projectName={row.projectName ?? row.name}
-								iconUrl={row.projectIconUrl}
-								size="sm"
-							/>
+						{nameChip}
+						<span className="grow" />
+						{tileButtons}
+					</div>
+					<div className="relative flex min-h-0 min-w-0 flex-1">
+						{workspaceId === null ? (
+							// An empty tile is where something new begins, so it holds the
+							// sentence box rather than an apology.
+							<TileStart onStarted={onPick} autoFocus={hasFocus} />
+						) : (
+							<div className="flex flex-1 items-center justify-center p-6 text-center text-muted-foreground text-sm">
+								<Trans>That workspace is not on this device.</Trans>
+							</div>
 						)}
-						<span className="truncate text-muted-foreground text-xs">
-							{row?.projectName}
-						</span>
-						<span className="truncate font-medium text-sm">
-							{row?.name ?? t({ message: "Pick a workspace" })}
-						</span>
-						<LuChevronDown aria-hidden="true" />
-					</Button>,
-				)}
-				<span className="grow" />
-				{canAdd && (
-					<Button
-						type="button"
-						size="icon-sm"
-						variant="ghost"
-						aria-label={t({ message: "Add a tile" })}
-						onClick={onAdd}
-					>
-						<LuPlus aria-hidden="true" />
-					</Button>
-				)}
-				<Button
-					type="button"
-					size="icon-sm"
-					variant="ghost"
-					aria-label={t({ message: "Close this tile" })}
-					onClick={onRemove}
-				>
-					<LuX aria-hidden="true" />
-				</Button>
-			</div>
-
-			<div className="relative flex min-h-0 min-w-0 flex-1">
-				{workspace === null ? (
-					workspaceId === null ? (
-						// An empty tile is where something new begins, so it holds the
-						// sentence box rather than an apology.
-						<TileStart onStarted={onPick} autoFocus={hasFocus} />
-					) : (
-						<div className="flex flex-1 items-center justify-center p-6 text-center text-muted-foreground text-sm">
-							<Trans>That workspace is not on this device.</Trans>
-						</div>
-					)
-				) : (
+					</div>
+				</>
+			) : (
+				<div className="relative flex min-h-0 min-w-0 flex-1">
 					<WorkspaceProvider key={workspace.id} workspace={workspace}>
 						<WorkspaceView
 							search={NO_WORKSPACE_SEARCH}
@@ -182,10 +197,21 @@ export function SideBySideTile({
 							titleBarSlot={undefined}
 							isWindowView={false}
 							hasFocus={hasFocus}
+							tabBarLeading={
+								<div
+									className="flex items-center pr-1 pl-2"
+									style={
+										tint === null ? undefined : { backgroundColor: tint.soft }
+									}
+								>
+									{nameChip}
+								</div>
+							}
+							tabBarTrailing={tileButtons}
 						/>
 					</WorkspaceProvider>
-				)}
-			</div>
+				</div>
+			)}
 		</section>
 	);
 }
