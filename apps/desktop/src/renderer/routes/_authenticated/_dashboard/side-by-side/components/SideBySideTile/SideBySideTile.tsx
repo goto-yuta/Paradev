@@ -26,7 +26,7 @@ interface SideBySideTileProps {
 	/** Everything that can be put in this tile, newest first. */
 	choices: readonly AccessibleV2Workspace[];
 	onPick: (workspaceId: string) => void;
-	onClear: () => void;
+	onRemove: () => void;
 }
 
 const noop = () => {};
@@ -43,7 +43,7 @@ export function SideBySideTile({
 	onTakeFocus,
 	choices,
 	onPick,
-	onClear,
+	onRemove,
 }: SideBySideTileProps) {
 	const { t } = useLingui();
 	const { workspaces: hostWorkspaces } = useHostWorkspaces();
@@ -125,17 +125,15 @@ export function SideBySideTile({
 					</Button>,
 				)}
 				<span className="grow" />
-				{workspaceId !== null && (
-					<Button
-						type="button"
-						size="icon-sm"
-						variant="ghost"
-						aria-label={t({ message: "Empty this side" })}
-						onClick={onClear}
-					>
-						<LuX aria-hidden="true" />
-					</Button>
-				)}
+				<Button
+					type="button"
+					size="icon-sm"
+					variant="ghost"
+					aria-label={t({ message: "Close this tile" })}
+					onClick={onRemove}
+				>
+					<LuX aria-hidden="true" />
+				</Button>
 			</div>
 
 			<div className="relative flex min-h-0 min-w-0 flex-1">

@@ -2211,6 +2211,9 @@ msgstr "Thêm tóm tắt ngắn…"
 msgid "Add a task to this chat"
 msgstr "Thêm nhiệm vụ vào cuộc trò chuyện này"
 
+msgid "Add a tile"
+msgstr "Thêm một ô"
+
 msgid "Add account"
 msgstr "Thêm tài khoản"
 
@@ -5072,6 +5075,9 @@ msgstr "Đóng khung hiện tại"
 
 msgid "Close the current tab"
 msgstr "Đóng tab hiện tại"
+
+msgid "Close this tile"
+msgstr "Đóng ô này"
 
 msgid "Close Window"
 msgstr "Đóng cửa sổ"
@@ -8374,6 +8380,9 @@ msgstr "Mỗi lần build thành công sẽ lưu một ảnh chụp. Workspace m
 msgid "Each surface has its own typography. Changes appear immediately in the live previews."
 msgstr "Mỗi bề mặt có kiểu chữ riêng. Thay đổi hiện ra ngay trong phần xem trước trực tiếp."
 
+msgid "Each tile keeps its own tabs."
+msgstr "Mỗi ô giữ tab của riêng nó."
+
 msgid "Each workspace gets its own cloud machine and keeps working when your laptop is closed. Check in from your desktop or phone."
 msgstr "Mỗi không gian làm việc có một máy đám mây riêng và vẫn làm việc khi laptop của bạn đã gập. Theo dõi từ máy tính hoặc điện thoại."
 
@@ -8548,9 +8557,6 @@ msgstr "Lệnh trống"
 
 msgid "Empty project"
 msgstr "Dự án trống"
-
-msgid "Empty this side"
-msgstr "Dọn trống bên này"
 
 msgid "Emulator"
 msgstr "Trình giả lập"
@@ -14188,6 +14194,9 @@ msgstr "Không tìm thấy chủ đề nào."
 
 msgid "No themes were imported"
 msgstr "Không có theme nào được nhập"
+
+msgid "No tiles. Add one to get started."
+msgstr "Chưa có ô nào. Thêm một cái."
 
 msgid "No token found. Try again."
 msgstr "Không tìm thấy token. Hãy thử lại."
@@ -23111,9 +23120,6 @@ msgstr "Hướng dẫn"
 
 msgid "Two Hands"
 msgstr "Hai tay"
-
-msgid "Two workspaces, each with its own tabs."
-msgstr "Hai workspace, mỗi cái giữ tab của mình."
 
 msgid "Type"
 msgstr "Kiểu"

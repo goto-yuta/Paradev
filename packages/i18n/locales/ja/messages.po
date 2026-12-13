@@ -2211,6 +2211,9 @@ msgstr "短い概要を追加…"
 msgid "Add a task to this chat"
 msgstr "このチャットにタスクを追加"
 
+msgid "Add a tile"
+msgstr "枠を足す"
+
 msgid "Add account"
 msgstr "アカウントを追加"
 
@@ -5072,6 +5075,9 @@ msgstr "現在のペインを閉じる"
 
 msgid "Close the current tab"
 msgstr "現在のタブを閉じる"
+
+msgid "Close this tile"
+msgstr "この枠を閉じる"
 
 msgid "Close Window"
 msgstr "ウィンドウを閉じる"
@@ -8374,6 +8380,9 @@ msgstr "ビルドが成功するたびにスナップショットが保存され
 msgid "Each surface has its own typography. Changes appear immediately in the live previews."
 msgstr "サーフェスごとに独自のタイポグラフィがあります。変更はライブプレビューに即座に反映されます。"
 
+msgid "Each tile keeps its own tabs."
+msgstr "どの枠も、自分のタブのまま。"
+
 msgid "Each workspace gets its own cloud machine and keeps working when your laptop is closed. Check in from your desktop or phone."
 msgstr "ワークスペースごとに専用のクラウドマシンが割り当てられ、ノートパソコンを閉じても動き続けます。デスクトップやスマートフォンから様子を確認できます。"
 
@@ -8548,9 +8557,6 @@ msgstr "空のコマンド"
 
 msgid "Empty project"
 msgstr "空のプロジェクト"
-
-msgid "Empty this side"
-msgstr "この側を空にする"
 
 msgid "Emulator"
 msgstr "エミュレータ"
@@ -14188,6 +14194,9 @@ msgstr "テーマが見つかりません。"
 
 msgid "No themes were imported"
 msgstr "インポートされたテーマはありません"
+
+msgid "No tiles. Add one to get started."
+msgstr "枠がありません。足してください。"
 
 msgid "No token found. Try again."
 msgstr "トークンが見つかりません。もう一度お試しください。"
@@ -23111,9 +23120,6 @@ msgstr "チュートリアル"
 
 msgid "Two Hands"
 msgstr "両手"
-
-msgid "Two workspaces, each with its own tabs."
-msgstr "2つのワークスペースを、それぞれのタブのまま"
 
 msgid "Type"
 msgstr "型"

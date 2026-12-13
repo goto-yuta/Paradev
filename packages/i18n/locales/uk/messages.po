@@ -2205,6 +2205,9 @@ msgstr "Додайте короткий опис…"
 msgid "Add a task to this chat"
 msgstr "Додати завдання до цього чату"
 
+msgid "Add a tile"
+msgstr "Додати плитку"
+
 msgid "Add account"
 msgstr "Додати обліковий запис"
 
@@ -5066,6 +5069,9 @@ msgstr "Закрити поточну панель"
 
 msgid "Close the current tab"
 msgstr "Закрити поточну вкладку"
+
+msgid "Close this tile"
+msgstr "Закрити цю плитку"
 
 msgid "Close Window"
 msgstr "Закрити вікно"
@@ -8368,6 +8374,9 @@ msgstr "Кожна успішна збірка зберігає знімок. Н
 msgid "Each surface has its own typography. Changes appear immediately in the live previews."
 msgstr "Кожна поверхня має власну типографіку. Зміни одразу видно в живому попередньому перегляді."
 
+msgid "Each tile keeps its own tabs."
+msgstr "У кожної плитки свої вкладки."
+
 msgid "Each workspace gets its own cloud machine and keeps working when your laptop is closed. Check in from your desktop or phone."
 msgstr "Кожен робочий простір отримує власну хмарну машину і працює далі, коли ноутбук закрито. Стежте за ним з комп'ютера або телефона."
 
@@ -8542,9 +8551,6 @@ msgstr "Порожня команда"
 
 msgid "Empty project"
 msgstr "Порожній проєкт"
-
-msgid "Empty this side"
-msgstr "Очистити цей бік"
 
 msgid "Emulator"
 msgstr "Емулятор"
@@ -14182,6 +14188,9 @@ msgstr "Тем не знайдено."
 
 msgid "No themes were imported"
 msgstr "Жодної теми не імпортовано"
+
+msgid "No tiles. Add one to get started."
+msgstr "Плиток немає. Додайте одну."
 
 msgid "No token found. Try again."
 msgstr "Токен не знайдено. Спробуйте ще раз."
@@ -23105,9 +23114,6 @@ msgstr "Посібник"
 
 msgid "Two Hands"
 msgstr "Дві руки"
-
-msgid "Two workspaces, each with its own tabs."
-msgstr "Два робочі простори, у кожного свої вкладки."
 
 msgid "Type"
 msgstr "Тип"

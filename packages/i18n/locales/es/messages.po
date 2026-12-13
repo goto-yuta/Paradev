@@ -2211,6 +2211,9 @@ msgstr "Añade un breve resumen…"
 msgid "Add a task to this chat"
 msgstr "Añadir una tarea a este chat"
 
+msgid "Add a tile"
+msgstr "Añadir un panel"
+
 msgid "Add account"
 msgstr "Añadir cuenta"
 
@@ -5072,6 +5075,9 @@ msgstr "Cerrar el panel actual"
 
 msgid "Close the current tab"
 msgstr "Cerrar la pestaña actual"
+
+msgid "Close this tile"
+msgstr "Cerrar este panel"
 
 msgid "Close Window"
 msgstr "Cerrar ventana"
@@ -8374,6 +8380,9 @@ msgstr "Cada compilación correcta guarda una instantánea. Los nuevos espacios 
 msgid "Each surface has its own typography. Changes appear immediately in the live previews."
 msgstr "Cada superficie tiene su propia tipografía. Los cambios se ven al instante en las vistas previas en vivo."
 
+msgid "Each tile keeps its own tabs."
+msgstr "Cada panel conserva sus propias pestañas."
+
 msgid "Each workspace gets its own cloud machine and keeps working when your laptop is closed. Check in from your desktop or phone."
 msgstr "Cada espacio de trabajo tiene su propia máquina en la nube y sigue trabajando con el portátil cerrado. Revísalo desde el escritorio o el teléfono."
 
@@ -8548,9 +8557,6 @@ msgstr "Comando vacío"
 
 msgid "Empty project"
 msgstr "Proyecto vacío"
-
-msgid "Empty this side"
-msgstr "Vaciar este lado"
 
 msgid "Emulator"
 msgstr "Emulador"
@@ -14188,6 +14194,9 @@ msgstr "No se encontraron temas."
 
 msgid "No themes were imported"
 msgstr "No se importó ningún tema"
+
+msgid "No tiles. Add one to get started."
+msgstr "No hay paneles. Añade uno."
 
 msgid "No token found. Try again."
 msgstr "No se encontró ningún token. Inténtalo de nuevo."
@@ -23111,9 +23120,6 @@ msgstr "Tutorial"
 
 msgid "Two Hands"
 msgstr "Dos manos"
-
-msgid "Two workspaces, each with its own tabs."
-msgstr "Dos espacios de trabajo, cada uno con sus pestañas."
 
 msgid "Type"
 msgstr "Tipo"

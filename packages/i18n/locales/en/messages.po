@@ -2211,6 +2211,9 @@ msgstr "Add a short summary…"
 msgid "Add a task to this chat"
 msgstr "Add a task to this chat"
 
+msgid "Add a tile"
+msgstr "Add a tile"
+
 msgid "Add account"
 msgstr "Add account"
 
@@ -5072,6 +5075,9 @@ msgstr "Close the current pane"
 
 msgid "Close the current tab"
 msgstr "Close the current tab"
+
+msgid "Close this tile"
+msgstr "Close this tile"
 
 msgid "Close Window"
 msgstr "Close Window"
@@ -8374,6 +8380,9 @@ msgstr "Each successful build saves a snapshot. New workspaces start from the cu
 msgid "Each surface has its own typography. Changes appear immediately in the live previews."
 msgstr "Each surface has its own typography. Changes appear immediately in the live previews."
 
+msgid "Each tile keeps its own tabs."
+msgstr "Each tile keeps its own tabs."
+
 msgid "Each workspace gets its own cloud machine and keeps working when your laptop is closed. Check in from your desktop or phone."
 msgstr "Each workspace gets its own cloud machine and keeps working when your laptop is closed. Check in from your desktop or phone."
 
@@ -8548,9 +8557,6 @@ msgstr "Empty command"
 
 msgid "Empty project"
 msgstr "Empty project"
-
-msgid "Empty this side"
-msgstr "Empty this side"
 
 msgid "Emulator"
 msgstr "Emulator"
@@ -14188,6 +14194,9 @@ msgstr "No themes found."
 
 msgid "No themes were imported"
 msgstr "No themes were imported"
+
+msgid "No tiles. Add one to get started."
+msgstr "No tiles. Add one to get started."
 
 msgid "No token found. Try again."
 msgstr "No token found. Try again."
@@ -23111,9 +23120,6 @@ msgstr "Tutorial"
 
 msgid "Two Hands"
 msgstr "Two Hands"
-
-msgid "Two workspaces, each with its own tabs."
-msgstr "Two workspaces, each with its own tabs."
 
 msgid "Type"
 msgstr "Type"

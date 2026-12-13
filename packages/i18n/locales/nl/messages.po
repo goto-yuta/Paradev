@@ -2211,6 +2211,9 @@ msgstr "Voeg een korte samenvatting toe…"
 msgid "Add a task to this chat"
 msgstr "Een taak aan deze chat toevoegen"
 
+msgid "Add a tile"
+msgstr "Een tegel toevoegen"
+
 msgid "Add account"
 msgstr "Account toevoegen"
 
@@ -5072,6 +5075,9 @@ msgstr "Het huidige paneel sluiten"
 
 msgid "Close the current tab"
 msgstr "Het huidige tabblad sluiten"
+
+msgid "Close this tile"
+msgstr "Deze tegel sluiten"
 
 msgid "Close Window"
 msgstr "Venster sluiten"
@@ -8374,6 +8380,9 @@ msgstr "Elke geslaagde build slaat een snapshot op. Nieuwe werkruimtes starten v
 msgid "Each surface has its own typography. Changes appear immediately in the live previews."
 msgstr "Elk oppervlak heeft zijn eigen typografie. Wijzigingen zie je meteen in de live previews."
 
+msgid "Each tile keeps its own tabs."
+msgstr "Elke tegel houdt zijn eigen tabbladen."
+
 msgid "Each workspace gets its own cloud machine and keeps working when your laptop is closed. Check in from your desktop or phone."
 msgstr "Elke werkruimte krijgt een eigen cloudmachine en werkt door als je laptop dicht is. Kijk mee op je desktop of telefoon."
 
@@ -8548,9 +8557,6 @@ msgstr "Leeg commando"
 
 msgid "Empty project"
 msgstr "Leeg project"
-
-msgid "Empty this side"
-msgstr "Deze kant leegmaken"
 
 msgid "Emulator"
 msgstr "Emulator"
@@ -14188,6 +14194,9 @@ msgstr "Geen thema's gevonden."
 
 msgid "No themes were imported"
 msgstr "Er zijn geen thema's geïmporteerd"
+
+msgid "No tiles. Add one to get started."
+msgstr "Geen tegels. Voeg er een toe."
 
 msgid "No token found. Try again."
 msgstr "Geen token gevonden. Probeer het opnieuw."
@@ -23111,9 +23120,6 @@ msgstr "Tutorial"
 
 msgid "Two Hands"
 msgstr "Twee handen"
-
-msgid "Two workspaces, each with its own tabs."
-msgstr "Twee workspaces, elk met eigen tabbladen."
 
 msgid "Type"
 msgstr "Type"

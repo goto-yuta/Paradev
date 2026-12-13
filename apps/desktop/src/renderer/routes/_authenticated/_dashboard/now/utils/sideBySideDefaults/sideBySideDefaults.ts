@@ -1,8 +1,8 @@
 import type { AccessibleV2Workspace } from "renderer/routes/_authenticated/_dashboard/workspaces/hooks/useAccessibleWorkspaces";
 
 export interface SideBySideDefaults {
-	left?: string;
-	right?: string;
+	/** The screen's tile list, comma-separated. */
+	ids?: string;
 }
 
 function touchedAt(workspace: AccessibleV2Workspace): number {
@@ -22,10 +22,11 @@ export function sideBySideDefaults(
 		.filter((workspace) => workspace.archivedAt === null)
 		.slice()
 		.sort((a, b) => touchedAt(b) - touchedAt(a));
-	const left = recent[0];
-	if (left === undefined) return {};
+	const first = recent[0];
+	if (first === undefined) return {};
 	const other = recent
 		.slice(1)
-		.find((workspace) => workspace.projectId !== left.projectId);
-	return { left: left.id, right: (other ?? recent[1])?.id };
+		.find((workspace) => workspace.projectId !== first.projectId);
+	const second = other ?? recent[1];
+	return { ids: [first.id, second?.id ?? ""].join(",") };
 }

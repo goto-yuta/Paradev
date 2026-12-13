@@ -2211,6 +2211,9 @@ msgstr "Добавьте краткое описание…"
 msgid "Add a task to this chat"
 msgstr "Добавить задачу в этот чат"
 
+msgid "Add a tile"
+msgstr "Добавить плитку"
+
 msgid "Add account"
 msgstr "Добавить аккаунт"
 
@@ -5072,6 +5075,9 @@ msgstr "Закрыть текущую панель"
 
 msgid "Close the current tab"
 msgstr "Закрыть текущую вкладку"
+
+msgid "Close this tile"
+msgstr "Закрыть эту плитку"
 
 msgid "Close Window"
 msgstr "Закрыть окно"
@@ -8374,6 +8380,9 @@ msgstr "Каждая успешная сборка сохраняет снимо
 msgid "Each surface has its own typography. Changes appear immediately in the live previews."
 msgstr "У каждой поверхности своя типографика. Изменения сразу видны в живом предпросмотре."
 
+msgid "Each tile keeps its own tabs."
+msgstr "У каждой плитки свои вкладки."
+
 msgid "Each workspace gets its own cloud machine and keeps working when your laptop is closed. Check in from your desktop or phone."
 msgstr "Каждая рабочая область получает свою облачную машину и продолжает работать, когда ноутбук закрыт. Следите за ней с компьютера или телефона."
 
@@ -8548,9 +8557,6 @@ msgstr "Пустая команда"
 
 msgid "Empty project"
 msgstr "Пустой проект"
-
-msgid "Empty this side"
-msgstr "Очистить эту сторону"
 
 msgid "Emulator"
 msgstr "Эмулятор"
@@ -14188,6 +14194,9 @@ msgstr "Темы не найдены."
 
 msgid "No themes were imported"
 msgstr "Ни одна тема не импортирована"
+
+msgid "No tiles. Add one to get started."
+msgstr "Плиток нет. Добавьте одну."
 
 msgid "No token found. Try again."
 msgstr "Токен не найден. Попробуйте ещё раз."
@@ -23111,9 +23120,6 @@ msgstr "Руководство"
 
 msgid "Two Hands"
 msgstr "Две руки"
-
-msgid "Two workspaces, each with its own tabs."
-msgstr "Два рабочих пространства, у каждого свои вкладки."
 
 msgid "Type"
 msgstr "Тип"

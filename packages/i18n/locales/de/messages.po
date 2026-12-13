@@ -2211,6 +2211,9 @@ msgstr "Kurze Zusammenfassung hinzufügen…"
 msgid "Add a task to this chat"
 msgstr "Diesem Chat eine Aufgabe hinzufügen"
 
+msgid "Add a tile"
+msgstr "Kachel hinzufügen"
+
 msgid "Add account"
 msgstr "Konto hinzufügen"
 
@@ -5072,6 +5075,9 @@ msgstr "Den aktuellen Bereich schließen"
 
 msgid "Close the current tab"
 msgstr "Den aktuellen Tab schließen"
+
+msgid "Close this tile"
+msgstr "Diese Kachel schließen"
 
 msgid "Close Window"
 msgstr "Fenster schließen"
@@ -8374,6 +8380,9 @@ msgstr "Jeder erfolgreiche Build speichert einen Snapshot. Neue Arbeitsbereiche 
 msgid "Each surface has its own typography. Changes appear immediately in the live previews."
 msgstr "Jede Oberfläche hat ihre eigene Typografie. Änderungen erscheinen sofort in den Live-Vorschauen."
 
+msgid "Each tile keeps its own tabs."
+msgstr "Jede Kachel behält ihre eigenen Tabs."
+
 msgid "Each workspace gets its own cloud machine and keeps working when your laptop is closed. Check in from your desktop or phone."
 msgstr "Jeder Arbeitsbereich bekommt eine eigene Cloud-Maschine und arbeitet weiter, wenn dein Laptop zugeklappt ist. Schau auf dem Desktop oder Smartphone nach dem Stand."
 
@@ -8548,9 +8557,6 @@ msgstr "Leerer Befehl"
 
 msgid "Empty project"
 msgstr "Leeres Projekt"
-
-msgid "Empty this side"
-msgstr "Diese Seite leeren"
 
 msgid "Emulator"
 msgstr "Emulator"
@@ -14188,6 +14194,9 @@ msgstr "Keine Themes gefunden."
 
 msgid "No themes were imported"
 msgstr "Es wurden keine Themes importiert"
+
+msgid "No tiles. Add one to get started."
+msgstr "Keine Kacheln. Füge eine hinzu."
 
 msgid "No token found. Try again."
 msgstr "Kein Token gefunden. Versuche es erneut."
@@ -23111,9 +23120,6 @@ msgstr "Tutorial"
 
 msgid "Two Hands"
 msgstr "Beidhändig"
-
-msgid "Two workspaces, each with its own tabs."
-msgstr "Zwei Workspaces, jeder mit eigenen Tabs."
 
 msgid "Type"
 msgstr "Typ"

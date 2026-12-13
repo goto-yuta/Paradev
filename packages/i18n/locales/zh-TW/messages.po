@@ -2211,6 +2211,9 @@ msgstr "新增簡短摘要…"
 msgid "Add a task to this chat"
 msgstr "在此聊天新增任務"
 
+msgid "Add a tile"
+msgstr "加一格"
+
 msgid "Add account"
 msgstr "新增帳戶"
 
@@ -5072,6 +5075,9 @@ msgstr "關閉目前窗格"
 
 msgid "Close the current tab"
 msgstr "關閉目前分頁"
+
+msgid "Close this tile"
+msgstr "關掉這一格"
 
 msgid "Close Window"
 msgstr "關閉視窗"
@@ -8374,6 +8380,9 @@ msgstr "每次建置成功都會儲存一個快照。新工作區從目前的快
 msgid "Each surface has its own typography. Changes appear immediately in the live previews."
 msgstr "每個介面都有各自的排版設定。更改會立即體現在即時預覽中。"
 
+msgid "Each tile keeps its own tabs."
+msgstr "每一格都保留自己的分頁。"
+
 msgid "Each workspace gets its own cloud machine and keeps working when your laptop is closed. Check in from your desktop or phone."
 msgstr "每個工作區都有獨立的雲端機器，筆電闔上也能繼續工作。可在桌面版或手機上查看進度。"
 
@@ -8548,9 +8557,6 @@ msgstr "空命令"
 
 msgid "Empty project"
 msgstr "空白專案"
-
-msgid "Empty this side"
-msgstr "清空這一側"
 
 msgid "Emulator"
 msgstr "模擬器"
@@ -14188,6 +14194,9 @@ msgstr "未找到主題。"
 
 msgid "No themes were imported"
 msgstr "沒有匯入任何主題"
+
+msgid "No tiles. Add one to get started."
+msgstr "還沒有格子。加一個吧。"
 
 msgid "No token found. Try again."
 msgstr "找不到權杖。請再試一次。"
@@ -23111,9 +23120,6 @@ msgstr "教學"
 
 msgid "Two Hands"
 msgstr "雙手齊開"
-
-msgid "Two workspaces, each with its own tabs."
-msgstr "兩個工作區，各自保留自己的分頁"
 
 msgid "Type"
 msgstr "型別"

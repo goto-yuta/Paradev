@@ -2211,6 +2211,9 @@ msgstr "Kısa bir özet ekleyin…"
 msgid "Add a task to this chat"
 msgstr "Bu sohbete görev ekle"
 
+msgid "Add a tile"
+msgstr "Bir bölme ekle"
+
 msgid "Add account"
 msgstr "Hesap ekle"
 
@@ -5072,6 +5075,9 @@ msgstr "Geçerli bölmeyi kapat"
 
 msgid "Close the current tab"
 msgstr "Geçerli sekmeyi kapat"
+
+msgid "Close this tile"
+msgstr "Bu bölmeyi kapat"
 
 msgid "Close Window"
 msgstr "Pencereyi kapat"
@@ -8374,6 +8380,9 @@ msgstr "Her başarılı derleme bir anlık görüntü kaydeder. Yeni çalışma 
 msgid "Each surface has its own typography. Changes appear immediately in the live previews."
 msgstr "Her yüzeyin kendi tipografisi vardır. Değişiklikler canlı önizlemelerde hemen görünür."
 
+msgid "Each tile keeps its own tabs."
+msgstr "Her bölme kendi sekmelerini tutar."
+
 msgid "Each workspace gets its own cloud machine and keeps working when your laptop is closed. Check in from your desktop or phone."
 msgstr "Her çalışma alanı kendi bulut makinesini alır ve dizüstünüz kapalıyken de çalışmaya devam eder. Masaüstünden veya telefonunuzdan kontrol edin."
 
@@ -8548,9 +8557,6 @@ msgstr "Boş komut"
 
 msgid "Empty project"
 msgstr "Boş proje"
-
-msgid "Empty this side"
-msgstr "Bu tarafı boşalt"
 
 msgid "Emulator"
 msgstr "Emülatör"
@@ -14188,6 +14194,9 @@ msgstr "Tema bulunamadı."
 
 msgid "No themes were imported"
 msgstr "Hiçbir tema içe aktarılmadı"
+
+msgid "No tiles. Add one to get started."
+msgstr "Bölme yok. Bir tane ekle."
 
 msgid "No token found. Try again."
 msgstr "Belirteç bulunamadı. Tekrar deneyin."
@@ -23111,9 +23120,6 @@ msgstr "Eğitim"
 
 msgid "Two Hands"
 msgstr "İki el"
-
-msgid "Two workspaces, each with its own tabs."
-msgstr "İki çalışma alanı, her biri kendi sekmeleriyle."
 
 msgid "Type"
 msgstr "Tür"

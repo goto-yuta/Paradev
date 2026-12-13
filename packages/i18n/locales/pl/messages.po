@@ -2211,6 +2211,9 @@ msgstr "Dodaj krótkie podsumowanie…"
 msgid "Add a task to this chat"
 msgstr "Dodaj zadanie do tego czatu"
 
+msgid "Add a tile"
+msgstr "Dodaj kafelek"
+
 msgid "Add account"
 msgstr "Dodaj konto"
 
@@ -5072,6 +5075,9 @@ msgstr "Zamknij bieżący panel"
 
 msgid "Close the current tab"
 msgstr "Zamknij bieżącą kartę"
+
+msgid "Close this tile"
+msgstr "Zamknij ten kafelek"
 
 msgid "Close Window"
 msgstr "Zamknij okno"
@@ -8374,6 +8380,9 @@ msgstr "Każda udana kompilacja zapisuje migawkę. Nowe obszary robocze startuj�
 msgid "Each surface has its own typography. Changes appear immediately in the live previews."
 msgstr "Każda powierzchnia ma własną typografię. Zmiany widać od razu w podglądach na żywo."
 
+msgid "Each tile keeps its own tabs."
+msgstr "Każdy kafelek ma własne karty."
+
 msgid "Each workspace gets its own cloud machine and keeps working when your laptop is closed. Check in from your desktop or phone."
 msgstr "Każdy obszar roboczy dostaje własną maszynę w chmurze i działa dalej, gdy laptop jest zamknięty. Sprawdzaj postępy na komputerze lub telefonie."
 
@@ -8548,9 +8557,6 @@ msgstr "Puste polecenie"
 
 msgid "Empty project"
 msgstr "Pusty projekt"
-
-msgid "Empty this side"
-msgstr "Opróżnij tę stronę"
 
 msgid "Emulator"
 msgstr "Emulator"
@@ -14188,6 +14194,9 @@ msgstr "Nie znaleziono motywów."
 
 msgid "No themes were imported"
 msgstr "Nie zaimportowano żadnych motywów"
+
+msgid "No tiles. Add one to get started."
+msgstr "Brak kafelków. Dodaj jeden."
 
 msgid "No token found. Try again."
 msgstr "Nie znaleziono tokenu. Spróbuj ponownie."
@@ -23111,9 +23120,6 @@ msgstr "Poradnik"
 
 msgid "Two Hands"
 msgstr "Dwie ręce"
-
-msgid "Two workspaces, each with its own tabs."
-msgstr "Dwa workspace'y, każdy z własnymi kartami."
 
 msgid "Type"
 msgstr "Typ"
