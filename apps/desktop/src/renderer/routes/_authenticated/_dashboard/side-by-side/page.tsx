@@ -51,6 +51,8 @@ const MIN_TILE_WIDTH = 520;
 const MIN_TILE_HEIGHT = 340;
 /** The gap under a row plus the edge that sits in it. */
 const ROW_CHROME = 2;
+/** One press of grow or shrink. Enough to see, small enough to aim. */
+const BOARD_STEP = 120;
 
 /**
  * The window, as the board needs to know it: how many tiles fit across, and
@@ -82,6 +84,7 @@ function useScreenful(ref: React.RefObject<HTMLDivElement | null>) {
 	const width = box?.width ?? window.innerWidth;
 	const height = box?.height ?? window.innerHeight;
 	return {
+		boxWidth: Math.round(width),
 		perRow: Math.max(1, Math.floor(width / MIN_TILE_WIDTH)),
 		// Less the gap and the edge, so a single row lands exactly on the
 		// window instead of handing you a scrollbar for two stray pixels.
@@ -133,7 +136,7 @@ function SideBySidePage() {
 	// last touched is that tile; a split lands where you are looking.
 	const [focusedIndex, setFocusedIndex] = useState(0);
 	const boxRef = useRef<HTMLDivElement>(null);
-	const { perRow, rowHeight } = useScreenful(boxRef);
+	const { boxWidth, perRow, rowHeight } = useScreenful(boxRef);
 	useBareContentCard();
 
 	const tiles = useMemo(() => {
@@ -204,6 +207,55 @@ function SideBySidePage() {
 			// A browser with storage shut off still resizes; it just forgets.
 		}
 	}, [heights, widths]);
+
+	/**
+	 * Grow or shrink the whole board in one stroke.
+	 *
+	 * Dragging an edge is for one tile at a time, and wanting more room is
+	 * usually not about one tile — it is the board that is too tight. So
+	 * these give every row and every tile the same step: the same place
+	 * dragging every edge by hand would have reached.
+	 *
+	 * A row or tile you have never dragged has no size of its own, so it is
+	 * asked what it currently works out to — a screenful tall, and the
+	 * window divided between the tiles across it — and the step is added
+	 * to that. Nothing jumps on the first press.
+	 */
+	const stretchBoard = (by: number) => {
+		setHeights((current) => {
+			const next = { ...current };
+			for (const row of rows) {
+				next[row.start] = Math.max(
+					MIN_TILE_HEIGHT,
+					(current[row.start] ?? rowHeight) + by,
+				);
+			}
+			return next;
+		});
+		setWidths((current) => {
+			const next = { ...current };
+			for (const row of rows) {
+				const shared = Math.floor(boxWidth / row.items.length) - 1;
+				for (let inRow = 0; inRow < row.items.length; inRow += 1) {
+					const index = row.start + inRow;
+					next[index] = Math.max(
+						MIN_TILE_WIDTH,
+						(current[index] ?? Math.max(MIN_TILE_WIDTH, shared)) + by,
+					);
+				}
+			}
+			return next;
+		});
+	};
+
+	useHotkey("GROW_BOARD", () => stretchBoard(BOARD_STEP));
+	useHotkey("SHRINK_BOARD", () => stretchBoard(-BOARD_STEP));
+	// Back to the beginning: no row or tile carries a size, so the board is
+	// a screenful again and the tiles share the width.
+	useHotkey("FIT_BOARD", () => {
+		setHeights({});
+		setWidths({});
+	});
 
 	// One row: the tiles across it, each with an edge you can drag. The ones
 	// you have not touched divide what is left between them; past the

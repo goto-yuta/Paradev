@@ -500,6 +500,44 @@ export const HOTKEYS_REGISTRY = {
 			message: "Make all panes equal size",
 		}),
 	},
+	GROW_BOARD: {
+		key: {
+			mac: L("meta+shift+equal"),
+			windows: L("ctrl+shift+equal"),
+			linux: L("ctrl+shift+equal"),
+		},
+		label: msg({ message: "Grow the Board" }),
+		category: "Layout",
+		description: msg({
+			message:
+				"Give every tile on the side-by-side board more room, and scroll to reach the rest",
+		}),
+	},
+	SHRINK_BOARD: {
+		key: {
+			mac: L("meta+shift+minus"),
+			windows: L("ctrl+shift+minus"),
+			linux: L("ctrl+shift+minus"),
+		},
+		label: msg({ message: "Shrink the Board" }),
+		category: "Layout",
+		description: msg({
+			message: "Take room back from every tile on the side-by-side board",
+		}),
+	},
+	FIT_BOARD: {
+		key: {
+			mac: L("meta+alt+0"),
+			windows: L("ctrl+alt+0"),
+			linux: L("ctrl+alt+0"),
+		},
+		label: msg({ message: "Fit the Board to the Window" }),
+		category: "Layout",
+		description: msg({
+			message:
+				"Forget every size you have dragged or grown, so the board shares the window again",
+		}),
+	},
 	CLOSE_PANE: {
 		key: {
 			mac: L("meta+w"),
