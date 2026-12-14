@@ -1,10 +1,5 @@
-import { Trans, useLingui } from "@lingui/react/macro";
+import { Trans } from "@lingui/react/macro";
 import { Button } from "@superset/ui/button";
-import {
-	ResizableHandle,
-	ResizablePanel,
-	ResizablePanelGroup,
-} from "@superset/ui/resizable";
 import { cn } from "@superset/ui/utils";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import {
@@ -19,8 +14,8 @@ import { LuPlus } from "react-icons/lu";
 import { useHotkey } from "renderer/hotkeys";
 import { useBareContentCard } from "renderer/routes/_authenticated/_dashboard/components/ContentCard";
 import { useAccessibleWorkspaces } from "renderer/routes/_authenticated/_dashboard/workspaces/hooks/useAccessibleWorkspaces";
-import { RowHeightHandle } from "./components/RowHeightHandle";
 import { SideBySideTile } from "./components/SideBySideTile";
+import { StretchHandle } from "./components/StretchHandle";
 import {
 	MAX_TILES,
 	parseTileIds,
@@ -93,12 +88,13 @@ function useRowCapacity(ref: React.RefObject<HTMLDivElement | null>) {
  * The tiles cut into rows. A row carries where it starts, which is both its
  * identity and how a tile in it finds its place in the whole list.
  */
-/** Where the row heights you have set are kept between runs. */
+/** Where the sizes you have set are kept between runs. */
 const HEIGHTS_KEY = "side-by-side-row-heights";
+const WIDTHS_KEY = "side-by-side-tile-widths";
 
-function readHeights(): Record<number, number> {
+function readSizes(key: string): Record<number, number> {
 	try {
-		const saved = localStorage.getItem(HEIGHTS_KEY);
+		const saved = localStorage.getItem(key);
 		if (!saved) return {};
 		const parsed: unknown = JSON.parse(saved);
 		if (typeof parsed !== "object" || parsed === null) return {};
@@ -108,7 +104,7 @@ function readHeights(): Record<number, number> {
 				.map(([key, value]) => [Number(key), value as number]),
 		);
 	} catch {
-		// Unreadable or shut off: the rows simply share the screen again.
+		// Unreadable or shut off: everything simply shares the screen again.
 		return {};
 	}
 }
@@ -128,7 +124,6 @@ function chunk<T>(items: readonly T[], size: number) {
  * workspace view with its own tabs and its own splits.
  */
 function SideBySidePage() {
-	const { t } = useLingui();
 	const navigate = useNavigate();
 	const search = Route.useSearch();
 	const { all } = useAccessibleWorkspaces();
@@ -197,65 +192,67 @@ function SideBySidePage() {
 	// A row you have sized keeps that height in pixels, and the screen
 	// scrolls past it. Rows you have not touched share the screen, so the
 	// first thing you see still fills it.
-	const [heights, setHeights] = useState<Record<number, number>>(readHeights);
+	const [heights, setHeights] = useState(() => readSizes(HEIGHTS_KEY));
+	const [widths, setWidths] = useState(() => readSizes(WIDTHS_KEY));
 	useEffect(() => {
 		try {
 			localStorage.setItem(HEIGHTS_KEY, JSON.stringify(heights));
+			localStorage.setItem(WIDTHS_KEY, JSON.stringify(widths));
 		} catch {
 			// A browser with storage shut off still resizes; it just forgets.
 		}
-	}, [heights]);
+	}, [heights, widths]);
+	// Untouched rows and tiles share the screen, so what you see on opening
+	// is the same as before any of this was dragged.
 	const evenHeight = Math.max(
 		MIN_TILE_HEIGHT,
 		Math.floor(height / Math.max(1, rows.length)),
 	);
+	const evenWidth = Math.max(MIN_TILE_WIDTH, Math.floor(width / perRow));
 	const heightOf = (row: { start: number }) => heights[row.start] ?? evenHeight;
+	const widthOf = (index: number) => widths[index] ?? evenWidth;
 
-	// One row: the tiles across it, with a divider between each pair. The
-	// divider's reach is `MIN_TILE_WIDTH` — a tile can be made narrow, never
-	// unusable.
+	// One row: the tiles across it, each as wide as you have made it, with a
+	// draggable edge between them. The last one takes whatever is left, so a
+	// row never leaves the screen half empty; past the screen's width the
+	// board scrolls sideways.
 	const rowBody = (row: { start: number; items: (string | null)[] }) => (
-		<ResizablePanelGroup
-			direction="horizontal"
-			// Saved per row, so widths survive a reload.
-			autoSaveId={`side-by-side-row-${row.start}`}
-			className="min-h-0 flex-1"
-		>
+		<div className="flex min-h-0 min-w-full grow">
 			{row.items.map((id, inRow) => {
 				const index = row.start + inRow;
+				const isLast = inRow === row.items.length - 1;
 				return (
 					<Fragment key={`${id ?? "empty"}-${index}`}>
-						{inRow > 0 && (
-							<ResizableHandle
-								withHandle
-								aria-label={t({ message: "Resize sides" })}
-							/>
-						)}
-						<ResizablePanel
-							id={`tile-${index}`}
-							order={inRow}
-							// A row only ever holds tiles that fit at their smallest,
-							// so this is normally the one that applies. The cap is for
-							// the exact fit, where equal shares are already the
-							// smallest and the divider would have nowhere to go.
-							minSize={Math.min(
-								(MIN_TILE_WIDTH / width) * 100,
-								95 / row.items.length,
-							)}
-							className="min-w-0 bg-background"
+						<div
+							className={cn("flex min-h-0 bg-background", isLast && "grow")}
+							style={
+								isLast
+									? { minWidth: `${MIN_TILE_WIDTH}px` }
+									: { width: `${widthOf(index)}px`, flexShrink: 0 }
+							}
 						>
 							{tileAt(index)}
-						</ResizablePanel>
+						</div>
+						{!isLast && (
+							<StretchHandle
+								axis="sides"
+								size={widthOf(index)}
+								minSize={MIN_TILE_WIDTH}
+								onSize={(next) =>
+									setWidths((current) => ({ ...current, [index]: next }))
+								}
+							/>
+						)}
 					</Fragment>
 				);
 			})}
-		</ResizablePanelGroup>
+		</div>
 	);
 
 	return (
 		<div
 			ref={boxRef}
-			className="flex h-full min-h-0 w-full min-w-0 grow flex-col gap-px overflow-y-auto bg-border"
+			className="flex h-full min-h-0 w-full min-w-0 grow flex-col gap-px overflow-auto bg-border"
 		>
 			{tiles.length === 0 ? (
 				<div className="flex flex-1 flex-col items-center justify-center gap-3 text-muted-foreground text-sm">
@@ -292,10 +289,11 @@ function SideBySidePage() {
 								{rowBody(row)}
 							</div>
 							{!isLast && (
-								<RowHeightHandle
-									height={heightOf(row)}
-									minHeight={MIN_TILE_HEIGHT}
-									onHeight={(next) =>
+								<StretchHandle
+									axis="rows"
+									size={heightOf(row)}
+									minSize={MIN_TILE_HEIGHT}
+									onSize={(next) =>
 										setHeights((current) => ({
 											...current,
 											[row.start]: next,
