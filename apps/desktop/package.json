@@ -35,6 +35,7 @@
 		"build": "cross-env CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --publish never",
 		"prebuild:turn": "cross-env SUPERSET_WORKSPACE_NAME=turn bun run clean:dev && cross-env SUPERSET_WORKSPACE_NAME=turn bun run generate:icons && cross-env SUPERSET_WORKSPACE_NAME=turn bun run compile:app && bun run copy:native-modules && bun run validate:native-runtime",
 		"build:turn": "cross-env CSC_IDENTITY_AUTO_DISCOVERY=false SUPERSET_WORKSPACE_NAME=turn electron-builder --config electron-builder.turn.ts --publish never",
+		"release:turn": "cross-env TURN_RELEASE=1 SUPERSET_WORKSPACE_NAME=turn electron-builder --config electron-builder.turn.ts --publish never",
 		"prepackage": "bun run bundle:cli && bun run bundle:transcriber && bun run bundle:pdev && bun run copy:native-modules && bun run validate:native-runtime",
 		"package": "electron-builder --config electron-builder.ts",
 		"install:deps": "electron-builder install-app-deps",

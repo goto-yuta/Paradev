@@ -5,6 +5,10 @@
  * beside a stable Paradev. It never publishes: updates come from rebuilding
  * this checkout, not from upstream releases.
  *
+ * `release:turn` builds the same app for other people: signed with a Developer
+ * ID and notarized, so a Mac that is not this one will open it. `build:turn`
+ * stays unsigned and local — faster, and it needs no credentials.
+ *
  * The build must also carry SUPERSET_WORKSPACE_NAME=turn, which is what gives
  * the app its own home and its own single-instance lock; `build:turn` sets it.
  * electron.vite.config.ts loads the repo `.env` with `override: true`, so that
@@ -27,6 +31,9 @@ import { builderProductName } from "./scripts/builder-product-name";
 import { localizeMacDisplayName } from "./scripts/localize-display-name";
 import { normalizeLinuxFileModes } from "./scripts/normalize-linux-file-modes";
 
+/** Set by `release:turn`: a build meant to leave this machine. */
+const isRelease = process.env.TURN_RELEASE === "1";
+
 const productName = "Turn";
 const legacyProductName = `${legacyAppName} Turn`;
 const displayName = productName;
@@ -34,7 +41,9 @@ const macIconPath = join(pkg.resources, "build/icons/icon-turn.icns");
 
 const config: Configuration = {
 	...baseConfig,
-	appId: "com.superset.desktop.turn",
+	// Our own identifier, not Superset's: this app is handed to other people
+	// under our name, and the bundle id is part of that name.
+	appId: "ai.kintsuba.turn",
 	productName: builderProductName({ productName, legacyProductName }),
 	afterPack: async (context) => {
 		await localizeMacDisplayName(displayName, legacyProductName)(context);
@@ -53,7 +62,11 @@ const config: Configuration = {
 	mac: {
 		...baseConfig.mac,
 		...(existsSync(macIconPath) ? { icon: macIconPath } : {}),
-		notarize: false,
+		// Apple's check that the app is ours and unmodified. Without it macOS
+		// refuses to open a downloaded build; with it the download just works.
+		// Needs a Developer ID in the keychain and APPLE_* credentials, which
+		// a local build has no reason to ask for.
+		notarize: isRelease,
 		artifactName: `Turn-\${version}-\${arch}.\${ext}`,
 		extendInfo: {
 			...baseConfig.mac?.extendInfo,
