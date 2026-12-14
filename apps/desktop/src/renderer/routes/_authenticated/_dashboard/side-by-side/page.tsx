@@ -10,10 +10,13 @@ import {
 	useRef,
 	useState,
 } from "react";
+import { createPortal } from "react-dom";
 import { LuPlus } from "react-icons/lu";
 import { useHotkey } from "renderer/hotkeys";
 import { useBareContentCard } from "renderer/routes/_authenticated/_dashboard/components/ContentCard";
+import { useTitleBarMainSlot } from "renderer/routes/_authenticated/_dashboard/providers/TitleBarSlotsProvider";
 import { useAccessibleWorkspaces } from "renderer/routes/_authenticated/_dashboard/workspaces/hooks/useAccessibleWorkspaces";
+import { BoardSizeControls } from "./components/BoardSizeControls";
 import { SideBySideTile } from "./components/SideBySideTile";
 import { StretchHandle } from "./components/StretchHandle";
 import {
@@ -137,6 +140,7 @@ function SideBySidePage() {
 	const [focusedIndex, setFocusedIndex] = useState(0);
 	const boxRef = useRef<HTMLDivElement>(null);
 	const { boxWidth, perRow, rowHeight } = useScreenful(boxRef);
+	const titleBarSlot = useTitleBarMainSlot();
 	useBareContentCard();
 
 	const tiles = useMemo(() => {
@@ -248,14 +252,18 @@ function SideBySidePage() {
 		});
 	};
 
-	useHotkey("GROW_BOARD", () => stretchBoard(BOARD_STEP));
-	useHotkey("SHRINK_BOARD", () => stretchBoard(-BOARD_STEP));
 	// Back to the beginning: no row or tile carries a size, so the board is
 	// a screenful again and the tiles share the width.
-	useHotkey("FIT_BOARD", () => {
+	const fitBoard = () => {
 		setHeights({});
 		setWidths({});
-	});
+	};
+	const isStretched =
+		Object.keys(heights).length > 0 || Object.keys(widths).length > 0;
+
+	useHotkey("GROW_BOARD", () => stretchBoard(BOARD_STEP));
+	useHotkey("SHRINK_BOARD", () => stretchBoard(-BOARD_STEP));
+	useHotkey("FIT_BOARD", fitBoard);
 
 	// One row: the tiles across it, each with an edge you can drag. The ones
 	// you have not touched divide what is left between them; past the
@@ -294,46 +302,60 @@ function SideBySidePage() {
 	);
 
 	return (
-		<div
-			ref={boxRef}
-			className="flex h-full min-h-0 w-full min-w-0 grow flex-col gap-px overflow-auto bg-border"
-		>
-			{tiles.length === 0 ? (
-				<div className="flex flex-1 flex-col items-center justify-center gap-3 text-muted-foreground text-sm">
-					<Trans>No tiles. Add one to get started.</Trans>
-					<Button
-						type="button"
-						size="sm"
-						onClick={() => setTiles(withTileAdded(tiles))}
-					>
-						<LuPlus aria-hidden="true" />
-						<Trans>Add a tile</Trans>
-					</Button>
-				</div>
-			) : tiles.length === 1 ? (
-				<div className="min-h-0 flex-1">{tileAt(0)}</div>
-			) : (
-				rows.map((row) => {
-					const set = heights[row.start];
-					return (
-						<Fragment key={`row-${row.start}`}>
-							<div
-								className="flex shrink-0"
-								style={{ height: `${set ?? rowHeight}px` }}
-							>
-								{rowBody(row)}
-							</div>
-							<StretchHandle
-								axis="rows"
-								minSize={MIN_TILE_HEIGHT}
-								onSize={(next) =>
-									setHeights((current) => ({ ...current, [row.start]: next }))
-								}
-							/>
-						</Fragment>
-					);
-				})
-			)}
-		</div>
+		<>
+			{titleBarSlot !== null &&
+				titleBarSlot !== undefined &&
+				createPortal(
+					<BoardSizeControls
+						onGrow={() => stretchBoard(BOARD_STEP)}
+						onShrink={() => stretchBoard(-BOARD_STEP)}
+						onFit={fitBoard}
+						canFit={isStretched}
+						canSize={tiles.length > 1}
+					/>,
+					titleBarSlot,
+				)}
+			<div
+				ref={boxRef}
+				className="flex h-full min-h-0 w-full min-w-0 grow flex-col gap-px overflow-auto bg-border"
+			>
+				{tiles.length === 0 ? (
+					<div className="flex flex-1 flex-col items-center justify-center gap-3 text-muted-foreground text-sm">
+						<Trans>No tiles. Add one to get started.</Trans>
+						<Button
+							type="button"
+							size="sm"
+							onClick={() => setTiles(withTileAdded(tiles))}
+						>
+							<LuPlus aria-hidden="true" />
+							<Trans>Add a tile</Trans>
+						</Button>
+					</div>
+				) : tiles.length === 1 ? (
+					<div className="min-h-0 flex-1">{tileAt(0)}</div>
+				) : (
+					rows.map((row) => {
+						const set = heights[row.start];
+						return (
+							<Fragment key={`row-${row.start}`}>
+								<div
+									className="flex shrink-0"
+									style={{ height: `${set ?? rowHeight}px` }}
+								>
+									{rowBody(row)}
+								</div>
+								<StretchHandle
+									axis="rows"
+									minSize={MIN_TILE_HEIGHT}
+									onSize={(next) =>
+										setHeights((current) => ({ ...current, [row.start]: next }))
+									}
+								/>
+							</Fragment>
+						);
+					})
+				)}
+			</div>
+		</>
 	);
 }
