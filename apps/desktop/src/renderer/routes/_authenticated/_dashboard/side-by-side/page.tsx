@@ -47,28 +47,46 @@ export const Route = createFileRoute(
  * how far a divider can be dragged.
  */
 const MIN_TILE_WIDTH = 520;
-/** One row fills the screen; more rows scroll rather than squash. */
+/** A row never shrinks below this, however short the window is. */
 const MIN_TILE_HEIGHT = 340;
+/** The gap under a row plus the edge that sits in it. */
+const ROW_CHROME = 2;
 
 /**
- * How many tiles fit across. Measured rather than guessed: it decides where
- * a row ends and the next begins. Heights need no such number — an edge
- * measures what it sits against when you take hold of it.
+ * The window, as the board needs to know it: how many tiles fit across, and
+ * how tall one screenful is.
+ *
+ * The board reads like a page rather than a dashboard — a row you have not
+ * sized is a whole screenful tall, and the next row waits below the fold.
+ * So the height is measured for the same reason the width is: it is the
+ * size rows are born with, not a limit on them.
  */
-function useRowCapacity(ref: React.RefObject<HTMLDivElement | null>) {
-	const [width, setWidth] = useState<number | null>(null);
+function useScreenful(ref: React.RefObject<HTMLDivElement | null>) {
+	const [box, setBox] = useState<{ width: number; height: number } | null>(
+		null,
+	);
 	useLayoutEffect(() => {
-		const box = ref.current;
-		if (!box) return;
-		setWidth(box.clientWidth);
+		const node = ref.current;
+		if (!node) return;
+		setBox({ width: node.clientWidth, height: node.clientHeight });
 		const observer = new ResizeObserver(([entry]) => {
-			if (entry) setWidth(entry.contentRect.width);
+			if (entry)
+				setBox({
+					width: entry.contentRect.width,
+					height: entry.contentRect.height,
+				});
 		});
-		observer.observe(box);
+		observer.observe(node);
 		return () => observer.disconnect();
 	}, [ref]);
-	const measured = width ?? window.innerWidth;
-	return Math.max(1, Math.floor(measured / MIN_TILE_WIDTH));
+	const width = box?.width ?? window.innerWidth;
+	const height = box?.height ?? window.innerHeight;
+	return {
+		perRow: Math.max(1, Math.floor(width / MIN_TILE_WIDTH)),
+		// Less the gap and the edge, so a single row lands exactly on the
+		// window instead of handing you a scrollbar for two stray pixels.
+		rowHeight: Math.max(MIN_TILE_HEIGHT, Math.round(height) - ROW_CHROME),
+	};
 }
 
 /** Where the sizes you have set are kept between runs. */
@@ -87,7 +105,8 @@ function readSizes(key: string): Record<number, number> {
 				.map(([key, value]) => [Number(key), value as number]),
 		);
 	} catch {
-		// Unreadable or shut off: everything simply shares the screen again.
+		// Unreadable or shut off: every row is a screenful again, and the
+		// tiles across it share the width. Nothing is lost but your dragging.
 		return {};
 	}
 }
@@ -114,7 +133,7 @@ function SideBySidePage() {
 	// last touched is that tile; a split lands where you are looking.
 	const [focusedIndex, setFocusedIndex] = useState(0);
 	const boxRef = useRef<HTMLDivElement>(null);
-	const perRow = useRowCapacity(boxRef);
+	const { perRow, rowHeight } = useScreenful(boxRef);
 	useBareContentCard();
 
 	const tiles = useMemo(() => {
@@ -172,9 +191,9 @@ function SideBySidePage() {
 	);
 
 	const rows = useMemo(() => chunk(tiles, perRow), [tiles, perRow]);
-	// A row you have sized keeps that height in pixels, and the screen
-	// scrolls past it. Rows you have not touched share the screen, so the
-	// first thing you see still fills it.
+	// A row you have sized keeps that height in pixels. One you have not is a
+	// screenful tall, so the top of the board fills the window and the rest
+	// is reached by scrolling — never by squashing what is already there.
 	const [heights, setHeights] = useState(() => readSizes(HEIGHTS_KEY));
 	const [widths, setWidths] = useState(() => readSizes(WIDTHS_KEY));
 	useEffect(() => {
@@ -185,10 +204,6 @@ function SideBySidePage() {
 			// A browser with storage shut off still resizes; it just forgets.
 		}
 	}, [heights, widths]);
-	// A row or tile you have never dragged carries no size of its own: it
-	// shares the screen with the others, which is what fills the window on
-	// opening. The moment you drag one it holds that size, and the board
-	// grows past the window instead of squeezing its neighbours.
 
 	// One row: the tiles across it, each with an edge you can drag. The ones
 	// you have not touched divide what is left between them; past the
@@ -251,12 +266,8 @@ function SideBySidePage() {
 					return (
 						<Fragment key={`row-${row.start}`}>
 							<div
-								className={cn("flex", set ? "shrink-0" : "flex-1")}
-								style={
-									set
-										? { height: `${set}px` }
-										: { minHeight: `${MIN_TILE_HEIGHT}px` }
-								}
+								className="flex shrink-0"
+								style={{ height: `${set ?? rowHeight}px` }}
 							>
 								{rowBody(row)}
 							</div>
