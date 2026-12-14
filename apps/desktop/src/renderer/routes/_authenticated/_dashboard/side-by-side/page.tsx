@@ -51,43 +51,26 @@ const MIN_TILE_WIDTH = 520;
 const MIN_TILE_HEIGHT = 340;
 
 /**
- * How many tiles fit across. Measured rather than guessed, because the
- * dividers need a real number: a panel's smallest size is a percentage of
- * the row, so `MIN_TILE_WIDTH` can only be honoured once the row's width is
- * known. Falls back to the window until the first measurement lands.
+ * How many tiles fit across. Measured rather than guessed: it decides where
+ * a row ends and the next begins. Heights need no such number — an edge
+ * measures what it sits against when you take hold of it.
  */
 function useRowCapacity(ref: React.RefObject<HTMLDivElement | null>) {
-	const [size, setSize] = useState<{ width: number; height: number } | null>(
-		null,
-	);
+	const [width, setWidth] = useState<number | null>(null);
 	useLayoutEffect(() => {
 		const box = ref.current;
 		if (!box) return;
-		setSize({ width: box.clientWidth, height: box.clientHeight });
+		setWidth(box.clientWidth);
 		const observer = new ResizeObserver(([entry]) => {
-			if (entry) {
-				setSize({
-					width: entry.contentRect.width,
-					height: entry.contentRect.height,
-				});
-			}
+			if (entry) setWidth(entry.contentRect.width);
 		});
 		observer.observe(box);
 		return () => observer.disconnect();
 	}, [ref]);
-	const width = size?.width ?? window.innerWidth;
-	const height = size?.height ?? window.innerHeight;
-	return {
-		width,
-		height,
-		perRow: Math.max(1, Math.floor(width / MIN_TILE_WIDTH)),
-	};
+	const measured = width ?? window.innerWidth;
+	return Math.max(1, Math.floor(measured / MIN_TILE_WIDTH));
 }
 
-/**
- * The tiles cut into rows. A row carries where it starts, which is both its
- * identity and how a tile in it finds its place in the whole list.
- */
 /** Where the sizes you have set are kept between runs. */
 const HEIGHTS_KEY = "side-by-side-row-heights";
 const WIDTHS_KEY = "side-by-side-tile-widths";
@@ -131,7 +114,7 @@ function SideBySidePage() {
 	// last touched is that tile; a split lands where you are looking.
 	const [focusedIndex, setFocusedIndex] = useState(0);
 	const boxRef = useRef<HTMLDivElement>(null);
-	const { width, height, perRow } = useRowCapacity(boxRef);
+	const perRow = useRowCapacity(boxRef);
 	useBareContentCard();
 
 	const tiles = useMemo(() => {
@@ -202,47 +185,41 @@ function SideBySidePage() {
 			// A browser with storage shut off still resizes; it just forgets.
 		}
 	}, [heights, widths]);
-	// Untouched rows and tiles share the screen, so what you see on opening
-	// is the same as before any of this was dragged.
-	const evenHeight = Math.max(
-		MIN_TILE_HEIGHT,
-		Math.floor(height / Math.max(1, rows.length)),
-	);
-	const evenWidth = Math.max(MIN_TILE_WIDTH, Math.floor(width / perRow));
-	const heightOf = (row: { start: number }) => heights[row.start] ?? evenHeight;
-	const widthOf = (index: number) => widths[index] ?? evenWidth;
+	// A row or tile you have never dragged carries no size of its own: it
+	// shares the screen with the others, which is what fills the window on
+	// opening. The moment you drag one it holds that size, and the board
+	// grows past the window instead of squeezing its neighbours.
 
-	// One row: the tiles across it, each as wide as you have made it, with a
-	// draggable edge between them. The last one takes whatever is left, so a
-	// row never leaves the screen half empty; past the screen's width the
-	// board scrolls sideways.
+	// One row: the tiles across it, each with an edge you can drag. The ones
+	// you have not touched divide what is left between them; past the
+	// window's width the board scrolls sideways.
 	const rowBody = (row: { start: number; items: (string | null)[] }) => (
 		<div className="flex min-h-0 min-w-full grow">
 			{row.items.map((id, inRow) => {
 				const index = row.start + inRow;
-				const isLast = inRow === row.items.length - 1;
+				const set = widths[index];
 				return (
 					<Fragment key={`${id ?? "empty"}-${index}`}>
 						<div
-							className={cn("flex min-h-0 bg-background", isLast && "grow")}
+							className={cn(
+								"flex min-h-0 bg-background",
+								set ? "shrink-0" : "flex-1",
+							)}
 							style={
-								isLast
-									? { minWidth: `${MIN_TILE_WIDTH}px` }
-									: { width: `${widthOf(index)}px`, flexShrink: 0 }
+								set
+									? { width: `${set}px` }
+									: { minWidth: `${MIN_TILE_WIDTH}px` }
 							}
 						>
 							{tileAt(index)}
 						</div>
-						{!isLast && (
-							<StretchHandle
-								axis="sides"
-								size={widthOf(index)}
-								minSize={MIN_TILE_WIDTH}
-								onSize={(next) =>
-									setWidths((current) => ({ ...current, [index]: next }))
-								}
-							/>
-						)}
+						<StretchHandle
+							axis="sides"
+							minSize={MIN_TILE_WIDTH}
+							onSize={(next) =>
+								setWidths((current) => ({ ...current, [index]: next }))
+							}
+						/>
 					</Fragment>
 				);
 			})}
@@ -268,39 +245,28 @@ function SideBySidePage() {
 				</div>
 			) : tiles.length === 1 ? (
 				<div className="min-h-0 flex-1">{tileAt(0)}</div>
-			) : rows.length === 1 ? (
-				<div className="flex min-h-0 flex-1">{rowBody(rows[0])}</div>
 			) : (
-				rows.map((row, at) => {
-					// The last row takes whatever is left, so a screen with room
-					// to spare is never half empty. Above it, each row holds the
-					// height you gave it and the screen scrolls to reach the rest.
-					const isLast = at === rows.length - 1;
+				rows.map((row) => {
+					const set = heights[row.start];
 					return (
 						<Fragment key={`row-${row.start}`}>
 							<div
-								className={cn("flex", isLast ? "grow" : "shrink-0")}
+								className={cn("flex", set ? "shrink-0" : "flex-1")}
 								style={
-									isLast
-										? { minHeight: `${MIN_TILE_HEIGHT}px` }
-										: { height: `${heightOf(row)}px` }
+									set
+										? { height: `${set}px` }
+										: { minHeight: `${MIN_TILE_HEIGHT}px` }
 								}
 							>
 								{rowBody(row)}
 							</div>
-							{!isLast && (
-								<StretchHandle
-									axis="rows"
-									size={heightOf(row)}
-									minSize={MIN_TILE_HEIGHT}
-									onSize={(next) =>
-										setHeights((current) => ({
-											...current,
-											[row.start]: next,
-										}))
-									}
-								/>
-							)}
+							<StretchHandle
+								axis="rows"
+								minSize={MIN_TILE_HEIGHT}
+								onSize={(next) =>
+									setHeights((current) => ({ ...current, [row.start]: next }))
+								}
+							/>
 						</Fragment>
 					);
 				})

@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import { cn } from "@superset/ui/utils";
-import { type PointerEvent, useRef, useState } from "react";
+import { type PointerEvent, useLayoutEffect, useRef, useState } from "react";
 
 /** One press of an arrow key. Small enough to aim, large enough to feel. */
 const STEP = 16;
@@ -11,31 +11,47 @@ const STEP = 16;
  * Deliberately not a panel-group divider. Those share a fixed space between
  * the panels, so growing one always costs another — right when everything
  * has to stay on screen, wrong when you are working inside one of them.
- * Here the tile simply becomes larger and the screen scrolls to reach the
+ * Here the thing simply becomes larger and the screen scrolls to reach the
  * rest.
+ *
+ * It measures what it sits against rather than being told a size, because
+ * until you drag one of these the tiles and rows carry no size of their own:
+ * they share the screen. The first drag has to start from whatever that
+ * sharing worked out to, or the edge would jump before it moved.
  */
 export function StretchHandle({
 	axis,
-	size,
 	minSize,
 	onSize,
 }: {
-	/** "rows" sits between rows and is dragged down; "sides" between tiles. */
+	/** "rows" sits under a row and is dragged down; "sides" beside a tile. */
 	axis: "rows" | "sides";
-	size: number;
 	minSize: number;
 	onSize: (next: number) => void;
 }) {
 	const { t } = useLingui();
+	const edge = useRef<HTMLHRElement>(null);
 	const from = useRef<{ at: number; size: number } | null>(null);
 	const [dragging, setDragging] = useState(false);
+	// Only for the screen reader's sake; the drag itself always measures.
+	const [shown, setShown] = useState(minSize);
 	const down = axis === "rows";
+
+	const measure = () => {
+		const before = edge.current?.previousElementSibling;
+		if (!before) return minSize;
+		const box = before.getBoundingClientRect();
+		return Math.round(down ? box.height : box.width);
+	};
+	// biome-ignore lint/correctness/useExhaustiveDependencies: once, on mount.
+	useLayoutEffect(() => setShown(measure()), []);
+
 	const along = (event: PointerEvent<HTMLElement>) =>
 		down ? event.clientY : event.clientX;
 
 	const begin = (event: PointerEvent<HTMLElement>) => {
 		event.preventDefault();
-		from.current = { at: along(event), size };
+		from.current = { at: along(event), size: measure() };
 		setDragging(true);
 		event.currentTarget.setPointerCapture(event.pointerId);
 	};
@@ -43,7 +59,9 @@ export function StretchHandle({
 	const move = (event: PointerEvent<HTMLElement>) => {
 		const start = from.current;
 		if (!start) return;
-		onSize(Math.max(minSize, start.size + (along(event) - start.at)));
+		const next = Math.max(minSize, start.size + (along(event) - start.at));
+		setShown(next);
+		onSize(next);
 	};
 
 	const end = (event: PointerEvent<HTMLElement>) => {
@@ -53,6 +71,11 @@ export function StretchHandle({
 		event.currentTarget.releasePointerCapture(event.pointerId);
 	};
 
+	const nudge = (by: number) => {
+		const next = Math.max(minSize, measure() + by);
+		setShown(next);
+		onSize(next);
+	};
 	const keys = down ? ["ArrowUp", "ArrowDown"] : ["ArrowLeft", "ArrowRight"];
 
 	return (
@@ -60,11 +83,12 @@ export function StretchHandle({
 		// one has to say where it stands (`aria-valuenow`) and answer the arrow
 		// keys — otherwise the keyboard can reach it and do nothing.
 		<hr
+			ref={edge}
 			aria-orientation={down ? "horizontal" : "vertical"}
 			aria-label={
 				down ? t({ message: "Resize rows" }) : t({ message: "Resize sides" })
 			}
-			aria-valuenow={Math.round(size)}
+			aria-valuenow={shown}
 			aria-valuemin={minSize}
 			tabIndex={0}
 			className={cn(
@@ -88,11 +112,11 @@ export function StretchHandle({
 			onKeyDown={(event) => {
 				if (event.key === keys[0]) {
 					event.preventDefault();
-					onSize(Math.max(minSize, size - STEP));
+					nudge(-STEP);
 				}
 				if (event.key === keys[1]) {
 					event.preventDefault();
-					onSize(size + STEP);
+					nudge(STEP);
 				}
 			}}
 		/>
