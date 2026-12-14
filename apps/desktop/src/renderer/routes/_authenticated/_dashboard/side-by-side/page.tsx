@@ -5,12 +5,21 @@ import {
 	ResizablePanel,
 	ResizablePanelGroup,
 } from "@superset/ui/resizable";
+import { cn } from "@superset/ui/utils";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { Fragment, useLayoutEffect, useMemo, useRef, useState } from "react";
+import {
+	Fragment,
+	useEffect,
+	useLayoutEffect,
+	useMemo,
+	useRef,
+	useState,
+} from "react";
 import { LuPlus } from "react-icons/lu";
 import { useHotkey } from "renderer/hotkeys";
 import { useBareContentCard } from "renderer/routes/_authenticated/_dashboard/components/ContentCard";
 import { useAccessibleWorkspaces } from "renderer/routes/_authenticated/_dashboard/workspaces/hooks/useAccessibleWorkspaces";
+import { RowHeightHandle } from "./components/RowHeightHandle";
 import { SideBySideTile } from "./components/SideBySideTile";
 import {
 	MAX_TILES,
@@ -77,8 +86,6 @@ function useRowCapacity(ref: React.RefObject<HTMLDivElement | null>) {
 		width,
 		height,
 		perRow: Math.max(1, Math.floor(width / MIN_TILE_WIDTH)),
-		/** How many rows can stand at their smallest without scrolling. */
-		rowsAcross: Math.max(1, Math.floor(height / MIN_TILE_HEIGHT)),
 	};
 }
 
@@ -86,6 +93,26 @@ function useRowCapacity(ref: React.RefObject<HTMLDivElement | null>) {
  * The tiles cut into rows. A row carries where it starts, which is both its
  * identity and how a tile in it finds its place in the whole list.
  */
+/** Where the row heights you have set are kept between runs. */
+const HEIGHTS_KEY = "side-by-side-row-heights";
+
+function readHeights(): Record<number, number> {
+	try {
+		const saved = localStorage.getItem(HEIGHTS_KEY);
+		if (!saved) return {};
+		const parsed: unknown = JSON.parse(saved);
+		if (typeof parsed !== "object" || parsed === null) return {};
+		return Object.fromEntries(
+			Object.entries(parsed as Record<string, unknown>)
+				.filter(([, value]) => typeof value === "number" && value > 0)
+				.map(([key, value]) => [Number(key), value as number]),
+		);
+	} catch {
+		// Unreadable or shut off: the rows simply share the screen again.
+		return {};
+	}
+}
+
 function chunk<T>(items: readonly T[], size: number) {
 	const rows: { start: number; items: T[] }[] = [];
 	for (let at = 0; at < items.length; at += size) {
@@ -109,7 +136,7 @@ function SideBySidePage() {
 	// last touched is that tile; a split lands where you are looking.
 	const [focusedIndex, setFocusedIndex] = useState(0);
 	const boxRef = useRef<HTMLDivElement>(null);
-	const { width, height, perRow, rowsAcross } = useRowCapacity(boxRef);
+	const { width, height, perRow } = useRowCapacity(boxRef);
 	useBareContentCard();
 
 	const tiles = useMemo(() => {
@@ -167,6 +194,22 @@ function SideBySidePage() {
 	);
 
 	const rows = useMemo(() => chunk(tiles, perRow), [tiles, perRow]);
+	// A row you have sized keeps that height in pixels, and the screen
+	// scrolls past it. Rows you have not touched share the screen, so the
+	// first thing you see still fills it.
+	const [heights, setHeights] = useState<Record<number, number>>(readHeights);
+	useEffect(() => {
+		try {
+			localStorage.setItem(HEIGHTS_KEY, JSON.stringify(heights));
+		} catch {
+			// A browser with storage shut off still resizes; it just forgets.
+		}
+	}, [heights]);
+	const evenHeight = Math.max(
+		MIN_TILE_HEIGHT,
+		Math.floor(height / Math.max(1, rows.length)),
+	);
+	const heightOf = (row: { start: number }) => heights[row.start] ?? evenHeight;
 
 	// One row: the tiles across it, with a divider between each pair. The
 	// divider's reach is `MIN_TILE_WIDTH` — a tile can be made narrow, never
@@ -230,51 +273,39 @@ function SideBySidePage() {
 				<div className="min-h-0 flex-1">{tileAt(0)}</div>
 			) : rows.length === 1 ? (
 				<div className="flex min-h-0 flex-1">{rowBody(rows[0])}</div>
-			) : rows.length <= rowsAcross ? (
-				// The rows all fit, so their heights are yours to set as well:
-				// a group of panels down the screen, the same way each row
-				// shares its width across.
-				<ResizablePanelGroup
-					direction="vertical"
-					autoSaveId="side-by-side-rows"
-					className="min-h-0 flex-1"
-				>
-					{rows.map((row, at) => (
+			) : (
+				rows.map((row, at) => {
+					// The last row takes whatever is left, so a screen with room
+					// to spare is never half empty. Above it, each row holds the
+					// height you gave it and the screen scrolls to reach the rest.
+					const isLast = at === rows.length - 1;
+					return (
 						<Fragment key={`row-${row.start}`}>
-							{at > 0 && (
-								<ResizableHandle
-									withHandle
-									aria-label={t({ message: "Resize rows" })}
-								/>
-							)}
-							<ResizablePanel
-								id={`row-${row.start}`}
-								order={at}
-								minSize={Math.min(
-									(MIN_TILE_HEIGHT / height) * 100,
-									95 / rows.length,
-								)}
-								className="flex min-h-0"
+							<div
+								className={cn("flex", isLast ? "grow" : "shrink-0")}
+								style={
+									isLast
+										? { minHeight: `${MIN_TILE_HEIGHT}px` }
+										: { height: `${heightOf(row)}px` }
+								}
 							>
 								{rowBody(row)}
-							</ResizablePanel>
+							</div>
+							{!isLast && (
+								<RowHeightHandle
+									height={heightOf(row)}
+									minHeight={MIN_TILE_HEIGHT}
+									onHeight={(next) =>
+										setHeights((current) => ({
+											...current,
+											[row.start]: next,
+										}))
+									}
+								/>
+							)}
 						</Fragment>
-					))}
-				</ResizablePanelGroup>
-			) : (
-				// More rows than the screen can hold at their smallest. Dragging
-				// a height here would only take it from a row that has none to
-				// spare, so the rows share what there is and the screen scrolls
-				// instead. Widths still move.
-				rows.map((row) => (
-					<div
-						key={`row-${row.start}`}
-						className="flex min-h-0 grow"
-						style={{ minHeight: `${MIN_TILE_HEIGHT}px` }}
-					>
-						{rowBody(row)}
-					</div>
-				))
+					);
+				})
 			)}
 		</div>
 	);
