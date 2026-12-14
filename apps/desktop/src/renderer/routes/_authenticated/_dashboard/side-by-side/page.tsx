@@ -10,11 +10,9 @@ import {
 	useRef,
 	useState,
 } from "react";
-import { createPortal } from "react-dom";
 import { LuPlus } from "react-icons/lu";
 import { useHotkey } from "renderer/hotkeys";
 import { useBareContentCard } from "renderer/routes/_authenticated/_dashboard/components/ContentCard";
-import { useTitleBarMainSlot } from "renderer/routes/_authenticated/_dashboard/providers/TitleBarSlotsProvider";
 import { useAccessibleWorkspaces } from "renderer/routes/_authenticated/_dashboard/workspaces/hooks/useAccessibleWorkspaces";
 import { BoardSizeControls } from "./components/BoardSizeControls";
 import { SideBySideTile } from "./components/SideBySideTile";
@@ -140,7 +138,6 @@ function SideBySidePage() {
 	const [focusedIndex, setFocusedIndex] = useState(0);
 	const boxRef = useRef<HTMLDivElement>(null);
 	const { boxWidth, perRow, rowHeight } = useScreenful(boxRef);
-	const titleBarSlot = useTitleBarMainSlot();
 	useBareContentCard();
 
 	const tiles = useMemo(() => {
@@ -302,22 +299,12 @@ function SideBySidePage() {
 	);
 
 	return (
-		<>
-			{titleBarSlot !== null &&
-				titleBarSlot !== undefined &&
-				createPortal(
-					<BoardSizeControls
-						onGrow={() => stretchBoard(BOARD_STEP)}
-						onShrink={() => stretchBoard(-BOARD_STEP)}
-						onFit={fitBoard}
-						canFit={isStretched}
-						canSize={tiles.length > 1}
-					/>,
-					titleBarSlot,
-				)}
+		// The strip sits outside what scrolls, so it stays put while the board
+		// is sent up and down past it.
+		<div className="flex h-full min-h-0 w-full min-w-0 grow flex-col">
 			<div
 				ref={boxRef}
-				className="flex h-full min-h-0 w-full min-w-0 grow flex-col gap-px overflow-auto bg-border"
+				className="flex min-h-0 w-full min-w-0 grow flex-col gap-px overflow-auto bg-border"
 			>
 				{tiles.length === 0 ? (
 					<div className="flex flex-1 flex-col items-center justify-center gap-3 text-muted-foreground text-sm">
@@ -356,6 +343,13 @@ function SideBySidePage() {
 					})
 				)}
 			</div>
-		</>
+			<BoardSizeControls
+				onGrow={() => stretchBoard(BOARD_STEP)}
+				onShrink={() => stretchBoard(-BOARD_STEP)}
+				onFit={fitBoard}
+				canFit={isStretched}
+				canSize={tiles.length > 1}
+			/>
+		</div>
 	);
 }

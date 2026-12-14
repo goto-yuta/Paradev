@@ -1,18 +1,21 @@
 import { useLingui } from "@lingui/react/macro";
 import { Button } from "@superset/ui/button";
-import { cn } from "@superset/ui/utils";
 import { LuMinus, LuPlus, LuScan } from "react-icons/lu";
 import { HotkeyTooltip } from "renderer/hotkeys";
 
 /**
- * How big the board is, as three buttons.
+ * How big the board is, as three buttons: one thin strip along the bottom
+ * of the board, which is the board's own and nothing else's.
  *
- * They ride in the window's title bar, which on this screen is otherwise
- * empty — every tile draws its own tab bar inside itself, so nothing claims
- * the window's. That is the only place on this screen where a control costs
- * nothing: a strip of its own would take a row from every repository at
- * once, and a thing floating over a corner would sit on top of whichever
- * terminal happens to be there.
+ * The window's title bar would have cost no room at all, and that is where
+ * these first went. It is not the board's to use: every tile draws a
+ * right-pane area, and each one measures its own pane into the one shared
+ * `sideWidth`, so the slot a board control would sit in can be squeezed to
+ * nothing by whichever tile measured last. Floating over a corner was the
+ * other way, and that sits on top of whichever terminal is under it.
+ *
+ * So: a strip, once for the whole board rather than once per repository,
+ * and only while there is more than one tile to size.
  *
  * The keys do the same work (`GROW_BOARD`, `SHRINK_BOARD`, `FIT_BOARD`) and
  * the tooltips say which, so the buttons teach them rather than replace
@@ -32,57 +35,51 @@ export function BoardSizeControls({
 	canFit: boolean;
 	/**
 	 * False for a board of one tile, which simply fills the window: there is
-	 * no size to set. The slot is still filled, because what fills it is what
-	 * the window is dragged by.
+	 * no size to set, so the strip is not there to be explained away.
 	 */
 	canSize: boolean;
 }) {
 	const { t } = useLingui();
+	if (!canSize) return null;
 	return (
-		<div className="flex h-full min-w-0 flex-1 items-center">
-			{/* The window is dragged by this row, so the buttons take only its end. */}
-			<div className="drag h-full min-w-0 flex-1" />
-			<div
-				className={cn(
-					"flex shrink-0 items-center gap-0.5 pr-1",
-					!canSize && "hidden",
-				)}
-			>
-				<HotkeyTooltip id="SHRINK_BOARD">
-					<Button
-						type="button"
-						size="icon-sm"
-						variant="ghost"
-						aria-label={t({ message: "Shrink the board" })}
-						onClick={onShrink}
-					>
-						<LuMinus aria-hidden="true" />
-					</Button>
-				</HotkeyTooltip>
-				<HotkeyTooltip id="GROW_BOARD">
-					<Button
-						type="button"
-						size="icon-sm"
-						variant="ghost"
-						aria-label={t({ message: "Grow the board" })}
-						onClick={onGrow}
-					>
-						<LuPlus aria-hidden="true" />
-					</Button>
-				</HotkeyTooltip>
-				<HotkeyTooltip id="FIT_BOARD">
-					<Button
-						type="button"
-						size="icon-sm"
-						variant="ghost"
-						disabled={!canFit}
-						aria-label={t({ message: "Fit the board to the window" })}
-						onClick={onFit}
-					>
-						<LuScan aria-hidden="true" />
-					</Button>
-				</HotkeyTooltip>
-			</div>
+		<div className="flex h-7 shrink-0 items-center justify-end gap-0.5 border-border border-t bg-shell-frame px-1">
+			<span className="mr-1 truncate text-muted-foreground text-xs">
+				{t({ message: "Board size" })}
+			</span>
+			<HotkeyTooltip id="SHRINK_BOARD" side="top">
+				<Button
+					type="button"
+					size="icon-sm"
+					variant="ghost"
+					aria-label={t({ message: "Shrink the board" })}
+					onClick={onShrink}
+				>
+					<LuMinus aria-hidden="true" />
+				</Button>
+			</HotkeyTooltip>
+			<HotkeyTooltip id="GROW_BOARD" side="top">
+				<Button
+					type="button"
+					size="icon-sm"
+					variant="ghost"
+					aria-label={t({ message: "Grow the board" })}
+					onClick={onGrow}
+				>
+					<LuPlus aria-hidden="true" />
+				</Button>
+			</HotkeyTooltip>
+			<HotkeyTooltip id="FIT_BOARD" side="top">
+				<Button
+					type="button"
+					size="icon-sm"
+					variant="ghost"
+					disabled={!canFit}
+					aria-label={t({ message: "Fit the board to the window" })}
+					onClick={onFit}
+				>
+					<LuScan aria-hidden="true" />
+				</Button>
+			</HotkeyTooltip>
 		</div>
 	);
 }
