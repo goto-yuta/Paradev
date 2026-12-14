@@ -18040,6 +18040,9 @@ msgstr "Si azzera ora"
 msgid "Resizable"
 msgstr "Resizable"
 
+msgid "Resize rows"
+msgstr "Cambia l'altezza"
+
 msgid "Resize sides"
 msgstr "Cambia la larghezza"
 

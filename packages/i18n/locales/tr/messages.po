@@ -18040,6 +18040,9 @@ msgstr "Şimdi sıfırlanıyor"
 msgid "Resizable"
 msgstr "Yeniden boyutlandırılabilir"
 
+msgid "Resize rows"
+msgstr "Yüksekliği değiştir"
+
 msgid "Resize sides"
 msgstr "Genişliği değiştir"
 

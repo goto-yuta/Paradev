@@ -18040,6 +18040,9 @@ msgstr "即將重置"
 msgid "Resizable"
 msgstr "可調整大小"
 
+msgid "Resize rows"
+msgstr "改變高度"
+
 msgid "Resize sides"
 msgstr "改變寬度"
 

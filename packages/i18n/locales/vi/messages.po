@@ -18040,6 +18040,9 @@ msgstr "Đặt lại ngay bây giờ"
 msgid "Resizable"
 msgstr "Resizable"
 
+msgid "Resize rows"
+msgstr "Đổi chiều cao"
+
 msgid "Resize sides"
 msgstr "Đổi chiều rộng"
 

@@ -18040,6 +18040,9 @@ msgstr "Zera agora"
 msgid "Resizable"
 msgstr "Resizable"
 
+msgid "Resize rows"
+msgstr "Mudar a altura"
+
 msgid "Resize sides"
 msgstr "Mudar a largura"
 

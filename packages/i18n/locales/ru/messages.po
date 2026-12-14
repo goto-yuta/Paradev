@@ -18040,6 +18040,9 @@ msgstr "Сброс сейчас"
 msgid "Resizable"
 msgstr "Изменяемый размер"
 
+msgid "Resize rows"
+msgstr "Изменить высоту"
+
 msgid "Resize sides"
 msgstr "Изменить ширину"
 

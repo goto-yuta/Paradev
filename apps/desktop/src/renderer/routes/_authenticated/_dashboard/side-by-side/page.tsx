@@ -53,21 +53,32 @@ const MIN_TILE_HEIGHT = 340;
  * known. Falls back to the window until the first measurement lands.
  */
 function useRowCapacity(ref: React.RefObject<HTMLDivElement | null>) {
-	const [width, setWidth] = useState<number | null>(null);
+	const [size, setSize] = useState<{ width: number; height: number } | null>(
+		null,
+	);
 	useLayoutEffect(() => {
 		const box = ref.current;
 		if (!box) return;
-		setWidth(box.clientWidth);
+		setSize({ width: box.clientWidth, height: box.clientHeight });
 		const observer = new ResizeObserver(([entry]) => {
-			if (entry) setWidth(entry.contentRect.width);
+			if (entry) {
+				setSize({
+					width: entry.contentRect.width,
+					height: entry.contentRect.height,
+				});
+			}
 		});
 		observer.observe(box);
 		return () => observer.disconnect();
 	}, [ref]);
-	const measured = width ?? window.innerWidth;
+	const width = size?.width ?? window.innerWidth;
+	const height = size?.height ?? window.innerHeight;
 	return {
-		width: measured,
-		perRow: Math.max(1, Math.floor(measured / MIN_TILE_WIDTH)),
+		width,
+		height,
+		perRow: Math.max(1, Math.floor(width / MIN_TILE_WIDTH)),
+		/** How many rows can stand at their smallest without scrolling. */
+		rowsAcross: Math.max(1, Math.floor(height / MIN_TILE_HEIGHT)),
 	};
 }
 
@@ -98,7 +109,7 @@ function SideBySidePage() {
 	// last touched is that tile; a split lands where you are looking.
 	const [focusedIndex, setFocusedIndex] = useState(0);
 	const boxRef = useRef<HTMLDivElement>(null);
-	const { width, perRow } = useRowCapacity(boxRef);
+	const { width, height, perRow, rowsAcross } = useRowCapacity(boxRef);
 	useBareContentCard();
 
 	const tiles = useMemo(() => {
@@ -157,6 +168,47 @@ function SideBySidePage() {
 
 	const rows = useMemo(() => chunk(tiles, perRow), [tiles, perRow]);
 
+	// One row: the tiles across it, with a divider between each pair. The
+	// divider's reach is `MIN_TILE_WIDTH` — a tile can be made narrow, never
+	// unusable.
+	const rowBody = (row: { start: number; items: (string | null)[] }) => (
+		<ResizablePanelGroup
+			direction="horizontal"
+			// Saved per row, so widths survive a reload.
+			autoSaveId={`side-by-side-row-${row.start}`}
+			className="min-h-0 flex-1"
+		>
+			{row.items.map((id, inRow) => {
+				const index = row.start + inRow;
+				return (
+					<Fragment key={`${id ?? "empty"}-${index}`}>
+						{inRow > 0 && (
+							<ResizableHandle
+								withHandle
+								aria-label={t({ message: "Resize sides" })}
+							/>
+						)}
+						<ResizablePanel
+							id={`tile-${index}`}
+							order={inRow}
+							// A row only ever holds tiles that fit at their smallest,
+							// so this is normally the one that applies. The cap is for
+							// the exact fit, where equal shares are already the
+							// smallest and the divider would have nowhere to go.
+							minSize={Math.min(
+								(MIN_TILE_WIDTH / width) * 100,
+								95 / row.items.length,
+							)}
+							className="min-w-0 bg-background"
+						>
+							{tileAt(index)}
+						</ResizablePanel>
+					</Fragment>
+				);
+			})}
+		</ResizablePanelGroup>
+	);
+
 	return (
 		<div
 			ref={boxRef}
@@ -176,56 +228,51 @@ function SideBySidePage() {
 				</div>
 			) : tiles.length === 1 ? (
 				<div className="min-h-0 flex-1">{tileAt(0)}</div>
+			) : rows.length === 1 ? (
+				<div className="flex min-h-0 flex-1">{rowBody(rows[0])}</div>
+			) : rows.length <= rowsAcross ? (
+				// The rows all fit, so their heights are yours to set as well:
+				// a group of panels down the screen, the same way each row
+				// shares its width across.
+				<ResizablePanelGroup
+					direction="vertical"
+					autoSaveId="side-by-side-rows"
+					className="min-h-0 flex-1"
+				>
+					{rows.map((row, at) => (
+						<Fragment key={`row-${row.start}`}>
+							{at > 0 && (
+								<ResizableHandle
+									withHandle
+									aria-label={t({ message: "Resize rows" })}
+								/>
+							)}
+							<ResizablePanel
+								id={`row-${row.start}`}
+								order={at}
+								minSize={Math.min(
+									(MIN_TILE_HEIGHT / height) * 100,
+									95 / rows.length,
+								)}
+								className="flex min-h-0"
+							>
+								{rowBody(row)}
+							</ResizablePanel>
+						</Fragment>
+					))}
+				</ResizablePanelGroup>
 			) : (
-				// Every row is a group of panels, so the width of a tile is
-				// yours to set. The divider's reach is `MIN_TILE_WIDTH`: a tile
-				// can be made narrow, never unusable. Rows still stack and
-				// scroll — the screen decides how many fit across, you decide
-				// how the width is shared between them.
+				// More rows than the screen can hold at their smallest. Dragging
+				// a height here would only take it from a row that has none to
+				// spare, so the rows share what there is and the screen scrolls
+				// instead. Widths still move.
 				rows.map((row) => (
 					<div
-						// Rows are identified by where they start, like tiles are
-						// by where they sit.
 						key={`row-${row.start}`}
 						className="flex min-h-0 grow"
 						style={{ minHeight: `${MIN_TILE_HEIGHT}px` }}
 					>
-						<ResizablePanelGroup
-							direction="horizontal"
-							// Saved per row, so widths survive a reload.
-							autoSaveId={`side-by-side-row-${row.start}`}
-							className="min-h-0 flex-1"
-						>
-							{row.items.map((id, inRow) => {
-								const index = row.start + inRow;
-								return (
-									<Fragment key={`${id ?? "empty"}-${index}`}>
-										{inRow > 0 && (
-											<ResizableHandle
-												withHandle
-												aria-label={t({ message: "Resize sides" })}
-											/>
-										)}
-										<ResizablePanel
-											id={`tile-${index}`}
-											order={inRow}
-											// A row only ever holds tiles that fit at their
-											// smallest, so this is normally the one that
-											// applies. The cap is for the exact fit, where
-											// equal shares are already the smallest and the
-											// divider would have nowhere to go.
-											minSize={Math.min(
-												(MIN_TILE_WIDTH / width) * 100,
-												95 / row.items.length,
-											)}
-											className="min-w-0 bg-background"
-										>
-											{tileAt(index)}
-										</ResizablePanel>
-									</Fragment>
-								);
-							})}
-						</ResizablePanelGroup>
+						{rowBody(row)}
 					</div>
 				))
 			)}

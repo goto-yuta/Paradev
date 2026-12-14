@@ -18040,6 +18040,9 @@ msgstr "今すぐリセット"
 msgid "Resizable"
 msgstr "Resizable"
 
+msgid "Resize rows"
+msgstr "高さを変える"
+
 msgid "Resize sides"
 msgstr "幅を変える"
 

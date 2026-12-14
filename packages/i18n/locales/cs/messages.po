@@ -18040,6 +18040,9 @@ msgstr "Resetuje se teď"
 msgid "Resizable"
 msgstr "Resizable"
 
+msgid "Resize rows"
+msgstr "Změnit výšku"
+
 msgid "Resize sides"
 msgstr "Změnit šířku"
 

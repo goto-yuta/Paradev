@@ -18040,6 +18040,9 @@ msgstr "Wird jetzt zurückgesetzt"
 msgid "Resizable"
 msgstr "Resizable"
 
+msgid "Resize rows"
+msgstr "Höhe ändern"
+
 msgid "Resize sides"
 msgstr "Breite ändern"
 

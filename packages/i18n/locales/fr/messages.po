@@ -18040,6 +18040,9 @@ msgstr "Réinitialisation maintenant"
 msgid "Resizable"
 msgstr "Redimensionnable"
 
+msgid "Resize rows"
+msgstr "Changer la hauteur"
+
 msgid "Resize sides"
 msgstr "Changer la largeur"
 

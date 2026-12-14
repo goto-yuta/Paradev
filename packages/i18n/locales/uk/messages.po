@@ -18034,6 +18034,9 @@ msgstr "Скидання зараз"
 msgid "Resizable"
 msgstr "Змінний розмір"
 
+msgid "Resize rows"
+msgstr "Змінити висоту"
+
 msgid "Resize sides"
 msgstr "Змінити ширину"
 
