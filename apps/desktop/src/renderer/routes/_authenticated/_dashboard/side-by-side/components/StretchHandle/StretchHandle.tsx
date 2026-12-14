@@ -74,7 +74,10 @@ export function StretchHandle({
 				"after:absolute after:content-['']",
 				down
 					? "h-px cursor-row-resize after:-top-1.5 after:inset-x-0 after:h-3.5"
-					: "my-0 w-px cursor-col-resize after:-left-1.5 after:inset-y-0 after:w-3.5",
+					: // `hr` is reset to `height: 0`, which for a line down the side
+						// leaves nothing to see and nothing to grab. It has to be told
+						// to take the row's height.
+						"h-auto w-px cursor-col-resize self-stretch after:-left-1.5 after:inset-y-0 after:w-3.5",
 				"hover:bg-highlight/60 focus-visible:bg-highlight",
 				dragging && "bg-highlight",
 			)}
