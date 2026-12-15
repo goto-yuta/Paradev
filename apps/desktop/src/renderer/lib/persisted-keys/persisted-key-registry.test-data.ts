@@ -103,6 +103,10 @@ export const PERSISTED_KEY_REGISTRY: ReadonlyArray<
 		["rail-pins"],
 	],
 	[
+		"src/renderer/routes/_authenticated/_dashboard/side-by-side/page.tsx",
+		["side-by-side-row-heights", "side-by-side-tile-widths"],
+	],
+	[
 		"src/renderer/stores/sidebar-lane-order/sidebar-lane-order.ts",
 		["sidebar-lane-order"],
 	],

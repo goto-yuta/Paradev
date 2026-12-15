@@ -3880,6 +3880,9 @@ msgstr "青/黄（3型2色覚）"
 msgid "Board"
 msgstr "ボード"
 
+msgid "Board size"
+msgstr "板の広さ"
+
 msgid "Board view"
 msgstr "ボード表示"
 
@@ -8279,6 +8282,9 @@ msgstr "ドラフト作成"
 msgid "Draft PR #2841"
 msgstr "ドラフトPR #2841"
 
+msgid "Drafts"
+msgstr "下書き"
+
 msgid "Drag <0>Paradev</0> into your <1>Applications</1> folder"
 msgstr "<0>Paradev</0> を<1>アプリケーション</1>フォルダにドラッグ"
 
@@ -9658,6 +9664,9 @@ msgstr "初めてですか？<0>ChatGPTの設定</0>でデバイスコードに�
 msgid "Fit"
 msgstr "全体表示"
 
+msgid "Fit the Board to the Window"
+msgstr "板を窓に合わせる"
+
 msgid "Fix all failing checks"
 msgstr "失敗したチェックをすべて修正"
 
@@ -9882,6 +9891,9 @@ msgstr "外部キー"
 
 msgid "Forget {domain}"
 msgstr "{domain}を削除"
+
+msgid "Forget every size you have dragged or grown, so the board shares the window again"
+msgstr "ドラッグや拡大で付けた大きさをすべて忘れ、板がまた窓を分け合うようにします"
 
 msgid "Fork args"
 msgstr "フォーク引数"
@@ -10223,6 +10235,9 @@ msgstr "GitHubユーザー名…"
 msgid "Give Claude Code, Codex, or any CLI agent its own workspace and branch, then review every change in one place."
 msgstr "Claude Code、Codex、その他の CLI エージェントそれぞれに専用のワークスペースとブランチを用意し、すべての変更を一か所でレビューできます。"
 
+msgid "Give every tile on the side-by-side board more room, and scroll to reach the rest"
+msgstr "並べた板のすべての枠を広げ、残りはスクロールして見られるようにします"
+
 msgid "Give it a name and say what it is for."
 msgstr "名前を付けて、何のためのものか伝えてください。"
 
@@ -10343,6 +10358,9 @@ msgstr "グループ化"
 
 msgid "Groups"
 msgstr "グループ"
+
+msgid "Grow the Board"
+msgstr "板を広げる"
 
 msgid "GTM & AI Automation Architect, Mistral AI"
 msgstr "GTM・AI自動化アーキテクト、Mistral AI"
@@ -12522,6 +12540,13 @@ msgstr "macOS、Windows、Linux"
 msgid "Magenta"
 msgstr "マゼンタ"
 
+msgid "Mail"
+msgstr "メール"
+
+#. placeholder {0}: mailWaiting.total
+msgid "Mail ({0} waiting)"
+msgstr "メール（{0}件待ち）"
+
 msgid "Main"
 msgstr "メイン"
 
@@ -14640,6 +14665,9 @@ msgstr "オンボーディングの再設計"
 
 msgid "Once per organization, to list and clone repositories"
 msgstr "組織ごとに 1 回、リポジトリの一覧表示とクローンに使用します"
+
+msgid "One at a time"
+msgstr "1通ずつ"
 
 msgid "One chat that plans a task, fans out parallel agents across worktrees, and brings the results back together."
 msgstr "1つのチャットがタスクを計画し、ワークツリーをまたいで並列エージェントに展開し、結果をまとめて返します。"
@@ -20048,6 +20076,9 @@ msgstr "サイドバーとタスク一覧に表示されます。"
 msgid "Shown publicly alongside your name."
 msgstr "名前と一緒に公開されます。"
 
+msgid "Shrink the Board"
+msgstr "板を狭める"
+
 #. placeholder {0}: selected.name
 msgid "Shut down {0}"
 msgstr "{0} をシャットダウン"
@@ -21379,6 +21410,9 @@ msgstr "操作を開始"
 
 msgid "Take me home"
 msgstr "ホームに戻る"
+
+msgid "Take room back from every tile on the side-by-side board"
+msgstr "並べた板のすべての枠から広さを戻します"
 
 msgid "Take screenshot"
 msgstr "スクリーンショットを撮る"

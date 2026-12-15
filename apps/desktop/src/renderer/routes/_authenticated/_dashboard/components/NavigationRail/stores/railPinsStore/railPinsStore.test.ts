@@ -35,6 +35,8 @@ describe("withRailOrder", () => {
 			["tasks", "workspaces", "pages", "automations", "pullRequests"],
 		);
 		expect(order).toEqual([
+			// Not in the visible list, so it keeps its own slot at the front.
+			"mail",
 			"tasks",
 			"chat",
 			"workspaces",
@@ -47,7 +49,8 @@ describe("withRailOrder", () => {
 
 	test("stores nothing when the order is the default again", () => {
 		const moved = withRailOrder([], ["chat", "workspaces"]);
-		expect(resolveRailOrder(moved).slice(0, 2)).toEqual(["chat", "workspaces"]);
+		// Slot 0 is mail, which was not one of the two being swapped.
+		expect(resolveRailOrder(moved).slice(1, 3)).toEqual(["chat", "workspaces"]);
 		expect(withRailOrder(moved, ["workspaces", "chat"])).toEqual([]);
 	});
 });

@@ -3,12 +3,13 @@ import { FEATURE_FLAGS } from "@superset/shared/constants";
 import { useFeatureFlagEnabled } from "posthog-js/react";
 import type { ComponentType } from "react";
 import { PiChatsCircle, PiClockClockwise } from "react-icons/pi";
-import { TbGitPullRequest, TbNote, TbStack2 } from "react-icons/tb";
+import { TbGitPullRequest, TbMail, TbNote, TbStack2 } from "react-icons/tb";
 import { VscExtensions } from "react-icons/vsc";
 import { env } from "renderer/env.renderer";
 import { useUnreadChatCount } from "renderer/routes/_authenticated/_dashboard/chats/hooks/useUnreadChatCount";
 import type { useDashboardNavigation } from "renderer/routes/_authenticated/_dashboard/hooks/useDashboardNavigation";
 import { useFailedAutomations } from "renderer/routes/_authenticated/_dashboard/hooks/useFailedAutomations";
+import { useBoardMailBadge } from "renderer/routes/_authenticated/_dashboard/mail/hooks/useBoardMail";
 import { SolarCheckCircleIcon } from "../../components/SolarCheckCircleIcon";
 import {
 	isRailDestinationPinned,
@@ -44,11 +45,29 @@ export function useRailDestinations(
 		(useFeatureFlagEnabled(FEATURE_FLAGS.PLUGINS) ?? false) ||
 		env.NODE_ENV === "development";
 	const { myFailedCount } = useFailedAutomations();
+	const mailWaiting = useBoardMailBadge();
 	const unreadChats = useUnreadChatCount();
 
 	const destinations: (Omit<RailDestination, "isPinned"> & {
 		isAvailable?: boolean;
 	})[] = [
+		{
+			// The lamp means one thing: it is your turn. Drafts not sent, and
+			// replies from a person not answered. Letters sent and simply not
+			// replied to are not counted — nearly all of them are that, so a
+			// lamp lit by those would never go out, and a lamp that never goes
+			// out stops being read.
+			id: "mail",
+			label: t({ message: "Mail" }),
+			alertLabel:
+				mailWaiting && mailWaiting.total > 0
+					? t({ message: `Mail (${mailWaiting.total} waiting)` })
+					: undefined,
+			alertClassName: "bg-amber-500",
+			icon: TbMail,
+			isActive: navigation.isMailOpen,
+			onClick: navigation.openMail,
+		},
 		{
 			id: "workspaces",
 			label: t({ message: "Workspaces" }),

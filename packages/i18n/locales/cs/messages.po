@@ -3880,6 +3880,9 @@ msgstr "Modrá/žlutá (tritanopie)"
 msgid "Board"
 msgstr "Nástěnka"
 
+msgid "Board size"
+msgstr "Velikost tabule"
+
 msgid "Board view"
 msgstr "Zobrazení nástěnky"
 
@@ -8279,6 +8282,9 @@ msgstr "Otevřen koncept"
 msgid "Draft PR #2841"
 msgstr "Draft PR #2841"
 
+msgid "Drafts"
+msgstr "Koncepty"
+
 msgid "Drag <0>Paradev</0> into your <1>Applications</1> folder"
 msgstr "Přetáhněte <0>Paradev</0> do složky <1>Aplikace</1>"
 
@@ -9658,6 +9664,9 @@ msgstr "Poprvé? Zapněte přihlášení kódem zařízení v <0>nastavení Chat
 msgid "Fit"
 msgstr "Přizpůsobit"
 
+msgid "Fit the Board to the Window"
+msgstr "Přizpůsobit tabuli oknu"
+
 msgid "Fix all failing checks"
 msgstr "Opravit všechny selhávající kontroly"
 
@@ -9882,6 +9891,9 @@ msgstr "Cizí klíč"
 
 msgid "Forget {domain}"
 msgstr "Zapomenout {domain}"
+
+msgid "Forget every size you have dragged or grown, so the board shares the window again"
+msgstr "Zapomenout všechny přetažené nebo zvětšené velikosti, aby si tabule zase rozdělila okno"
 
 msgid "Fork args"
 msgstr "Argumenty pro fork"
@@ -10223,6 +10235,9 @@ msgstr "GitHub uživatelské jméno…"
 msgid "Give Claude Code, Codex, or any CLI agent its own workspace and branch, then review every change in one place."
 msgstr "Dejte Claude Code, Codexu nebo jakémukoli CLI agentovi vlastní workspace a větev a pak zkontrolujte každou změnu na jednom místě."
 
+msgid "Give every tile on the side-by-side board more room, and scroll to reach the rest"
+msgstr "Dát každé dlaždici na tabuli více místa a zbytek projít posouváním"
+
 msgid "Give it a name and say what it is for."
 msgstr "Dejte mu jméno a řekněte, k čemu slouží."
 
@@ -10343,6 +10358,9 @@ msgstr "Seskupení"
 
 msgid "Groups"
 msgstr "Skupiny"
+
+msgid "Grow the Board"
+msgstr "Zvětšit tabuli"
 
 msgid "GTM & AI Automation Architect, Mistral AI"
 msgstr "Architekt GTM a automatizace AI, Mistral AI"
@@ -12522,6 +12540,13 @@ msgstr "macOS, Windows, Linux"
 msgid "Magenta"
 msgstr "Purpurová"
 
+msgid "Mail"
+msgstr "Pošta"
+
+#. placeholder {0}: mailWaiting.total
+msgid "Mail ({0} waiting)"
+msgstr "Pošta ({0} čeká)"
+
 msgid "Main"
 msgstr "Hlavní"
 
@@ -14640,6 +14665,9 @@ msgstr "Redesign onboardingu"
 
 msgid "Once per organization, to list and clone repositories"
 msgstr "Jednou pro organizaci, k výpisu a klonování repozitářů"
+
+msgid "One at a time"
+msgstr "Po jedné"
 
 msgid "One chat that plans a task, fans out parallel agents across worktrees, and brings the results back together."
 msgstr "Jeden chat, který naplánuje úkol, rozešle paralelní agenty do worktree a výsledky zase složí dohromady."
@@ -20048,6 +20076,9 @@ msgstr "Zobrazuje se v postranním panelu a seznamu úkolů."
 msgid "Shown publicly alongside your name."
 msgstr "Zobrazuje se veřejně vedle vašeho jména."
 
+msgid "Shrink the Board"
+msgstr "Zmenšit tabuli"
+
 #. placeholder {0}: selected.name
 msgid "Shut down {0}"
 msgstr "Vypnout {0}"
@@ -21379,6 +21410,9 @@ msgstr "Převzít ovládání"
 
 msgid "Take me home"
 msgstr "Zpět na úvod"
+
+msgid "Take room back from every tile on the side-by-side board"
+msgstr "Vzít místo zpět každé dlaždici na tabuli"
 
 msgid "Take screenshot"
 msgstr "Pořídit snímek obrazovky"

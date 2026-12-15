@@ -3880,6 +3880,9 @@ msgstr "Biru/Kuning (Tritanopia)"
 msgid "Board"
 msgstr "Papan"
 
+msgid "Board size"
+msgstr "Ukuran papan"
+
 msgid "Board view"
 msgstr "Tampilan papan"
 
@@ -8279,6 +8282,9 @@ msgstr "Draf dibuka"
 msgid "Draft PR #2841"
 msgstr "Draft PR #2841"
 
+msgid "Drafts"
+msgstr "Draf"
+
 msgid "Drag <0>Paradev</0> into your <1>Applications</1> folder"
 msgstr "Seret <0>Paradev</0> ke folder <1>Aplikasi</1>"
 
@@ -9658,6 +9664,9 @@ msgstr "Pertama kali? Aktifkan masuk dengan kode perangkat di <0>pengaturan Chat
 msgid "Fit"
 msgstr "Sesuaikan"
 
+msgid "Fit the Board to the Window"
+msgstr "Paskan papan ke jendela"
+
 msgid "Fix all failing checks"
 msgstr "Perbaiki semua check yang gagal"
 
@@ -9882,6 +9891,9 @@ msgstr "Foreign Key"
 
 msgid "Forget {domain}"
 msgstr "Lupakan {domain}"
+
+msgid "Forget every size you have dragged or grown, so the board shares the window again"
+msgstr "Lupakan semua ukuran yang Anda seret atau besarkan, agar papan kembali berbagi jendela"
 
 msgid "Fork args"
 msgstr "Argumen fork"
@@ -10223,6 +10235,9 @@ msgstr "Username GitHub…"
 msgid "Give Claude Code, Codex, or any CLI agent its own workspace and branch, then review every change in one place."
 msgstr "Beri Claude Code, Codex, atau agen CLI apa pun workspace dan branch sendiri, lalu tinjau setiap perubahan di satu tempat."
 
+msgid "Give every tile on the side-by-side board more room, and scroll to reach the rest"
+msgstr "Beri setiap petak di papan lebih banyak ruang, dan gulir untuk melihat sisanya"
+
 msgid "Give it a name and say what it is for."
 msgstr "Beri nama dan jelaskan kegunaannya."
 
@@ -10343,6 +10358,9 @@ msgstr "Pengelompokan"
 
 msgid "Groups"
 msgstr "Grup"
+
+msgid "Grow the Board"
+msgstr "Besarkan papan"
 
 msgid "GTM & AI Automation Architect, Mistral AI"
 msgstr "Arsitek GTM & Otomatisasi AI, Mistral AI"
@@ -12522,6 +12540,13 @@ msgstr "macOS, Windows, Linux"
 msgid "Magenta"
 msgstr "Magenta"
 
+msgid "Mail"
+msgstr "Surat"
+
+#. placeholder {0}: mailWaiting.total
+msgid "Mail ({0} waiting)"
+msgstr "Surat ({0} menunggu)"
+
 msgid "Main"
 msgstr "Main"
 
@@ -14640,6 +14665,9 @@ msgstr "Desain ulang onboarding"
 
 msgid "Once per organization, to list and clone repositories"
 msgstr "Sekali per organisasi, untuk menampilkan dan meng-clone repositori"
+
+msgid "One at a time"
+msgstr "Satu per satu"
 
 msgid "One chat that plans a task, fans out parallel agents across worktrees, and brings the results back together."
 msgstr "Satu chat yang merencanakan tugas, menyebar agen paralel ke seluruh worktree, dan menyatukan hasilnya kembali."
@@ -20048,6 +20076,9 @@ msgstr "Ditampilkan di sidebar dan daftar tugas."
 msgid "Shown publicly alongside your name."
 msgstr "Ditampilkan secara publik di samping nama Anda."
 
+msgid "Shrink the Board"
+msgstr "Kecilkan papan"
+
 #. placeholder {0}: selected.name
 msgid "Shut down {0}"
 msgstr "Matikan {0}"
@@ -21379,6 +21410,9 @@ msgstr "Ambil kendali"
 
 msgid "Take me home"
 msgstr "Bawa saya ke beranda"
+
+msgid "Take room back from every tile on the side-by-side board"
+msgstr "Ambil kembali ruang dari setiap petak di papan"
 
 msgid "Take screenshot"
 msgstr "Ambil tangkapan layar"

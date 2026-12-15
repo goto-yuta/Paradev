@@ -3880,6 +3880,9 @@ msgstr "Blauw/geel (tritanopie)"
 msgid "Board"
 msgstr "Bord"
 
+msgid "Board size"
+msgstr "Bordgrootte"
+
 msgid "Board view"
 msgstr "Bordweergave"
 
@@ -8279,6 +8282,9 @@ msgstr "Draft geopend"
 msgid "Draft PR #2841"
 msgstr "Draft-PR #2841"
 
+msgid "Drafts"
+msgstr "Concepten"
+
 msgid "Drag <0>Paradev</0> into your <1>Applications</1> folder"
 msgstr "Sleep <0>Paradev</0> naar je map <1>Programma's</1>"
 
@@ -9658,6 +9664,9 @@ msgstr "Eerste keer? Zet inloggen met apparaatcode aan in de <0>ChatGPT-instelli
 msgid "Fit"
 msgstr "Passend"
 
+msgid "Fit the Board to the Window"
+msgstr "Bord op het venster passen"
+
 msgid "Fix all failing checks"
 msgstr "Alle mislukte checks fixen"
 
@@ -9882,6 +9891,9 @@ msgstr "Foreign key"
 
 msgid "Forget {domain}"
 msgstr "{domain} vergeten"
+
+msgid "Forget every size you have dragged or grown, so the board shares the window again"
+msgstr "Alle gesleepte of vergrote formaten vergeten, zodat het bord het venster weer deelt"
 
 msgid "Fork args"
 msgstr "Fork-argumenten"
@@ -10223,6 +10235,9 @@ msgstr "GitHub-gebruikersnaam…"
 msgid "Give Claude Code, Codex, or any CLI agent its own workspace and branch, then review every change in one place."
 msgstr "Geef Claude Code, Codex of elke CLI-agent een eigen workspace en branch, en review daarna elke wijziging op één plek."
 
+msgid "Give every tile on the side-by-side board more room, and scroll to reach the rest"
+msgstr "Elke tegel op het bord meer ruimte geven en scrollen voor de rest"
+
 msgid "Give it a name and say what it is for."
 msgstr "Geef hem een naam en zeg waarvoor hij is."
 
@@ -10343,6 +10358,9 @@ msgstr "Groepering"
 
 msgid "Groups"
 msgstr "Groepen"
+
+msgid "Grow the Board"
+msgstr "Bord vergroten"
 
 msgid "GTM & AI Automation Architect, Mistral AI"
 msgstr "Architect GTM en AI-automatisering, Mistral AI"
@@ -12522,6 +12540,13 @@ msgstr "macOS, Windows, Linux"
 msgid "Magenta"
 msgstr "Magenta"
 
+msgid "Mail"
+msgstr "E-mail"
+
+#. placeholder {0}: mailWaiting.total
+msgid "Mail ({0} waiting)"
+msgstr "E-mail ({0} wachtend)"
+
 msgid "Main"
 msgstr "Main"
 
@@ -14640,6 +14665,9 @@ msgstr "Onboarding-redesign"
 
 msgid "Once per organization, to list and clone repositories"
 msgstr "Eén keer per organisatie, om repositories te tonen en te klonen"
+
+msgid "One at a time"
+msgstr "Eén voor één"
 
 msgid "One chat that plans a task, fans out parallel agents across worktrees, and brings the results back together."
 msgstr "Eén chat die een taak plant, parallelle agents over worktrees uitzet en de resultaten weer samenbrengt."
@@ -20048,6 +20076,9 @@ msgstr "Wordt getoond in de zijbalk en de takenlijst."
 msgid "Shown publicly alongside your name."
 msgstr "Wordt publiek naast je naam getoond."
 
+msgid "Shrink the Board"
+msgstr "Bord verkleinen"
+
 #. placeholder {0}: selected.name
 msgid "Shut down {0}"
 msgstr "{0} afsluiten"
@@ -21379,6 +21410,9 @@ msgstr "Besturing overnemen"
 
 msgid "Take me home"
 msgstr "Naar de homepage"
+
+msgid "Take room back from every tile on the side-by-side board"
+msgstr "Elke tegel op het bord weer ruimte afnemen"
 
 msgid "Take screenshot"
 msgstr "Screenshot maken"

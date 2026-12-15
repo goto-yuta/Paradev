@@ -3880,6 +3880,9 @@ msgstr "청색/황색(제3색맹)"
 msgid "Board"
 msgstr "보드"
 
+msgid "Board size"
+msgstr "보드 크기"
+
 msgid "Board view"
 msgstr "보드 보기"
 
@@ -8279,6 +8282,9 @@ msgstr "초안 열림"
 msgid "Draft PR #2841"
 msgstr "초안 PR #2841"
 
+msgid "Drafts"
+msgstr "초안"
+
 msgid "Drag <0>Paradev</0> into your <1>Applications</1> folder"
 msgstr "<0>Paradev</0>를 <1>응용 프로그램</1> 폴더로 드래그하세요"
 
@@ -9658,6 +9664,9 @@ msgstr "처음이신가요? <0>ChatGPT 설정</0>에서 기기 코드 로그인�
 msgid "Fit"
 msgstr "맞춤"
 
+msgid "Fit the Board to the Window"
+msgstr "보드를 창에 맞추기"
+
 msgid "Fix all failing checks"
 msgstr "실패한 검사 모두 고치기"
 
@@ -9882,6 +9891,9 @@ msgstr "외래 키"
 
 msgid "Forget {domain}"
 msgstr "{domain} 잊기"
+
+msgid "Forget every size you have dragged or grown, so the board shares the window again"
+msgstr "끌거나 키운 크기를 모두 잊고, 보드가 다시 창을 나눠 쓰게 합니다"
 
 msgid "Fork args"
 msgstr "포크 인자"
@@ -10223,6 +10235,9 @@ msgstr "GitHub 사용자 이름…"
 msgid "Give Claude Code, Codex, or any CLI agent its own workspace and branch, then review every change in one place."
 msgstr "Claude Code, Codex 또는 모든 CLI 에이전트에 자체 워크스페이스와 브랜치를 주고, 모든 변경 사항을 한곳에서 검토하세요."
 
+msgid "Give every tile on the side-by-side board more room, and scroll to reach the rest"
+msgstr "보드의 모든 칸에 더 넓은 자리를 주고, 나머지는 스크롤해서 봅니다"
+
 msgid "Give it a name and say what it is for."
 msgstr "이름을 지정하고 용도를 알려 주세요."
 
@@ -10343,6 +10358,9 @@ msgstr "그룹화"
 
 msgid "Groups"
 msgstr "그룹"
+
+msgid "Grow the Board"
+msgstr "보드 넓히기"
 
 msgid "GTM & AI Automation Architect, Mistral AI"
 msgstr "GTM 및 AI 자동화 아키텍트, Mistral AI"
@@ -12522,6 +12540,13 @@ msgstr "macOS, Windows, Linux"
 msgid "Magenta"
 msgstr "자홍"
 
+msgid "Mail"
+msgstr "메일"
+
+#. placeholder {0}: mailWaiting.total
+msgid "Mail ({0} waiting)"
+msgstr "메일 ({0}건 대기)"
+
 msgid "Main"
 msgstr "메인"
 
@@ -14640,6 +14665,9 @@ msgstr "온보딩 리디자인"
 
 msgid "Once per organization, to list and clone repositories"
 msgstr "조직당 한 번, 저장소 목록 확인 및 복제용"
+
+msgid "One at a time"
+msgstr "한 통씩"
 
 msgid "One chat that plans a task, fans out parallel agents across worktrees, and brings the results back together."
 msgstr "하나의 채팅이 작업을 계획하고, worktree 전반에 에이전트를 병렬로 펼치고, 결과를 다시 모읍니다."
@@ -20048,6 +20076,9 @@ msgstr "사이드바와 작업 목록에 표시됩니다."
 msgid "Shown publicly alongside your name."
 msgstr "이름과 함께 공개적으로 표시됩니다."
 
+msgid "Shrink the Board"
+msgstr "보드 줄이기"
+
 #. placeholder {0}: selected.name
 msgid "Shut down {0}"
 msgstr "{0} 종료"
@@ -21379,6 +21410,9 @@ msgstr "제어 시작"
 
 msgid "Take me home"
 msgstr "홈으로 가기"
+
+msgid "Take room back from every tile on the side-by-side board"
+msgstr "보드의 모든 칸에서 자리를 되돌립니다"
 
 msgid "Take screenshot"
 msgstr "스크린샷 찍기"

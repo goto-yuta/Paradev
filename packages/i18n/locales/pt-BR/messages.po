@@ -3880,6 +3880,9 @@ msgstr "Azul/amarelo (tritanopia)"
 msgid "Board"
 msgstr "Quadro"
 
+msgid "Board size"
+msgstr "Tamanho do quadro"
+
 msgid "Board view"
 msgstr "Visualização em quadro"
 
@@ -8279,6 +8282,9 @@ msgstr "Rascunho aberto"
 msgid "Draft PR #2841"
 msgstr "PR em rascunho #2841"
 
+msgid "Drafts"
+msgstr "Rascunhos"
+
 msgid "Drag <0>Paradev</0> into your <1>Applications</1> folder"
 msgstr "Arraste o <0>Paradev</0> para a pasta <1>Aplicativos</1>"
 
@@ -9658,6 +9664,9 @@ msgstr "Primeira vez? Ative o login por código de dispositivo nas <0>configura�
 msgid "Fit"
 msgstr "Ajustar"
 
+msgid "Fit the Board to the Window"
+msgstr "Ajustar o quadro à janela"
+
 msgid "Fix all failing checks"
 msgstr "Corrigir todas as verificações com falha"
 
@@ -9882,6 +9891,9 @@ msgstr "Chave estrangeira"
 
 msgid "Forget {domain}"
 msgstr "Esquecer {domain}"
+
+msgid "Forget every size you have dragged or grown, so the board shares the window again"
+msgstr "Esquecer todos os tamanhos que você arrastou ou ampliou, para que o quadro volte a dividir a janela"
 
 msgid "Fork args"
 msgstr "Argumentos de fork"
@@ -10223,6 +10235,9 @@ msgstr "Usuário do GitHub…"
 msgid "Give Claude Code, Codex, or any CLI agent its own workspace and branch, then review every change in one place."
 msgstr "Dê ao Claude Code, Codex ou qualquer agente CLI seu próprio workspace e branch, e revise cada mudança em um só lugar."
 
+msgid "Give every tile on the side-by-side board more room, and scroll to reach the rest"
+msgstr "Dar mais espaço a cada painel do quadro e rolar para ver o resto"
+
 msgid "Give it a name and say what it is for."
 msgstr "Dê um nome e diga para que ele serve."
 
@@ -10343,6 +10358,9 @@ msgstr "Agrupamento"
 
 msgid "Groups"
 msgstr "Grupos"
+
+msgid "Grow the Board"
+msgstr "Ampliar o quadro"
 
 msgid "GTM & AI Automation Architect, Mistral AI"
 msgstr "Arquiteto de GTM e automação com IA, Mistral AI"
@@ -12522,6 +12540,13 @@ msgstr "macOS, Windows, Linux"
 msgid "Magenta"
 msgstr "Magenta"
 
+msgid "Mail"
+msgstr "E-mail"
+
+#. placeholder {0}: mailWaiting.total
+msgid "Mail ({0} waiting)"
+msgstr "E-mail ({0} aguardando)"
+
 msgid "Main"
 msgstr "Main"
 
@@ -14640,6 +14665,9 @@ msgstr "Redesenho do onboarding"
 
 msgid "Once per organization, to list and clone repositories"
 msgstr "Uma vez por organização, para listar e clonar repositórios"
+
+msgid "One at a time"
+msgstr "Um de cada vez"
 
 msgid "One chat that plans a task, fans out parallel agents across worktrees, and brings the results back together."
 msgstr "Um chat que planeja a tarefa, distribui agentes em paralelo pelas worktrees e junta os resultados de volta."
@@ -20048,6 +20076,9 @@ msgstr "Exibido na barra lateral e na lista de tarefas."
 msgid "Shown publicly alongside your name."
 msgstr "Exibido publicamente junto ao seu nome."
 
+msgid "Shrink the Board"
+msgstr "Reduzir o quadro"
+
 #. placeholder {0}: selected.name
 msgid "Shut down {0}"
 msgstr "Desligar {0}"
@@ -21379,6 +21410,9 @@ msgstr "Assumir o controle"
 
 msgid "Take me home"
 msgstr "Voltar para o início"
+
+msgid "Take room back from every tile on the side-by-side board"
+msgstr "Retomar espaço de cada painel do quadro"
 
 msgid "Take screenshot"
 msgstr "Fazer captura de tela"

@@ -3880,6 +3880,9 @@ msgstr "Синий/жёлтый (тританопия)"
 msgid "Board"
 msgstr "Доска"
 
+msgid "Board size"
+msgstr "Размер доски"
+
 msgid "Board view"
 msgstr "Вид доски"
 
@@ -8279,6 +8282,9 @@ msgstr "Открыт черновик"
 msgid "Draft PR #2841"
 msgstr "Черновой PR #2841"
 
+msgid "Drafts"
+msgstr "Черновики"
+
 msgid "Drag <0>Paradev</0> into your <1>Applications</1> folder"
 msgstr "Перетащите <0>Paradev</0> в папку <1>Программы</1>"
 
@@ -9658,6 +9664,9 @@ msgstr "Впервые? Включите вход по коду устройст
 msgid "Fit"
 msgstr "По размеру"
 
+msgid "Fit the Board to the Window"
+msgstr "Подогнать доску под окно"
+
 msgid "Fix all failing checks"
 msgstr "Починить все упавшие проверки"
 
@@ -9882,6 +9891,9 @@ msgstr "Внешний ключ"
 
 msgid "Forget {domain}"
 msgstr "Забыть {domain}"
+
+msgid "Forget every size you have dragged or grown, so the board shares the window again"
+msgstr "Забыть все размеры, которые вы перетащили или увеличили, чтобы доска снова делила окно"
 
 msgid "Fork args"
 msgstr "Аргументы форка"
@@ -10223,6 +10235,9 @@ msgstr "Имя пользователя GitHub…"
 msgid "Give Claude Code, Codex, or any CLI agent its own workspace and branch, then review every change in one place."
 msgstr "Дайте Claude Code, Codex или любому CLI-агенту свой workspace и ветку, а затем проверяйте все изменения в одном месте."
 
+msgid "Give every tile on the side-by-side board more room, and scroll to reach the rest"
+msgstr "Дать каждой плитке на доске больше места, а остальное смотреть прокруткой"
+
 msgid "Give it a name and say what it is for."
 msgstr "Дайте ему имя и скажите, для чего он нужен."
 
@@ -10343,6 +10358,9 @@ msgstr "Группировка"
 
 msgid "Groups"
 msgstr "Группы"
+
+msgid "Grow the Board"
+msgstr "Увеличить доску"
 
 msgid "GTM & AI Automation Architect, Mistral AI"
 msgstr "Архитектор GTM и ИИ-автоматизации, Mistral AI"
@@ -12522,6 +12540,13 @@ msgstr "macOS, Windows, Linux"
 msgid "Magenta"
 msgstr "Пурпурный"
 
+msgid "Mail"
+msgstr "Почта"
+
+#. placeholder {0}: mailWaiting.total
+msgid "Mail ({0} waiting)"
+msgstr "Почта ({0} ждут)"
+
 msgid "Main"
 msgstr "Основной"
 
@@ -14640,6 +14665,9 @@ msgstr "Редизайн онбординга"
 
 msgid "Once per organization, to list and clone repositories"
 msgstr "Один раз на организацию, чтобы просматривать и клонировать репозитории"
+
+msgid "One at a time"
+msgstr "По одному"
 
 msgid "One chat that plans a task, fans out parallel agents across worktrees, and brings the results back together."
 msgstr "Один чат, который планирует задачу, разводит параллельных агентов по worktree и сводит результаты обратно."
@@ -20048,6 +20076,9 @@ msgstr "Показывается в боковой панели и списке 
 msgid "Shown publicly alongside your name."
 msgstr "Показывается публично рядом с вашим именем."
 
+msgid "Shrink the Board"
+msgstr "Уменьшить доску"
+
 #. placeholder {0}: selected.name
 msgid "Shut down {0}"
 msgstr "Выключить {0}"
@@ -21379,6 +21410,9 @@ msgstr "Взять управление"
 
 msgid "Take me home"
 msgstr "На главную"
+
+msgid "Take room back from every tile on the side-by-side board"
+msgstr "Забрать место у каждой плитки на доске"
 
 msgid "Take screenshot"
 msgstr "Сделать снимок экрана"

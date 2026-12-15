@@ -3880,6 +3880,9 @@ msgstr "藍/黃（藍色盲）"
 msgid "Board"
 msgstr "看板"
 
+msgid "Board size"
+msgstr "看板大小"
+
 msgid "Board view"
 msgstr "看板檢視"
 
@@ -8279,6 +8282,9 @@ msgstr "建立了草稿"
 msgid "Draft PR #2841"
 msgstr "草稿 PR #2841"
 
+msgid "Drafts"
+msgstr "草稿"
+
 msgid "Drag <0>Paradev</0> into your <1>Applications</1> folder"
 msgstr "將 <0>Paradev</0> 拖曳到<1>應用程式</1>資料夾"
 
@@ -9658,6 +9664,9 @@ msgstr "第一次使用？請在 <0>ChatGPT 設定</0>中開啟裝置代碼登�
 msgid "Fit"
 msgstr "符合視窗"
 
+msgid "Fit the Board to the Window"
+msgstr "讓看板符合視窗"
+
 msgid "Fix all failing checks"
 msgstr "修復所有失敗的檢查"
 
@@ -9882,6 +9891,9 @@ msgstr "外部索引鍵"
 
 msgid "Forget {domain}"
 msgstr "忘記{domain}"
+
+msgid "Forget every size you have dragged or grown, so the board shares the window again"
+msgstr "忘掉所有拖曳或放大過的尺寸，讓看板重新平分視窗"
 
 msgid "Fork args"
 msgstr "分支參數"
@@ -10223,6 +10235,9 @@ msgstr "GitHub使用者名稱…"
 msgid "Give Claude Code, Codex, or any CLI agent its own workspace and branch, then review every change in one place."
 msgstr "為 Claude Code、Codex 或任何 CLI 代理分配獨立的工作空間與分支，然後在同一處審閱所有變更。"
 
+msgid "Give every tile on the side-by-side board more room, and scroll to reach the rest"
+msgstr "給看板上每一格更多空間，其餘的捲動檢視"
+
 msgid "Give it a name and say what it is for."
 msgstr "給它取個名字，並說明它的用途。"
 
@@ -10343,6 +10358,9 @@ msgstr "分組"
 
 msgid "Groups"
 msgstr "群組"
+
+msgid "Grow the Board"
+msgstr "放大看板"
 
 msgid "GTM & AI Automation Architect, Mistral AI"
 msgstr "GTM 與 AI 自動化架構師，Mistral AI"
@@ -12522,6 +12540,13 @@ msgstr "macOS、Windows、Linux"
 msgid "Magenta"
 msgstr "品紅"
 
+msgid "Mail"
+msgstr "郵件"
+
+#. placeholder {0}: mailWaiting.total
+msgid "Mail ({0} waiting)"
+msgstr "郵件（{0} 項待辦）"
+
 msgid "Main"
 msgstr "主處理程序"
 
@@ -14640,6 +14665,9 @@ msgstr "新手引導改版"
 
 msgid "Once per organization, to list and clone repositories"
 msgstr "每個組織一次，用於列出和複製儲存庫"
+
+msgid "One at a time"
+msgstr "一封一封寫"
 
 msgid "One chat that plans a task, fans out parallel agents across worktrees, and brings the results back together."
 msgstr "一個聊天視窗規劃任務，把並行代理程式分派到各個worktree，再把結果彙總回來。"
@@ -20048,6 +20076,9 @@ msgstr "會顯示在側邊欄和任務列表中。"
 msgid "Shown publicly alongside your name."
 msgstr "會與你的名字一起公開顯示。"
 
+msgid "Shrink the Board"
+msgstr "縮小看板"
+
 #. placeholder {0}: selected.name
 msgid "Shut down {0}"
 msgstr "關閉 {0}"
@@ -21379,6 +21410,9 @@ msgstr "接管控制"
 
 msgid "Take me home"
 msgstr "回到首頁"
+
+msgid "Take room back from every tile on the side-by-side board"
+msgstr "從看板上每一格收回空間"
 
 msgid "Take screenshot"
 msgstr "擷取螢幕畫面"

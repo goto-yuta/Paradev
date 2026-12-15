@@ -51,7 +51,7 @@ export function BoardSizeControls({
 					type="button"
 					size="icon-sm"
 					variant="ghost"
-					aria-label={t({ message: "Shrink the board" })}
+					aria-label={t({ message: "Shrink the Board" })}
 					onClick={onShrink}
 				>
 					<LuMinus aria-hidden="true" />
@@ -62,7 +62,7 @@ export function BoardSizeControls({
 					type="button"
 					size="icon-sm"
 					variant="ghost"
-					aria-label={t({ message: "Grow the board" })}
+					aria-label={t({ message: "Grow the Board" })}
 					onClick={onGrow}
 				>
 					<LuPlus aria-hidden="true" />
@@ -74,7 +74,7 @@ export function BoardSizeControls({
 					size="icon-sm"
 					variant="ghost"
 					disabled={!canFit}
-					aria-label={t({ message: "Fit the board to the window" })}
+					aria-label={t({ message: "Fit the Board to the Window" })}
 					onClick={onFit}
 				>
 					<LuScan aria-hidden="true" />

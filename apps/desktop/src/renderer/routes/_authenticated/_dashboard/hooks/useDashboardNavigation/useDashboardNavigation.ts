@@ -101,5 +101,8 @@ export function useDashboardNavigation() {
 
 		isPluginsOpen: !!matchRoute({ to: "/plugins", fuzzy: true }),
 		openPlugins: () => navigate({ to: "/plugins" }),
+
+		isMailOpen: !!matchRoute({ to: "/mail", fuzzy: true }),
+		openMail: () => navigate({ to: "/mail" }),
 	};
 }

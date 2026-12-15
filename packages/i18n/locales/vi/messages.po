@@ -3880,6 +3880,9 @@ msgstr "Xanh lam/Vàng (Tritanopia)"
 msgid "Board"
 msgstr "Bảng"
 
+msgid "Board size"
+msgstr "Kích thước bảng"
+
 msgid "Board view"
 msgstr "Xem dạng bảng"
 
@@ -8279,6 +8282,9 @@ msgstr "Mở bản nháp"
 msgid "Draft PR #2841"
 msgstr "PR nháp #2841"
 
+msgid "Drafts"
+msgstr "Bản nháp"
+
 msgid "Drag <0>Paradev</0> into your <1>Applications</1> folder"
 msgstr "Kéo <0>Paradev</0> vào thư mục <1>Ứng dụng</1>"
 
@@ -9658,6 +9664,9 @@ msgstr "Lần đầu? Bật đăng nhập bằng mã thiết bị trong <0>cài 
 msgid "Fit"
 msgstr "Vừa khung"
 
+msgid "Fit the Board to the Window"
+msgstr "Vừa bảng với cửa sổ"
+
 msgid "Fix all failing checks"
 msgstr "Sửa mọi check đang lỗi"
 
@@ -9882,6 +9891,9 @@ msgstr "Khóa ngoại"
 
 msgid "Forget {domain}"
 msgstr "Quên {domain}"
+
+msgid "Forget every size you have dragged or grown, so the board shares the window again"
+msgstr "Quên mọi kích thước bạn đã kéo hoặc phóng to, để bảng chia lại cửa sổ"
 
 msgid "Fork args"
 msgstr "Tham số fork"
@@ -10223,6 +10235,9 @@ msgstr "Tên người dùng GitHub…"
 msgid "Give Claude Code, Codex, or any CLI agent its own workspace and branch, then review every change in one place."
 msgstr "Cho Claude Code, Codex hoặc bất kỳ agent CLI nào một workspace và nhánh riêng, rồi xem lại mọi thay đổi ở một nơi."
 
+msgid "Give every tile on the side-by-side board more room, and scroll to reach the rest"
+msgstr "Cho mỗi ô trên bảng nhiều chỗ hơn, phần còn lại cuộn để xem"
+
 msgid "Give it a name and say what it is for."
 msgstr "Đặt tên và cho biết nó dùng để làm gì."
 
@@ -10343,6 +10358,9 @@ msgstr "Nhóm theo"
 
 msgid "Groups"
 msgstr "Nhóm"
+
+msgid "Grow the Board"
+msgstr "Phóng to bảng"
 
 msgid "GTM & AI Automation Architect, Mistral AI"
 msgstr "Kiến trúc sư GTM & tự động hóa AI, Mistral AI"
@@ -12522,6 +12540,13 @@ msgstr "macOS, Windows, Linux"
 msgid "Magenta"
 msgstr "Đỏ tía"
 
+msgid "Mail"
+msgstr "Thư"
+
+#. placeholder {0}: mailWaiting.total
+msgid "Mail ({0} waiting)"
+msgstr "Thư ({0} đang chờ)"
+
 msgid "Main"
 msgstr "Main"
 
@@ -14640,6 +14665,9 @@ msgstr "Thiết kế lại onboarding"
 
 msgid "Once per organization, to list and clone repositories"
 msgstr "Một lần cho mỗi tổ chức, để liệt kê và clone repository"
+
+msgid "One at a time"
+msgstr "Từng lá một"
 
 msgid "One chat that plans a task, fans out parallel agents across worktrees, and brings the results back together."
 msgstr "Một khung chat lên kế hoạch cho tác vụ, tỏa ra nhiều agent song song trên các worktree và gom kết quả lại."
@@ -20048,6 +20076,9 @@ msgstr "Hiển thị ở thanh bên và danh sách tác vụ."
 msgid "Shown publicly alongside your name."
 msgstr "Hiển thị công khai cùng với tên của bạn."
 
+msgid "Shrink the Board"
+msgstr "Thu nhỏ bảng"
+
 #. placeholder {0}: selected.name
 msgid "Shut down {0}"
 msgstr "Tắt {0}"
@@ -21379,6 +21410,9 @@ msgstr "Điều khiển"
 
 msgid "Take me home"
 msgstr "Về trang chủ"
+
+msgid "Take room back from every tile on the side-by-side board"
+msgstr "Lấy lại chỗ từ mỗi ô trên bảng"
 
 msgid "Take screenshot"
 msgstr "Chụp ảnh màn hình"

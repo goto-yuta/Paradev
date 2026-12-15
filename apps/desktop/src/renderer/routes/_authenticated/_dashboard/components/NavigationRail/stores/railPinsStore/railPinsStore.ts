@@ -4,6 +4,7 @@ import { persist } from "zustand/middleware";
 export const RAIL_PINS_STORAGE_KEY = "rail-pins";
 
 export const DEFAULT_RAIL_PINS = {
+	mail: true,
 	workspaces: true,
 	chat: false,
 	pages: true,

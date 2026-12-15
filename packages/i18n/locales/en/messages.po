@@ -3880,6 +3880,9 @@ msgstr "Blue/Yellow (Tritanopia)"
 msgid "Board"
 msgstr "Board"
 
+msgid "Board size"
+msgstr "Board size"
+
 msgid "Board view"
 msgstr "Board view"
 
@@ -8279,6 +8282,9 @@ msgstr "Draft opened"
 msgid "Draft PR #2841"
 msgstr "Draft PR #2841"
 
+msgid "Drafts"
+msgstr "Drafts"
+
 msgid "Drag <0>Paradev</0> into your <1>Applications</1> folder"
 msgstr "Drag <0>Paradev</0> into your <1>Applications</1> folder"
 
@@ -9658,6 +9664,9 @@ msgstr "First time? Turn on device code sign-in in <0>ChatGPT settings</0>."
 msgid "Fit"
 msgstr "Fit"
 
+msgid "Fit the Board to the Window"
+msgstr "Fit the Board to the Window"
+
 msgid "Fix all failing checks"
 msgstr "Fix all failing checks"
 
@@ -9882,6 +9891,9 @@ msgstr "Foreign Key"
 
 msgid "Forget {domain}"
 msgstr "Forget {domain}"
+
+msgid "Forget every size you have dragged or grown, so the board shares the window again"
+msgstr "Forget every size you have dragged or grown, so the board shares the window again"
 
 msgid "Fork args"
 msgstr "Fork args"
@@ -10223,6 +10235,9 @@ msgstr "GitHub username…"
 msgid "Give Claude Code, Codex, or any CLI agent its own workspace and branch, then review every change in one place."
 msgstr "Give Claude Code, Codex, or any CLI agent its own workspace and branch, then review every change in one place."
 
+msgid "Give every tile on the side-by-side board more room, and scroll to reach the rest"
+msgstr "Give every tile on the side-by-side board more room, and scroll to reach the rest"
+
 msgid "Give it a name and say what it is for."
 msgstr "Give it a name and say what it is for."
 
@@ -10343,6 +10358,9 @@ msgstr "Grouping"
 
 msgid "Groups"
 msgstr "Groups"
+
+msgid "Grow the Board"
+msgstr "Grow the Board"
 
 msgid "GTM & AI Automation Architect, Mistral AI"
 msgstr "GTM & AI Automation Architect, Mistral AI"
@@ -12522,6 +12540,13 @@ msgstr "macOS, Windows, Linux"
 msgid "Magenta"
 msgstr "Magenta"
 
+msgid "Mail"
+msgstr "Mail"
+
+#. placeholder {0}: mailWaiting.total
+msgid "Mail ({0} waiting)"
+msgstr "Mail ({0} waiting)"
+
 msgid "Main"
 msgstr "Main"
 
@@ -14640,6 +14665,9 @@ msgstr "Onboarding redesign"
 
 msgid "Once per organization, to list and clone repositories"
 msgstr "Once per organization, to list and clone repositories"
+
+msgid "One at a time"
+msgstr "One at a time"
 
 msgid "One chat that plans a task, fans out parallel agents across worktrees, and brings the results back together."
 msgstr "One chat that plans a task, fans out parallel agents across worktrees, and brings the results back together."
@@ -20048,6 +20076,9 @@ msgstr "Shown in the sidebar and task list."
 msgid "Shown publicly alongside your name."
 msgstr "Shown publicly alongside your name."
 
+msgid "Shrink the Board"
+msgstr "Shrink the Board"
+
 #. placeholder {0}: selected.name
 msgid "Shut down {0}"
 msgstr "Shut down {0}"
@@ -21379,6 +21410,9 @@ msgstr "Take control"
 
 msgid "Take me home"
 msgstr "Take me home"
+
+msgid "Take room back from every tile on the side-by-side board"
+msgstr "Take room back from every tile on the side-by-side board"
 
 msgid "Take screenshot"
 msgstr "Take screenshot"
