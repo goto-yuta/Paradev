@@ -500,11 +500,19 @@ export const HOTKEYS_REGISTRY = {
 			message: "Make all panes equal size",
 		}),
 	},
+	// The board's size keys were + and −, and on a Japanese keyboard they
+	// reached nothing. A logical binding is resolved by finding the key whose
+	// unshifted glyph matches, and no key on JIS prints "=" unshifted — so the
+	// chord fell back to physical Equal, which there is the ^ key, two keys
+	// away from the one labeled +. Measured in the running app on 2026-12-15:
+	// an event with code "Equal" grew the board, the ⌘⇧+ the user actually
+	// pressed (code "Semicolon") did nothing. Arrows carry the same
+	// `event.code` on every layout, so they land on every keyboard.
 	GROW_BOARD: {
 		key: {
-			mac: L("meta+shift+equal"),
-			windows: L("ctrl+shift+equal"),
-			linux: L("ctrl+shift+equal"),
+			mac: "meta+alt+shift+up",
+			windows: "ctrl+alt+up",
+			linux: "ctrl+alt+up",
 		},
 		label: msg({ message: "Grow the Board" }),
 		category: "Layout",
@@ -515,9 +523,9 @@ export const HOTKEYS_REGISTRY = {
 	},
 	SHRINK_BOARD: {
 		key: {
-			mac: L("meta+shift+minus"),
-			windows: L("ctrl+shift+minus"),
-			linux: L("ctrl+shift+minus"),
+			mac: "meta+alt+shift+down",
+			windows: "ctrl+alt+down",
+			linux: "ctrl+alt+down",
 		},
 		label: msg({ message: "Shrink the Board" }),
 		category: "Layout",
