@@ -546,6 +546,50 @@ export const HOTKEYS_REGISTRY = {
 				"Forget every size you have dragged or grown, so the board shares the window again",
 		}),
 	},
+	// Size and zoom are different things: these three draw the board nearer
+	// or further off without moving a single tile, which is the only way to
+	// see one that has been grown past the window. Arrows again, and for the
+	// same reason as GROW_BOARD: they carry their `event.code` on every
+	// layout, so they land on a Japanese keyboard too.
+	ZOOM_BOARD_IN: {
+		key: {
+			mac: "meta+alt+shift+right",
+			windows: "ctrl+alt+right",
+			linux: "ctrl+alt+right",
+		},
+		label: msg({ message: "Zoom the Board In" }),
+		category: "Layout",
+		description: msg({
+			message:
+				"Draw the side-by-side board larger, without changing what any tile holds",
+		}),
+	},
+	ZOOM_BOARD_OUT: {
+		key: {
+			mac: "meta+alt+shift+left",
+			windows: "ctrl+alt+left",
+			linux: "ctrl+alt+left",
+		},
+		label: msg({ message: "Zoom the Board Out" }),
+		category: "Layout",
+		description: msg({
+			message:
+				"Draw the side-by-side board smaller, so more of it is in the window at once",
+		}),
+	},
+	ZOOM_BOARD_FIT: {
+		key: {
+			mac: L("meta+alt+shift+0"),
+			windows: L("ctrl+alt+shift+0"),
+			linux: L("ctrl+alt+shift+0"),
+		},
+		label: msg({ message: "Fit the Whole Board in the Window" }),
+		category: "Layout",
+		description: msg({
+			message:
+				"Draw the side-by-side board at whatever size shows all of it at once",
+		}),
+	},
 	CLOSE_PANE: {
 		key: {
 			mac: L("meta+w"),

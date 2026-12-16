@@ -2147,6 +2147,9 @@ msgstr "活動會話"
 msgid "Activity"
 msgstr "動態"
 
+msgid "Actual Size"
+msgstr "實際大小"
+
 msgid "Adaptive layout mapping"
 msgstr "自適應佈局對映"
 
@@ -8294,6 +8297,15 @@ msgstr "拖曳以重新排序"
 msgid "Drag workspaces to reorder in Manual order"
 msgstr "在手動排序中拖曳工作區以重新排列"
 
+msgid "Draw the side-by-side board at whatever size shows all of it at once"
+msgstr "以能一次看到整個看板的大小來繪製"
+
+msgid "Draw the side-by-side board larger, without changing what any tile holds"
+msgstr "把看板畫得更大，每一格裡的內容不變"
+
+msgid "Draw the side-by-side board smaller, so more of it is in the window at once"
+msgstr "把看板畫得更小，一眼能看到更多"
+
 msgid "Drawer"
 msgstr "抽屜"
 
@@ -9666,6 +9678,9 @@ msgstr "符合視窗"
 
 msgid "Fit the Board to the Window"
 msgstr "讓看板符合視窗"
+
+msgid "Fit the Whole Board in the Window"
+msgstr "讓整個看板裝進視窗"
 
 msgid "Fix all failing checks"
 msgstr "修復所有失敗的檢查"
@@ -25258,6 +25273,12 @@ msgstr "縮小"
 
 msgid "Zoom Out"
 msgstr "縮小"
+
+msgid "Zoom the Board In"
+msgstr "放大看板檢視"
+
+msgid "Zoom the Board Out"
+msgstr "縮小看板檢視"
 
 msgid "zsh"
 msgstr "zsh"

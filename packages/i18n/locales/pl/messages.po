@@ -2147,6 +2147,9 @@ msgstr "Aktywne sesje"
 msgid "Activity"
 msgstr "Aktywność"
 
+msgid "Actual Size"
+msgstr "Rozmiar rzeczywisty"
+
 msgid "Adaptive layout mapping"
 msgstr "Mapowanie do układu klawiatury"
 
@@ -8294,6 +8297,15 @@ msgstr "Przeciągnij, aby zmienić kolejność"
 msgid "Drag workspaces to reorder in Manual order"
 msgstr "Przeciągaj obszary robocze, aby zmienić kolejność w trybie ręcznym"
 
+msgid "Draw the side-by-side board at whatever size shows all of it at once"
+msgstr "Rysuj tablicę w rozmiarze, w którym widać ją całą naraz"
+
+msgid "Draw the side-by-side board larger, without changing what any tile holds"
+msgstr "Rysuj tablicę większą, nie zmieniając zawartości kafelków"
+
+msgid "Draw the side-by-side board smaller, so more of it is in the window at once"
+msgstr "Rysuj tablicę mniejszą, aby więcej mieściło się w oknie naraz"
+
 msgid "Drawer"
 msgstr "Szuflada"
 
@@ -9666,6 +9678,9 @@ msgstr "Dopasuj"
 
 msgid "Fit the Board to the Window"
 msgstr "Dopasuj tablicę do okna"
+
+msgid "Fit the Whole Board in the Window"
+msgstr "Zmieść całą tablicę w oknie"
 
 msgid "Fix all failing checks"
 msgstr "Napraw wszystkie nieudane kontrole"
@@ -25258,6 +25273,12 @@ msgstr "Pomniejsz"
 
 msgid "Zoom Out"
 msgstr "Pomniejsz"
+
+msgid "Zoom the Board In"
+msgstr "Przybliż tablicę"
+
+msgid "Zoom the Board Out"
+msgstr "Oddal tablicę"
 
 msgid "zsh"
 msgstr "zsh"

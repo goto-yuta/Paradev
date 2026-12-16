@@ -2147,6 +2147,9 @@ msgstr "Sesi aktif"
 msgid "Activity"
 msgstr "Aktivitas"
 
+msgid "Actual Size"
+msgstr "Ukuran asli"
+
 msgid "Adaptive layout mapping"
 msgstr "Pemetaan tata letak adaptif"
 
@@ -8294,6 +8297,15 @@ msgstr "Seret untuk mengurutkan ulang"
 msgid "Drag workspaces to reorder in Manual order"
 msgstr "Seret workspace untuk mengatur ulang dalam Urutan manual"
 
+msgid "Draw the side-by-side board at whatever size shows all of it at once"
+msgstr "Gambar papan pada ukuran yang menampilkan semuanya sekaligus"
+
+msgid "Draw the side-by-side board larger, without changing what any tile holds"
+msgstr "Gambar papan lebih besar, tanpa mengubah isi tiap petak"
+
+msgid "Draw the side-by-side board smaller, so more of it is in the window at once"
+msgstr "Gambar papan lebih kecil, agar lebih banyak terlihat sekaligus"
+
 msgid "Drawer"
 msgstr "Drawer"
 
@@ -9666,6 +9678,9 @@ msgstr "Sesuaikan"
 
 msgid "Fit the Board to the Window"
 msgstr "Paskan papan ke jendela"
+
+msgid "Fit the Whole Board in the Window"
+msgstr "Muatkan seluruh papan ke jendela"
 
 msgid "Fix all failing checks"
 msgstr "Perbaiki semua check yang gagal"
@@ -25258,6 +25273,12 @@ msgstr "Perkecil"
 
 msgid "Zoom Out"
 msgstr "Perkecil"
+
+msgid "Zoom the Board In"
+msgstr "Perbesar tampilan papan"
+
+msgid "Zoom the Board Out"
+msgstr "Perkecil tampilan papan"
 
 msgid "zsh"
 msgstr "zsh"

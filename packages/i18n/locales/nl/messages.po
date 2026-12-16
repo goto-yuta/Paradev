@@ -2147,6 +2147,9 @@ msgstr "Actieve sessies"
 msgid "Activity"
 msgstr "Activiteit"
 
+msgid "Actual Size"
+msgstr "Werkelijke grootte"
+
 msgid "Adaptive layout mapping"
 msgstr "Adaptieve toetsenbordindeling"
 
@@ -8294,6 +8297,15 @@ msgstr "Sleep om te herordenen"
 msgid "Drag workspaces to reorder in Manual order"
 msgstr "Sleep werkruimtes om ze te herordenen in Handmatige volgorde"
 
+msgid "Draw the side-by-side board at whatever size shows all of it at once"
+msgstr "Het bord tekenen op de grootte waarop het in één keer helemaal te zien is"
+
+msgid "Draw the side-by-side board larger, without changing what any tile holds"
+msgstr "Het bord groter tekenen, zonder iets aan de inhoud van de tegels te veranderen"
+
+msgid "Draw the side-by-side board smaller, so more of it is in the window at once"
+msgstr "Het bord kleiner tekenen, zodat er meer tegelijk in het venster past"
+
 msgid "Drawer"
 msgstr "Drawer"
 
@@ -9666,6 +9678,9 @@ msgstr "Passend"
 
 msgid "Fit the Board to the Window"
 msgstr "Bord op het venster passen"
+
+msgid "Fit the Whole Board in the Window"
+msgstr "Het hele bord in het venster passen"
 
 msgid "Fix all failing checks"
 msgstr "Alle mislukte checks fixen"
@@ -25258,6 +25273,12 @@ msgstr "Uitzoomen"
 
 msgid "Zoom Out"
 msgstr "Uitzoomen"
+
+msgid "Zoom the Board In"
+msgstr "Op het bord inzoomen"
+
+msgid "Zoom the Board Out"
+msgstr "Op het bord uitzoomen"
 
 msgid "zsh"
 msgstr "zsh"

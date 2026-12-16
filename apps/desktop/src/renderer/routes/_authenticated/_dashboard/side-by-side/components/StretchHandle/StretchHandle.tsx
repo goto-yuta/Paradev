@@ -23,11 +23,19 @@ export function StretchHandle({
 	axis,
 	minSize,
 	onSize,
+	scale = 1,
 }: {
 	/** "rows" sits under a row and is dragged down; "sides" beside a tile. */
 	axis: "rows" | "sides";
 	minSize: number;
 	onSize: (next: number) => void;
+	/**
+	 * What the board is being drawn at. Sizes are the board's own pixels
+	 * while a drag is measured in the window's, so at anything but life size
+	 * the two have to be converted — otherwise a board drawn at half size
+	 * would move an edge twice as far as the pointer went.
+	 */
+	scale?: number;
 }) {
 	const { t } = useLingui();
 	const edge = useRef<HTMLHRElement>(null);
@@ -41,7 +49,7 @@ export function StretchHandle({
 		const before = edge.current?.previousElementSibling;
 		if (!before) return minSize;
 		const box = before.getBoundingClientRect();
-		return Math.round(down ? box.height : box.width);
+		return Math.round((down ? box.height : box.width) / scale);
 	};
 	// biome-ignore lint/correctness/useExhaustiveDependencies: once, on mount.
 	useLayoutEffect(() => setShown(measure()), []);
@@ -59,7 +67,9 @@ export function StretchHandle({
 	const move = (event: PointerEvent<HTMLElement>) => {
 		const start = from.current;
 		if (!start) return;
-		const next = Math.max(minSize, start.size + (along(event) - start.at));
+		const next = Math.round(
+			Math.max(minSize, start.size + (along(event) - start.at) / scale),
+		);
 		setShown(next);
 		onSize(next);
 	};

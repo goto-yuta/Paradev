@@ -2147,6 +2147,9 @@ msgstr "Etkin oturumlar"
 msgid "Activity"
 msgstr "Etkinlik"
 
+msgid "Actual Size"
+msgstr "Gerçek boyut"
+
 msgid "Adaptive layout mapping"
 msgstr "Uyarlanabilir düzen eşlemesi"
 
@@ -8294,6 +8297,15 @@ msgstr "Sıralamak için sürükleyin"
 msgid "Drag workspaces to reorder in Manual order"
 msgstr "Manuel sıralamada yeniden düzenlemek için çalışma alanlarını sürükleyin"
 
+msgid "Draw the side-by-side board at whatever size shows all of it at once"
+msgstr "Panoyu tamamının bir anda göründüğü boyutta çiz"
+
+msgid "Draw the side-by-side board larger, without changing what any tile holds"
+msgstr "Panoyu daha büyük çiz, kutuların içindekileri değiştirmeden"
+
+msgid "Draw the side-by-side board smaller, so more of it is in the window at once"
+msgstr "Panoyu daha küçük çiz, böylece pencereye bir anda daha çoğu sığsın"
+
 msgid "Drawer"
 msgstr "Çekmece"
 
@@ -9666,6 +9678,9 @@ msgstr "Sığdır"
 
 msgid "Fit the Board to the Window"
 msgstr "Panoyu pencereye sığdır"
+
+msgid "Fit the Whole Board in the Window"
+msgstr "Panonun tamamını pencereye sığdır"
 
 msgid "Fix all failing checks"
 msgstr "Başarısız tüm kontrolleri düzelt"
@@ -25258,6 +25273,12 @@ msgstr "Uzaklaştır"
 
 msgid "Zoom Out"
 msgstr "Uzaklaştır"
+
+msgid "Zoom the Board In"
+msgstr "Panoyu yakınlaştır"
+
+msgid "Zoom the Board Out"
+msgstr "Panoyu uzaklaştır"
 
 msgid "zsh"
 msgstr "zsh"

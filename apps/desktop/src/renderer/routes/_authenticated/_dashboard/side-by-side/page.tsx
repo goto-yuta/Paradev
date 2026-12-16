@@ -17,6 +17,7 @@ import { useAccessibleWorkspaces } from "renderer/routes/_authenticated/_dashboa
 import { BoardSizeControls } from "./components/BoardSizeControls";
 import { SideBySideTile } from "./components/SideBySideTile";
 import { StretchHandle } from "./components/StretchHandle";
+import { useBoardCanvas } from "./hooks/useBoardCanvas";
 import {
 	MAX_TILES,
 	parseTileIds,
@@ -86,6 +87,7 @@ function useScreenful(ref: React.RefObject<HTMLDivElement | null>) {
 	const height = box?.height ?? window.innerHeight;
 	return {
 		boxWidth: Math.round(width),
+		boxHeight: Math.round(height),
 		perRow: Math.max(1, Math.floor(width / MIN_TILE_WIDTH)),
 		// Less the gap and the edge, so a single row lands exactly on the
 		// window instead of handing you a scrollbar for two stray pixels.
@@ -137,7 +139,12 @@ function SideBySidePage() {
 	// last touched is that tile; a split lands where you are looking.
 	const [focusedIndex, setFocusedIndex] = useState(0);
 	const boxRef = useRef<HTMLDivElement>(null);
-	const { boxWidth, perRow, rowHeight } = useScreenful(boxRef);
+	const contentRef = useRef<HTMLDivElement>(null);
+	const { boxWidth, boxHeight, perRow, rowHeight } = useScreenful(boxRef);
+	// Sizing the board and drawing it are two different things: the keys and
+	// the edges above give the tiles their room, and this draws whatever they
+	// came to, at whatever size you can see it at.
+	const canvas = useBoardCanvas({ viewport: boxRef, content: contentRef });
 	useBareContentCard();
 
 	const tiles = useMemo(() => {
@@ -261,6 +268,9 @@ function SideBySidePage() {
 	useHotkey("GROW_BOARD", () => stretchBoard(BOARD_STEP));
 	useHotkey("SHRINK_BOARD", () => stretchBoard(-BOARD_STEP));
 	useHotkey("FIT_BOARD", fitBoard);
+	useHotkey("ZOOM_BOARD_IN", canvas.zoomIn);
+	useHotkey("ZOOM_BOARD_OUT", canvas.zoomOut);
+	useHotkey("ZOOM_BOARD_FIT", canvas.fitWhole);
 
 	// One row: the tiles across it, each with an edge you can drag. The ones
 	// you have not touched divide what is left between them; past the
@@ -288,6 +298,7 @@ function SideBySidePage() {
 						<StretchHandle
 							axis="sides"
 							minSize={MIN_TILE_WIDTH}
+							scale={canvas.zoom}
 							onSize={(next) =>
 								setWidths((current) => ({ ...current, [index]: next }))
 							}
@@ -302,46 +313,83 @@ function SideBySidePage() {
 		// The strip sits outside what scrolls, so it stays put while the board
 		// is sent up and down past it.
 		<div className="flex h-full min-h-0 w-full min-w-0 grow flex-col">
+			{/* The window onto the board. Beyond the board is canvas — bare
+			    while the board is drawn smaller than the window — and a drag
+			    there moves the board, so the attribute marks it as such. */}
 			<div
 				ref={boxRef}
-				className="flex min-h-0 w-full min-w-0 grow flex-col gap-px overflow-auto bg-border"
-			>
-				{tiles.length === 0 ? (
-					<div className="flex flex-1 flex-col items-center justify-center gap-3 text-muted-foreground text-sm">
-						<Trans>No tiles. Add one to get started.</Trans>
-						<Button
-							type="button"
-							size="sm"
-							onClick={() => setTiles(withTileAdded(tiles))}
-						>
-							<LuPlus aria-hidden="true" />
-							<Trans>Add a tile</Trans>
-						</Button>
-					</div>
-				) : tiles.length === 1 ? (
-					<div className="min-h-0 flex-1">{tileAt(0)}</div>
-				) : (
-					rows.map((row) => {
-						const set = heights[row.start];
-						return (
-							<Fragment key={`row-${row.start}`}>
-								<div
-									className="flex shrink-0"
-									style={{ height: `${set ?? rowHeight}px` }}
-								>
-									{rowBody(row)}
-								</div>
-								<StretchHandle
-									axis="rows"
-									minSize={MIN_TILE_HEIGHT}
-									onSize={(next) =>
-										setHeights((current) => ({ ...current, [row.start]: next }))
-									}
-								/>
-							</Fragment>
-						);
-					})
+				data-board-canvas=""
+				className={cn(
+					"min-h-0 w-full min-w-0 grow overflow-auto bg-shell-frame",
+					canvas.panning && "cursor-grabbing select-none",
 				)}
+				{...canvas.viewportHandlers}
+			>
+				{/* What is scrolled is the board's own size times what it is
+				    drawn at. The board inside is scaled from its top left, so
+				    scrolling and scaling never have to agree on an origin. */}
+				<div
+					data-board-canvas=""
+					style={{
+						width: `${Math.round(canvas.natural.width * canvas.zoom)}px`,
+						height: `${Math.round(canvas.natural.height * canvas.zoom)}px`,
+					}}
+				>
+					<div
+						ref={contentRef}
+						className="flex flex-col gap-px bg-border"
+						style={{
+							// Laid out at the window's size whatever it is drawn at:
+							// that is what keeps the tiles and the terminals from
+							// rearranging themselves every time you pull back.
+							width: `${boxWidth}px`,
+							minHeight: `${boxHeight}px`,
+							transform: `scale(${canvas.zoom})`,
+							transformOrigin: "0 0",
+						}}
+					>
+						{tiles.length === 0 ? (
+							<div className="flex flex-1 flex-col items-center justify-center gap-3 text-muted-foreground text-sm">
+								<Trans>No tiles. Add one to get started.</Trans>
+								<Button
+									type="button"
+									size="sm"
+									onClick={() => setTiles(withTileAdded(tiles))}
+								>
+									<LuPlus aria-hidden="true" />
+									<Trans>Add a tile</Trans>
+								</Button>
+							</div>
+						) : tiles.length === 1 ? (
+							<div className="min-h-0 flex-1">{tileAt(0)}</div>
+						) : (
+							rows.map((row) => {
+								const set = heights[row.start];
+								return (
+									<Fragment key={`row-${row.start}`}>
+										<div
+											className="flex shrink-0"
+											style={{ height: `${set ?? rowHeight}px` }}
+										>
+											{rowBody(row)}
+										</div>
+										<StretchHandle
+											axis="rows"
+											minSize={MIN_TILE_HEIGHT}
+											scale={canvas.zoom}
+											onSize={(next) =>
+												setHeights((current) => ({
+													...current,
+													[row.start]: next,
+												}))
+											}
+										/>
+									</Fragment>
+								);
+							})
+						)}
+					</div>
+				</div>
 			</div>
 			<BoardSizeControls
 				onGrow={() => stretchBoard(BOARD_STEP)}
@@ -349,6 +397,11 @@ function SideBySidePage() {
 				onFit={fitBoard}
 				canFit={isStretched}
 				canSize={tiles.length > 1}
+				zoom={canvas.zoom}
+				onZoomIn={canvas.zoomIn}
+				onZoomOut={canvas.zoomOut}
+				onActualSize={canvas.actualSize}
+				onFitWhole={canvas.fitWhole}
 			/>
 		</div>
 	);

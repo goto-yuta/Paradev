@@ -2147,6 +2147,9 @@ msgstr "Aktivní relace"
 msgid "Activity"
 msgstr "Aktivita"
 
+msgid "Actual Size"
+msgstr "Skutečná velikost"
+
 msgid "Adaptive layout mapping"
 msgstr "Mapování podle rozložení klávesnice"
 
@@ -8294,6 +8297,15 @@ msgstr "Přetažením změníte pořadí"
 msgid "Drag workspaces to reorder in Manual order"
 msgstr "Přetažením pracovních prostorů změníte pořadí v ručním řazení"
 
+msgid "Draw the side-by-side board at whatever size shows all of it at once"
+msgstr "Vykreslit tabuli ve velikosti, v níž je vidět celá najednou"
+
+msgid "Draw the side-by-side board larger, without changing what any tile holds"
+msgstr "Vykreslit tabuli větší, aniž by se změnil obsah dlaždic"
+
+msgid "Draw the side-by-side board smaller, so more of it is in the window at once"
+msgstr "Vykreslit tabuli menší, aby se jí do okna vešlo víc naráz"
+
 msgid "Drawer"
 msgstr "Drawer"
 
@@ -9666,6 +9678,9 @@ msgstr "Přizpůsobit"
 
 msgid "Fit the Board to the Window"
 msgstr "Přizpůsobit tabuli oknu"
+
+msgid "Fit the Whole Board in the Window"
+msgstr "Vejít celou tabuli do okna"
 
 msgid "Fix all failing checks"
 msgstr "Opravit všechny selhávající kontroly"
@@ -25258,6 +25273,12 @@ msgstr "Oddálit"
 
 msgid "Zoom Out"
 msgstr "Oddálit"
+
+msgid "Zoom the Board In"
+msgstr "Přiblížit tabuli"
+
+msgid "Zoom the Board Out"
+msgstr "Oddálit tabuli"
 
 msgid "zsh"
 msgstr "zsh"

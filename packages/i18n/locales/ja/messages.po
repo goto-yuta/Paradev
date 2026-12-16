@@ -2147,6 +2147,9 @@ msgstr "アクティブなセッション"
 msgid "Activity"
 msgstr "アクティビティ"
 
+msgid "Actual Size"
+msgstr "実寸"
+
 msgid "Adaptive layout mapping"
 msgstr "アダプティブレイアウトマッピング"
 
@@ -8294,6 +8297,15 @@ msgstr "ドラッグして並べ替え"
 msgid "Drag workspaces to reorder in Manual order"
 msgstr "手動順ではワークスペースをドラッグして並べ替え"
 
+msgid "Draw the side-by-side board at whatever size shows all of it at once"
+msgstr "板の全体が一度に見える大きさで描きます"
+
+msgid "Draw the side-by-side board larger, without changing what any tile holds"
+msgstr "並べた板を大きく描きます。枠の中身は変えません"
+
+msgid "Draw the side-by-side board smaller, so more of it is in the window at once"
+msgstr "並べた板を小さく描き、一度に見える範囲を広げます"
+
 msgid "Drawer"
 msgstr "Drawer"
 
@@ -9666,6 +9678,9 @@ msgstr "全体表示"
 
 msgid "Fit the Board to the Window"
 msgstr "板を窓に合わせる"
+
+msgid "Fit the Whole Board in the Window"
+msgstr "板の全体を窓に収める"
 
 msgid "Fix all failing checks"
 msgstr "失敗したチェックをすべて修正"
@@ -25258,6 +25273,12 @@ msgstr "縮小"
 
 msgid "Zoom Out"
 msgstr "縮小"
+
+msgid "Zoom the Board In"
+msgstr "板を大きく描く"
+
+msgid "Zoom the Board Out"
+msgstr "板を小さく描く"
 
 msgid "zsh"
 msgstr "zsh"

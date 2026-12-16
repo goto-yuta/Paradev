@@ -2147,6 +2147,9 @@ msgstr "Sessões ativas"
 msgid "Activity"
 msgstr "Atividade"
 
+msgid "Actual Size"
+msgstr "Tamanho real"
+
 msgid "Adaptive layout mapping"
 msgstr "Mapeamento adaptativo do layout"
 
@@ -8294,6 +8297,15 @@ msgstr "Arraste para reordenar"
 msgid "Drag workspaces to reorder in Manual order"
 msgstr "Arraste as áreas de trabalho para reordenar na ordem manual"
 
+msgid "Draw the side-by-side board at whatever size shows all of it at once"
+msgstr "Desenhar o quadro no tamanho em que ele aparece inteiro de uma vez"
+
+msgid "Draw the side-by-side board larger, without changing what any tile holds"
+msgstr "Desenhar o quadro maior, sem mudar o que há em cada painel"
+
+msgid "Draw the side-by-side board smaller, so more of it is in the window at once"
+msgstr "Desenhar o quadro menor, para ver mais de uma vez"
+
 msgid "Drawer"
 msgstr "Drawer"
 
@@ -9666,6 +9678,9 @@ msgstr "Ajustar"
 
 msgid "Fit the Board to the Window"
 msgstr "Ajustar o quadro à janela"
+
+msgid "Fit the Whole Board in the Window"
+msgstr "Encaixar o quadro inteiro na janela"
 
 msgid "Fix all failing checks"
 msgstr "Corrigir todas as verificações com falha"
@@ -25258,6 +25273,12 @@ msgstr "Diminuir zoom"
 
 msgid "Zoom Out"
 msgstr "Diminuir zoom"
+
+msgid "Zoom the Board In"
+msgstr "Aproximar o quadro"
+
+msgid "Zoom the Board Out"
+msgstr "Afastar o quadro"
 
 msgid "zsh"
 msgstr "zsh"

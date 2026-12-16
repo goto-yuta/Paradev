@@ -2147,6 +2147,9 @@ msgstr "Active sessions"
 msgid "Activity"
 msgstr "Activity"
 
+msgid "Actual Size"
+msgstr "Actual Size"
+
 msgid "Adaptive layout mapping"
 msgstr "Adaptive layout mapping"
 
@@ -8294,6 +8297,15 @@ msgstr "Drag to reorder"
 msgid "Drag workspaces to reorder in Manual order"
 msgstr "Drag workspaces to reorder in Manual order"
 
+msgid "Draw the side-by-side board at whatever size shows all of it at once"
+msgstr "Draw the side-by-side board at whatever size shows all of it at once"
+
+msgid "Draw the side-by-side board larger, without changing what any tile holds"
+msgstr "Draw the side-by-side board larger, without changing what any tile holds"
+
+msgid "Draw the side-by-side board smaller, so more of it is in the window at once"
+msgstr "Draw the side-by-side board smaller, so more of it is in the window at once"
+
 msgid "Drawer"
 msgstr "Drawer"
 
@@ -9666,6 +9678,9 @@ msgstr "Fit"
 
 msgid "Fit the Board to the Window"
 msgstr "Fit the Board to the Window"
+
+msgid "Fit the Whole Board in the Window"
+msgstr "Fit the Whole Board in the Window"
 
 msgid "Fix all failing checks"
 msgstr "Fix all failing checks"
@@ -25258,6 +25273,12 @@ msgstr "Zoom out"
 
 msgid "Zoom Out"
 msgstr "Zoom Out"
+
+msgid "Zoom the Board In"
+msgstr "Zoom the Board In"
+
+msgid "Zoom the Board Out"
+msgstr "Zoom the Board Out"
 
 msgid "zsh"
 msgstr "zsh"

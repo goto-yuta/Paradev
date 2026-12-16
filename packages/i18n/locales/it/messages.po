@@ -2147,6 +2147,9 @@ msgstr "Sessioni attive"
 msgid "Activity"
 msgstr "Attività"
 
+msgid "Actual Size"
+msgstr "Dimensione reale"
+
 msgid "Adaptive layout mapping"
 msgstr "Mappatura adattiva del layout"
 
@@ -8294,6 +8297,15 @@ msgstr "Trascina per riordinare"
 msgid "Drag workspaces to reorder in Manual order"
 msgstr "Trascina i workspace per riordinarli in Ordine manuale"
 
+msgid "Draw the side-by-side board at whatever size shows all of it at once"
+msgstr "Disegna la lavagna alla dimensione che la mostra tutta in una volta"
+
+msgid "Draw the side-by-side board larger, without changing what any tile holds"
+msgstr "Disegna la lavagna più grande, senza cambiare il contenuto dei riquadri"
+
+msgid "Draw the side-by-side board smaller, so more of it is in the window at once"
+msgstr "Disegna la lavagna più piccola, così ne entra di più nella finestra"
+
 msgid "Drawer"
 msgstr "Drawer"
 
@@ -9666,6 +9678,9 @@ msgstr "Adatta"
 
 msgid "Fit the Board to the Window"
 msgstr "Adatta la lavagna alla finestra"
+
+msgid "Fit the Whole Board in the Window"
+msgstr "Fai stare tutta la lavagna nella finestra"
 
 msgid "Fix all failing checks"
 msgstr "Correggi tutti i controlli falliti"
@@ -25258,6 +25273,12 @@ msgstr "Zoom indietro"
 
 msgid "Zoom Out"
 msgstr "Zoom indietro"
+
+msgid "Zoom the Board In"
+msgstr "Avvicina la lavagna"
+
+msgid "Zoom the Board Out"
+msgstr "Allontana la lavagna"
 
 msgid "zsh"
 msgstr "zsh"

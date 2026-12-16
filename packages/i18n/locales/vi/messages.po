@@ -2147,6 +2147,9 @@ msgstr "Phiên đang hoạt động"
 msgid "Activity"
 msgstr "Hoạt động"
 
+msgid "Actual Size"
+msgstr "Kích thước thật"
+
 msgid "Adaptive layout mapping"
 msgstr "Ánh xạ theo bố cục bàn phím"
 
@@ -8294,6 +8297,15 @@ msgstr "Kéo để sắp xếp lại"
 msgid "Drag workspaces to reorder in Manual order"
 msgstr "Kéo workspace để sắp xếp lại trong Thứ tự thủ công"
 
+msgid "Draw the side-by-side board at whatever size shows all of it at once"
+msgstr "Vẽ bảng ở kích thước thấy được toàn bộ cùng lúc"
+
+msgid "Draw the side-by-side board larger, without changing what any tile holds"
+msgstr "Vẽ bảng to hơn, không thay đổi nội dung trong mỗi ô"
+
+msgid "Draw the side-by-side board smaller, so more of it is in the window at once"
+msgstr "Vẽ bảng nhỏ hơn, để thấy được nhiều hơn trong một lần"
+
 msgid "Drawer"
 msgstr "Drawer"
 
@@ -9666,6 +9678,9 @@ msgstr "Vừa khung"
 
 msgid "Fit the Board to the Window"
 msgstr "Vừa bảng với cửa sổ"
+
+msgid "Fit the Whole Board in the Window"
+msgstr "Cho cả bảng vừa cửa sổ"
 
 msgid "Fix all failing checks"
 msgstr "Sửa mọi check đang lỗi"
@@ -25258,6 +25273,12 @@ msgstr "Thu nhỏ"
 
 msgid "Zoom Out"
 msgstr "Thu nhỏ"
+
+msgid "Zoom the Board In"
+msgstr "Phóng gần bảng"
+
+msgid "Zoom the Board Out"
+msgstr "Thu xa bảng"
 
 msgid "zsh"
 msgstr "zsh"

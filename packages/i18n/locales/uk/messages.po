@@ -2141,6 +2141,9 @@ msgstr "Активні сеанси"
 msgid "Activity"
 msgstr "Активність"
 
+msgid "Actual Size"
+msgstr "Справжній розмір"
+
 msgid "Adaptive layout mapping"
 msgstr "Адаптивне зіставлення розкладки"
 
@@ -8288,6 +8291,15 @@ msgstr "Перетягніть, щоб змінити порядок"
 msgid "Drag workspaces to reorder in Manual order"
 msgstr "Перетягуйте робочі простори, щоб змінити їхній порядок у режимі «Ручний порядок»"
 
+msgid "Draw the side-by-side board at whatever size shows all of it at once"
+msgstr "Малювати дошку в розмірі, за якого її видно цілком"
+
+msgid "Draw the side-by-side board larger, without changing what any tile holds"
+msgstr "Малювати дошку більшою, не змінюючи вміст плиток"
+
+msgid "Draw the side-by-side board smaller, so more of it is in the window at once"
+msgstr "Малювати дошку дрібнішою, щоб у вікно вміщалося більше одразу"
+
 msgid "Drawer"
 msgstr "Висувна панель"
 
@@ -9660,6 +9672,9 @@ msgstr "За розміром"
 
 msgid "Fit the Board to the Window"
 msgstr "Підігнати дошку під вікно"
+
+msgid "Fit the Whole Board in the Window"
+msgstr "Умістити всю дошку у вікні"
 
 msgid "Fix all failing checks"
 msgstr "Виправити всі невдалі перевірки"
@@ -25252,6 +25267,12 @@ msgstr "Зменшити"
 
 msgid "Zoom Out"
 msgstr "Зменшити"
+
+msgid "Zoom the Board In"
+msgstr "Наблизити дошку"
+
+msgid "Zoom the Board Out"
+msgstr "Віддалити дошку"
 
 msgid "zsh"
 msgstr "zsh"

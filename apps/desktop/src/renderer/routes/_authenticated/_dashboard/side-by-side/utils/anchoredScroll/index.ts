@@ -1,0 +1,1 @@
+export { anchoredScroll } from "./anchoredScroll";

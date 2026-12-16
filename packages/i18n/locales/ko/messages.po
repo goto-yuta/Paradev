@@ -2147,6 +2147,9 @@ msgstr "활성 세션"
 msgid "Activity"
 msgstr "활동"
 
+msgid "Actual Size"
+msgstr "실제 크기"
+
 msgid "Adaptive layout mapping"
 msgstr "적응형 레이아웃 매핑"
 
@@ -8294,6 +8297,15 @@ msgstr "끌어서 순서 변경"
 msgid "Drag workspaces to reorder in Manual order"
 msgstr "수동 정렬에서 워크스페이스를 드래그하여 순서 변경"
 
+msgid "Draw the side-by-side board at whatever size shows all of it at once"
+msgstr "보드 전체가 한 번에 보이는 크기로 그립니다"
+
+msgid "Draw the side-by-side board larger, without changing what any tile holds"
+msgstr "보드를 크게 그립니다. 칸의 내용은 그대로입니다"
+
+msgid "Draw the side-by-side board smaller, so more of it is in the window at once"
+msgstr "보드를 작게 그려, 한 번에 더 많이 보이게 합니다"
+
 msgid "Drawer"
 msgstr "드로어"
 
@@ -9666,6 +9678,9 @@ msgstr "맞춤"
 
 msgid "Fit the Board to the Window"
 msgstr "보드를 창에 맞추기"
+
+msgid "Fit the Whole Board in the Window"
+msgstr "보드 전체를 창에 담기"
 
 msgid "Fix all failing checks"
 msgstr "실패한 검사 모두 고치기"
@@ -25258,6 +25273,12 @@ msgstr "축소"
 
 msgid "Zoom Out"
 msgstr "축소"
+
+msgid "Zoom the Board In"
+msgstr "보드를 크게 보기"
+
+msgid "Zoom the Board Out"
+msgstr "보드를 작게 보기"
 
 msgid "zsh"
 msgstr "zsh"

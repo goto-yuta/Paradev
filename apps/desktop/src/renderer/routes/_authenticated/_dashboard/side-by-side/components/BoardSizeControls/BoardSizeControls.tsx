@@ -1,11 +1,18 @@
 import { useLingui } from "@lingui/react/macro";
 import { Button } from "@superset/ui/button";
-import { LuMinus, LuPlus, LuScan } from "react-icons/lu";
+import {
+	LuMaximize,
+	LuMinus,
+	LuPlus,
+	LuScan,
+	LuZoomIn,
+	LuZoomOut,
+} from "react-icons/lu";
 import { HotkeyTooltip } from "renderer/hotkeys";
 
 /**
- * How big the board is, as three buttons: one thin strip along the bottom
- * of the board, which is the board's own and nothing else's.
+ * How big the board is and how big it is drawn, as one thin strip along the
+ * bottom of the board, which is the board's own and nothing else's.
  *
  * The window's title bar would have cost no room at all, and that is where
  * these first went. It is not the board's to use: every tile draws a
@@ -17,9 +24,16 @@ import { HotkeyTooltip } from "renderer/hotkeys";
  * So: a strip, once for the whole board rather than once per repository,
  * and only while there is more than one tile to size.
  *
- * The keys do the same work (`GROW_BOARD`, `SHRINK_BOARD`, `FIT_BOARD`) and
- * the tooltips say which, so the buttons teach them rather than replace
- * them.
+ * Two groups, because they are two different things and the names for them
+ * are easily confused. Size gives the tiles more room and is what the board
+ * then is. Zoom only draws it nearer or further off — nothing reflows, no
+ * terminal changes its columns — which is the only way to see a board that
+ * has been grown past the window. The percentage is the one place either is
+ * written down, which is why it is a button: pressing it is life size.
+ *
+ * The keys do the same work (`GROW_BOARD`, `SHRINK_BOARD`, `FIT_BOARD`,
+ * `ZOOM_BOARD_IN`, `ZOOM_BOARD_OUT`, `ZOOM_BOARD_FIT`) and the tooltips say
+ * which, so the buttons teach them rather than replace them.
  */
 export function BoardSizeControls({
 	onGrow,
@@ -27,6 +41,11 @@ export function BoardSizeControls({
 	onFit,
 	canFit,
 	canSize,
+	zoom,
+	onZoomIn,
+	onZoomOut,
+	onActualSize,
+	onFitWhole,
 }: {
 	onGrow: () => void;
 	onShrink: () => void;
@@ -38,6 +57,12 @@ export function BoardSizeControls({
 	 * no size to set, so the strip is not there to be explained away.
 	 */
 	canSize: boolean;
+	/** What the board is drawn at. 1 is life size. */
+	zoom: number;
+	onZoomIn: () => void;
+	onZoomOut: () => void;
+	onActualSize: () => void;
+	onFitWhole: () => void;
 }) {
 	const { t } = useLingui();
 	if (!canSize) return null;
@@ -78,6 +103,52 @@ export function BoardSizeControls({
 					onClick={onFit}
 				>
 					<LuScan aria-hidden="true" />
+				</Button>
+			</HotkeyTooltip>
+			<span aria-hidden="true" className="mx-1 h-4 w-px bg-border" />
+			<HotkeyTooltip id="ZOOM_BOARD_OUT" side="top">
+				<Button
+					type="button"
+					size="icon-sm"
+					variant="ghost"
+					aria-label={t({ message: "Zoom the Board Out" })}
+					onClick={onZoomOut}
+				>
+					<LuZoomOut aria-hidden="true" />
+				</Button>
+			</HotkeyTooltip>
+			{/* Not a readout with a reset beside it: the number is the button,
+			    the way it is in the drawing programs. */}
+			<Button
+				type="button"
+				size="sm"
+				variant="ghost"
+				className="h-6 px-1.5 font-normal text-muted-foreground text-xs tabular-nums"
+				aria-label={t({ message: "Actual Size" })}
+				onClick={onActualSize}
+			>
+				{`${Math.round(zoom * 100)}%`}
+			</Button>
+			<HotkeyTooltip id="ZOOM_BOARD_IN" side="top">
+				<Button
+					type="button"
+					size="icon-sm"
+					variant="ghost"
+					aria-label={t({ message: "Zoom the Board In" })}
+					onClick={onZoomIn}
+				>
+					<LuZoomIn aria-hidden="true" />
+				</Button>
+			</HotkeyTooltip>
+			<HotkeyTooltip id="ZOOM_BOARD_FIT" side="top">
+				<Button
+					type="button"
+					size="icon-sm"
+					variant="ghost"
+					aria-label={t({ message: "Fit the Whole Board in the Window" })}
+					onClick={onFitWhole}
+				>
+					<LuMaximize aria-hidden="true" />
 				</Button>
 			</HotkeyTooltip>
 		</div>
