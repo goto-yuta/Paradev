@@ -412,7 +412,14 @@ function SideBySidePage() {
 									// only when a row is wider, so the surface reaches the
 									// far edge of what is standing on it.
 									width: `${boardWidth}px`,
-									minHeight: `${boxHeight}px`,
+									// And as tall as the rows standing on it. A windowful
+									// is the floor only where there are no rows to measure:
+									// a single tile and the empty board are told to fill
+									// what they are given, so without it they collapse.
+									// With rows, the floor would leave a slab of bare board
+									// under the last one — which, drawn small, reads as a
+									// second background rather than as empty room.
+									minHeight: tiles.length <= 1 ? `${boxHeight}px` : undefined,
 									transform: `scale(${canvas.zoom})`,
 									transformOrigin: "0 0",
 								}}
