@@ -60,6 +60,8 @@ const MIN_TILE_WIDTH = 520;
 const MIN_TILE_HEIGHT = 340;
 /** The gap under a row plus the edge that sits in it. */
 const ROW_CHROME = 2;
+/** The edge that follows every tile across a row. One line wide. */
+const SIDE_EDGE = 1;
 /** One press of grow or shrink. Enough to see, small enough to aim. */
 const BOARD_STEP = 120;
 
@@ -291,6 +293,34 @@ function SideBySidePage() {
 	const isStretched =
 		Object.keys(heights).length > 0 || Object.keys(widths).length > 0;
 
+	/**
+	 * How wide the board itself is.
+	 *
+	 * Normally the window's width: the board is laid out at the window's
+	 * size so that drawing it smaller never rearranges it. But a tile
+	 * dragged past the edge makes its row wider than that, and the row is
+	 * what you see — so the board has to be as wide as its widest row, or
+	 * its surface stops short and the row sticks out over bare canvas.
+	 *
+	 * A tile nobody has dragged shares what is left and can be pressed down
+	 * to `MIN_TILE_WIDTH`, which is as narrow as it can be made; that is
+	 * what it contributes here.
+	 */
+	const boardWidth = useMemo(() => {
+		// One tile is drawn on its own, without rows or edges, and simply
+		// fills the window whatever width it has been given elsewhere.
+		if (tiles.length <= 1) return boxWidth;
+		const widest = rows.reduce((wide, row) => {
+			const needed = row.items.reduce(
+				(sum, _item, inRow) =>
+					sum + (widths[row.start + inRow] ?? MIN_TILE_WIDTH) + SIDE_EDGE,
+				0,
+			);
+			return Math.max(wide, needed);
+		}, 0);
+		return Math.max(boxWidth, Math.ceil(widest));
+	}, [rows, widths, boxWidth, tiles.length]);
+
 	useHotkey("GROW_BOARD", () => stretchBoard(BOARD_STEP));
 	useHotkey("SHRINK_BOARD", () => stretchBoard(-BOARD_STEP));
 	useHotkey("FIT_BOARD", fitBoard);
@@ -348,7 +378,7 @@ function SideBySidePage() {
 						ref={boxRef}
 						data-board-canvas=""
 						className={cn(
-							"min-h-0 w-full min-w-0 grow overflow-auto bg-shell-frame",
+							"min-h-0 w-full min-w-0 grow overflow-auto bg-board-canvas",
 							canvas.panning && "cursor-grabbing select-none",
 						)}
 						{...canvas.viewportHandlers}
@@ -358,6 +388,10 @@ function SideBySidePage() {
 						    scrolling and scaling never have to agree on an origin. */}
 						<div
 							data-board-canvas=""
+							// Drawn around the board rather than on it: a line and a
+							// shadow at the window's scale, so the board keeps a visible
+							// edge against the canvas however small it is drawn.
+							className="shadow-2xl ring-1 ring-border"
 							style={{
 								width: `${Math.round(canvas.natural.width * canvas.zoom)}px`,
 								height: `${Math.round(canvas.natural.height * canvas.zoom)}px`,
@@ -374,8 +408,10 @@ function SideBySidePage() {
 								style={{
 									// Laid out at the window's size whatever it is drawn at:
 									// that is what keeps the tiles and the terminals from
-									// rearranging themselves every time you pull back.
-									width: `${boxWidth}px`,
+									// rearranging themselves every time you pull back. Wider
+									// only when a row is wider, so the surface reaches the
+									// far edge of what is standing on it.
+									width: `${boardWidth}px`,
 									minHeight: `${boxHeight}px`,
 									transform: `scale(${canvas.zoom})`,
 									transformOrigin: "0 0",

@@ -84,6 +84,12 @@
 	   mixed from the theme so custom themes keep frame > sidebar > panes.
 	   TitleBar's shellFrameColor repeats the frame mix for the window controls. */
 	--shell-frame: color-mix(in oklab, var(--foreground) 15%, var(--background));
+	/* What the board is laid on where the board itself does not reach.
+	   Darker than every pane, so a board drawn smaller than the window reads
+	   as a sheet resting on something rather than as a pane that failed to
+	   fill. Mixed towards black, which is away from the panes in a dark
+	   theme and towards a grey table in a light one. */
+	--board-canvas: color-mix(in oklab, var(--background) 86%, black);
 	--shell-sidebar: color-mix(in oklab, var(--foreground) 5%, var(--background));
 	/* The open tab on the frame: lighter than the frame in dark themes. */
 	--shell-tab-selected: color-mix(
@@ -180,6 +186,7 @@
 	--radius-lg: var(--radius);
 	--radius-xl: calc(var(--radius) + 4px);
 	--color-shell-frame: var(--shell-frame);
+	--color-board-canvas: var(--board-canvas);
 	--color-sidebar: var(--sidebar);
 	--color-sidebar-foreground: var(--sidebar-foreground);
 	--color-sidebar-primary: var(--sidebar-primary);
