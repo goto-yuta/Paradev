@@ -1,5 +1,11 @@
 import { Trans } from "@lingui/react/macro";
 import { Button } from "@superset/ui/button";
+import {
+	ContextMenu,
+	ContextMenuContent,
+	ContextMenuItem,
+	ContextMenuTrigger,
+} from "@superset/ui/context-menu";
 import { cn } from "@superset/ui/utils";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import {
@@ -14,6 +20,7 @@ import { LuPlus } from "react-icons/lu";
 import { useHotkey } from "renderer/hotkeys";
 import { useBareContentCard } from "renderer/routes/_authenticated/_dashboard/components/ContentCard";
 import { useAccessibleWorkspaces } from "renderer/routes/_authenticated/_dashboard/workspaces/hooks/useAccessibleWorkspaces";
+import { useOpenEmptyProjectModal } from "renderer/stores/add-repository-modal";
 import { BoardSizeControls } from "./components/BoardSizeControls";
 import { SideBySideTile } from "./components/SideBySideTile";
 import { StretchHandle } from "./components/StretchHandle";
@@ -145,6 +152,7 @@ function SideBySidePage() {
 	// the edges above give the tiles their room, and this draws whatever they
 	// came to, at whatever size you can see it at.
 	const canvas = useBoardCanvas({ viewport: boxRef, content: contentRef });
+	const openEmptyProject = useOpenEmptyProjectModal();
 	useBareContentCard();
 
 	const tiles = useMemo(() => {
@@ -200,6 +208,24 @@ function SideBySidePage() {
 			}}
 		/>
 	);
+
+	/**
+	 * Start a project from the canvas beside the board.
+	 *
+	 * The same modal the rest of the app opens, and then the board keeps you:
+	 * a project made while looking at the board should land on it, not send
+	 * you somewhere else to find it. The new tile is empty and focused, which
+	 * is the tile's own invitation to say what to start — and the project
+	 * just made is now in its list.
+	 */
+	const startProjectFromCanvas = async () => {
+		const made = await openEmptyProject();
+		// Closed without making one, or the board is already as wide as it
+		// goes: the project still exists, it simply has no tile here.
+		if (!made || tiles.length >= MAX_TILES) return;
+		setTiles(withTileAdded(tiles));
+		setFocusedIndex(tiles.length);
+	};
 
 	const rows = useMemo(() => chunk(tiles, perRow), [tiles, perRow]);
 	// A row you have sized keeps that height in pixels. One you have not is a
@@ -316,81 +342,98 @@ function SideBySidePage() {
 			{/* The window onto the board. Beyond the board is canvas — bare
 			    while the board is drawn smaller than the window — and a drag
 			    there moves the board, so the attribute marks it as such. */}
-			<div
-				ref={boxRef}
-				data-board-canvas=""
-				className={cn(
-					"min-h-0 w-full min-w-0 grow overflow-auto bg-shell-frame",
-					canvas.panning && "cursor-grabbing select-none",
-				)}
-				{...canvas.viewportHandlers}
-			>
-				{/* What is scrolled is the board's own size times what it is
-				    drawn at. The board inside is scaled from its top left, so
-				    scrolling and scaling never have to agree on an origin. */}
-				<div
-					data-board-canvas=""
-					style={{
-						width: `${Math.round(canvas.natural.width * canvas.zoom)}px`,
-						height: `${Math.round(canvas.natural.height * canvas.zoom)}px`,
-					}}
-				>
+			<ContextMenu>
+				<ContextMenuTrigger asChild>
 					<div
-						ref={contentRef}
-						className="flex flex-col gap-px bg-border"
-						style={{
-							// Laid out at the window's size whatever it is drawn at:
-							// that is what keeps the tiles and the terminals from
-							// rearranging themselves every time you pull back.
-							width: `${boxWidth}px`,
-							minHeight: `${boxHeight}px`,
-							transform: `scale(${canvas.zoom})`,
-							transformOrigin: "0 0",
-						}}
-					>
-						{tiles.length === 0 ? (
-							<div className="flex flex-1 flex-col items-center justify-center gap-3 text-muted-foreground text-sm">
-								<Trans>No tiles. Add one to get started.</Trans>
-								<Button
-									type="button"
-									size="sm"
-									onClick={() => setTiles(withTileAdded(tiles))}
-								>
-									<LuPlus aria-hidden="true" />
-									<Trans>Add a tile</Trans>
-								</Button>
-							</div>
-						) : tiles.length === 1 ? (
-							<div className="min-h-0 flex-1">{tileAt(0)}</div>
-						) : (
-							rows.map((row) => {
-								const set = heights[row.start];
-								return (
-									<Fragment key={`row-${row.start}`}>
-										<div
-											className="flex shrink-0"
-											style={{ height: `${set ?? rowHeight}px` }}
-										>
-											{rowBody(row)}
-										</div>
-										<StretchHandle
-											axis="rows"
-											minSize={MIN_TILE_HEIGHT}
-											scale={canvas.zoom}
-											onSize={(next) =>
-												setHeights((current) => ({
-													...current,
-													[row.start]: next,
-												}))
-											}
-										/>
-									</Fragment>
-								);
-							})
+						ref={boxRef}
+						data-board-canvas=""
+						className={cn(
+							"min-h-0 w-full min-w-0 grow overflow-auto bg-shell-frame",
+							canvas.panning && "cursor-grabbing select-none",
 						)}
+						{...canvas.viewportHandlers}
+					>
+						{/* What is scrolled is the board's own size times what it is
+						    drawn at. The board inside is scaled from its top left, so
+						    scrolling and scaling never have to agree on an origin. */}
+						<div
+							data-board-canvas=""
+							style={{
+								width: `${Math.round(canvas.natural.width * canvas.zoom)}px`,
+								height: `${Math.round(canvas.natural.height * canvas.zoom)}px`,
+							}}
+						>
+							{/* The right-click handler is a boundary, not a control: it
+							    keeps the canvas's menu from opening over the board, and the
+							    menus inside the tiles have already had the event by then. */}
+							{/* biome-ignore lint/a11y/noStaticElementInteractions: see above — this stops a menu rather than offering one. */}
+							<div
+								ref={contentRef}
+								onContextMenu={(event) => event.stopPropagation()}
+								className="flex flex-col gap-px bg-border"
+								style={{
+									// Laid out at the window's size whatever it is drawn at:
+									// that is what keeps the tiles and the terminals from
+									// rearranging themselves every time you pull back.
+									width: `${boxWidth}px`,
+									minHeight: `${boxHeight}px`,
+									transform: `scale(${canvas.zoom})`,
+									transformOrigin: "0 0",
+								}}
+							>
+								{tiles.length === 0 ? (
+									<div className="flex flex-1 flex-col items-center justify-center gap-3 text-muted-foreground text-sm">
+										<Trans>No tiles. Add one to get started.</Trans>
+										<Button
+											type="button"
+											size="sm"
+											onClick={() => setTiles(withTileAdded(tiles))}
+										>
+											<LuPlus aria-hidden="true" />
+											<Trans>Add a tile</Trans>
+										</Button>
+									</div>
+								) : tiles.length === 1 ? (
+									<div className="min-h-0 flex-1">{tileAt(0)}</div>
+								) : (
+									rows.map((row) => {
+										const set = heights[row.start];
+										return (
+											<Fragment key={`row-${row.start}`}>
+												<div
+													className="flex shrink-0"
+													style={{ height: `${set ?? rowHeight}px` }}
+												>
+													{rowBody(row)}
+												</div>
+												<StretchHandle
+													axis="rows"
+													minSize={MIN_TILE_HEIGHT}
+													scale={canvas.zoom}
+													onSize={(next) =>
+														setHeights((current) => ({
+															...current,
+															[row.start]: next,
+														}))
+													}
+												/>
+											</Fragment>
+										);
+									})
+								)}
+							</div>
+						</div>
 					</div>
-				</div>
-			</div>
+				</ContextMenuTrigger>
+				{/* Only the canvas opens this: the board itself keeps its own
+				    right-click, so a terminal's menu is still a terminal's. */}
+				<ContextMenuContent>
+					<ContextMenuItem onSelect={() => void startProjectFromCanvas()}>
+						<LuPlus aria-hidden="true" />
+						<Trans>New project</Trans>
+					</ContextMenuItem>
+				</ContextMenuContent>
+			</ContextMenu>
 			<BoardSizeControls
 				onGrow={() => stretchBoard(BOARD_STEP)}
 				onShrink={() => stretchBoard(-BOARD_STEP)}

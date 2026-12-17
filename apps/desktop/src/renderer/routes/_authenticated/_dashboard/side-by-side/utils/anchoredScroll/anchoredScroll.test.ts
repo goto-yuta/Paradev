@@ -35,8 +35,6 @@ describe("anchoredScroll", () => {
 		// board would have to come back past zero to keep that point still.
 		// The caller hands the number to the element, which clamps it, so the
 		// pointer stops being the anchor rather than the board going missing.
-		expect(anchoredScroll({ from: 1, to: 0.25, scroll: 0, at: 100 })).toBe(
-			-75,
-		);
+		expect(anchoredScroll({ from: 1, to: 0.25, scroll: 0, at: 100 })).toBe(-75);
 	});
 });
