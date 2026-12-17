@@ -6,6 +6,11 @@
 	},
 	"plugins": [
 		{
+			"name": "turn",
+			"source": "./plugins/turn",
+			"description": "Turn（この fork の手元ビルド）を入れる・更新する。clone から、組んで /Applications/Turn.app を入れ替えるところまで。"
+		},
+		{
 			"name": "superset",
 			"source": "./plugins/paradev",
 			"description": "Use Paradev (formerly Superset) to spawn agents, create workspaces, manage tasks, and schedule automations from Claude Code."

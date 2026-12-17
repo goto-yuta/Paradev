@@ -1,0 +1,18 @@
+{
+	"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+	"name": "turn",
+	"version": "0.1.0",
+	"description": "Turn（この fork の手元ビルド）を機械に入れる・更新する。道具を見て、取ってきて、組んで、/Applications/Turn.app を入れ替えるところまで。Turn 自身は自動更新しないので、更新の口はここ。",
+	"author": {
+		"name": "goto-yuta"
+	},
+	"repository": "https://github.com/goto-yuta/Paradev",
+	"license": "MIT",
+	"keywords": [
+		"turn",
+		"paradev",
+		"build",
+		"install",
+		"macos"
+	]
+}
