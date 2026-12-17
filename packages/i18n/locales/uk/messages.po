@@ -22411,6 +22411,9 @@ msgstr "Ця конфігурація недійсна: {0}"
 msgid "This conversation is too long for the model"
 msgstr "Ця розмова задовга для моделі"
 
+msgid "This copy was built here rather than downloaded, so it has nowhere to update from. Build it again to move it forward."
+msgstr "Ця копія зібрана тут, а не завантажена, тож оновлюватися їй немає звідки. Щоб оновити, зберіть її наново."
+
 msgid "This deletes the Dev and your chat with it, and takes it out of every group. It cannot be undone."
 msgstr "Dev і ваш чат із ним буде видалено, і його буде прибрано з усіх груп. Цю дію не можна скасувати."
 

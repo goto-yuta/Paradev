@@ -22417,6 +22417,9 @@ msgstr "Tato konfigurace je neplatná: {0}"
 msgid "This conversation is too long for the model"
 msgstr "Tato konverzace je pro model příliš dlouhá"
 
+msgid "This copy was built here rather than downloaded, so it has nowhere to update from. Build it again to move it forward."
+msgstr "Tato kopie byla sestavena zde, ne stažena, takže nemá odkud se aktualizovat. Posuneš ji dál novým sestavením."
+
 msgid "This deletes the Dev and your chat with it, and takes it out of every group. It cannot be undone."
 msgstr "Tím smažete Dev i váš chat s ním a odeberete ho ze všech skupin. Tuto akci nelze vrátit zpět."
 

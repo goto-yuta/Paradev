@@ -22417,6 +22417,9 @@ msgstr "이 구성이 올바르지 않습니다: {0}"
 msgid "This conversation is too long for the model"
 msgstr "이 대화는 모델이 처리하기에 너무 깁니다"
 
+msgid "This copy was built here rather than downloaded, so it has nowhere to update from. Build it again to move it forward."
+msgstr "이 사본은 내려받은 것이 아니라 여기서 만든 것이라, 업데이트를 받아올 곳이 없습니다. 새로 하려면 다시 빌드하세요."
+
 msgid "This deletes the Dev and your chat with it, and takes it out of every group. It cannot be undone."
 msgstr "Dev와 해당 채팅이 삭제되고 모든 그룹에서 제거됩니다. 이 작업은 되돌릴 수 없습니다."
 

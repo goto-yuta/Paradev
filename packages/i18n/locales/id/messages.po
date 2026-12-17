@@ -22417,6 +22417,9 @@ msgstr "Konfigurasi ini tidak valid: {0}"
 msgid "This conversation is too long for the model"
 msgstr "Percakapan ini terlalu panjang untuk model"
 
+msgid "This copy was built here rather than downloaded, so it has nowhere to update from. Build it again to move it forward."
+msgstr "Salinan ini dibangun di sini, bukan diunduh, jadi tidak ada sumber pembaruan. Bangun ulang untuk memperbaruinya."
+
 msgid "This deletes the Dev and your chat with it, and takes it out of every group. It cannot be undone."
 msgstr "Tindakan ini menghapus Dev dan chat Anda dengannya, serta mengeluarkannya dari semua grup. Tindakan ini tidak dapat dibatalkan."
 

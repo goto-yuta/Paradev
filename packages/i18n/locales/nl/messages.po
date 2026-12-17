@@ -22417,6 +22417,9 @@ msgstr "Deze configuratie is ongeldig: {0}"
 msgid "This conversation is too long for the model"
 msgstr "Dit gesprek is te lang voor het model"
 
+msgid "This copy was built here rather than downloaded, so it has nowhere to update from. Build it again to move it forward."
+msgstr "Deze kopie is hier gebouwd in plaats van gedownload, dus er is niets om vanaf bij te werken. Bouw hem opnieuw om verder te gaan."
+
 msgid "This deletes the Dev and your chat with it, and takes it out of every group. It cannot be undone."
 msgstr "Hiermee verwijder je de Dev en je chat ermee, en haal je hem uit alle groepen. Dit kan niet ongedaan worden gemaakt."
 

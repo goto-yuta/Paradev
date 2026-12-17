@@ -22417,6 +22417,9 @@ msgstr "此組態無效：{0}"
 msgid "This conversation is too long for the model"
 msgstr "此對話對模型來說太長了"
 
+msgid "This copy was built here rather than downloaded, so it has nowhere to update from. Build it again to move it forward."
+msgstr "這份副本是在本機建置的，不是下載來的，因此沒有可更新的來源。要更新，請重新建置。"
+
 msgid "This deletes the Dev and your chat with it, and takes it out of every group. It cannot be undone."
 msgstr "這會刪除該 Dev 以及你與它的聊天，並將它移出所有群組。此操作無法復原。"
 

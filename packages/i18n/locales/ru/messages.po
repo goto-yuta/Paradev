@@ -22417,6 +22417,9 @@ msgstr "Эта конфигурация недействительна: {0}"
 msgid "This conversation is too long for the model"
 msgstr "Этот разговор слишком длинный для модели"
 
+msgid "This copy was built here rather than downloaded, so it has nowhere to update from. Build it again to move it forward."
+msgstr "Эта копия собрана здесь, а не скачана, поэтому обновляться ей неоткуда. Чтобы обновить, соберите её заново."
+
 msgid "This deletes the Dev and your chat with it, and takes it out of every group. It cannot be undone."
 msgstr "Dev и ваш чат с ним будут удалены, и он будет убран из всех групп. Это действие нельзя отменить."
 

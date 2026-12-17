@@ -22417,6 +22417,9 @@ msgstr "Esta configuração é inválida: {0}"
 msgid "This conversation is too long for the model"
 msgstr "Esta conversa é longa demais para o modelo"
 
+msgid "This copy was built here rather than downloaded, so it has nowhere to update from. Build it again to move it forward."
+msgstr "Esta cópia foi compilada aqui em vez de baixada, então não há de onde atualizar. Compile de novo para avançar."
+
 msgid "This deletes the Dev and your chat with it, and takes it out of every group. It cannot be undone."
 msgstr "Isso exclui o Dev e seu chat com ele, e o remove de todos os grupos. Não é possível desfazer."
 

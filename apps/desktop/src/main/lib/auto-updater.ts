@@ -1,5 +1,6 @@
 import { EventEmitter } from "node:events";
-import { statfsSync } from "node:fs";
+import { existsSync, statfsSync } from "node:fs";
+import { join } from "node:path";
 import { msg } from "@lingui/core/macro";
 import * as Sentry from "@sentry/electron/main";
 import { i18n } from "@superset/i18n";
@@ -144,6 +145,35 @@ function releaseDownloadPromise(result: UpdateCheckResult | null): void {
 // way Squirrel does and skip the check.
 function isUpdateCheckDisabledByEnvironment(): boolean {
 	return PLATFORM.IS_MAC && process.env.DISABLE_UPDATE_CHECK !== undefined;
+}
+
+/**
+ * True for a build that has no feed to update from.
+ *
+ * electron-updater reads the feed out of `app-update.yml`, and
+ * electron-builder only writes that file for a build that publishes
+ * somewhere. A build made with `publish: null` has none, so every check ends
+ * in ENOENT — and the window wears a failed-update banner, with a Retry
+ * button, for something retrying cannot fix.
+ *
+ * Worth saying plainly, because that error was the only thing stopping it:
+ * the feed in the code above points at the upstream repository's latest
+ * release. A fork that is built locally and never published must not follow
+ * it — the "update" would replace this app with upstream's. So the test is
+ * not the fork's name but whether this build can update at all, which is the
+ * same question and true of any `publish: null` build.
+ *
+ * Asked each time rather than once at load: `process.resourcesPath` is only
+ * meaningful in a packaged app, and every caller has already turned
+ * development away.
+ */
+function isUpdateFeedMissingFromBuild(): boolean {
+	try {
+		return !existsSync(join(process.resourcesPath, "app-update.yml"));
+	} catch (error) {
+		log.info("[auto-updater] Could not look for app-update.yml:", error);
+		return true;
+	}
 }
 
 let currentStatus: AutoUpdateStatus = AUTO_UPDATE_STATUS.IDLE;
@@ -336,6 +366,10 @@ export function checkForUpdates(): void {
 		);
 		return;
 	}
+	if (isUpdateFeedMissingFromBuild()) {
+		log.info("[auto-updater] Check skipped: this build has no app-update.yml");
+		return;
+	}
 	if (isInstalling) {
 		log.info(`[auto-updater] Check skipped: ${stagedVersion} is installing`);
 		return;
@@ -383,6 +417,20 @@ export function checkForUpdatesInteractive(): void {
 			message: i18n._(
 				msg({
 					message: "Auto-updates are only available on macOS and Linux.",
+				}),
+			),
+		});
+		return;
+	}
+
+	if (isUpdateFeedMissingFromBuild()) {
+		dialog.showMessageBox({
+			type: "info",
+			title: i18n._(msg({ message: "Updates" })),
+			message: i18n._(
+				msg({
+					message:
+						"This copy was built here rather than downloaded, so it has nowhere to update from. Build it again to move it forward.",
 				}),
 			),
 		});
@@ -541,6 +589,12 @@ export function simulateError(): void {
 
 export function setupAutoUpdater(): void {
 	if (env.NODE_ENV === "development" || !IS_AUTO_UPDATE_PLATFORM) {
+		return;
+	}
+	if (isUpdateFeedMissingFromBuild()) {
+		log.info(
+			"[auto-updater] Not started: this build has no app-update.yml, so there is nothing to update from",
+		);
 		return;
 	}
 

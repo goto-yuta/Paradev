@@ -22417,6 +22417,9 @@ msgstr "Bu yapılandırma geçersiz: {0}"
 msgid "This conversation is too long for the model"
 msgstr "Bu konuşma model için fazla uzun"
 
+msgid "This copy was built here rather than downloaded, so it has nowhere to update from. Build it again to move it forward."
+msgstr "Bu kopya indirilmedi, burada derlendi; dolayısıyla güncelleme alacağı bir yer yok. İlerletmek için yeniden derleyin."
+
 msgid "This deletes the Dev and your chat with it, and takes it out of every group. It cannot be undone."
 msgstr "Bu işlem Dev'i ve onunla olan sohbetinizi siler ve onu tüm gruplardan çıkarır. Geri alınamaz."
 
