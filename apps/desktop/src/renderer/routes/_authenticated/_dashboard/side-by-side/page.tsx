@@ -10,6 +10,7 @@ import { cn } from "@superset/ui/utils";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import {
 	Fragment,
+	useCallback,
 	useEffect,
 	useLayoutEffect,
 	useMemo,
@@ -33,6 +34,7 @@ import {
 	withTileAt,
 	withTileRemoved,
 } from "./utils/tileIds";
+import { tileWidthKey, withTilePlaceKeys } from "./utils/tileWidthKeys";
 
 export const Route = createFileRoute(
 	"/_authenticated/_dashboard/side-by-side/",
@@ -107,16 +109,16 @@ function useScreenful(ref: React.RefObject<HTMLDivElement | null>) {
 const HEIGHTS_KEY = "side-by-side-row-heights";
 const WIDTHS_KEY = "side-by-side-tile-widths";
 
-function readSizes(key: string): Record<number, number> {
+function readSizes(key: string): Record<string, number> {
 	try {
 		const saved = localStorage.getItem(key);
 		if (!saved) return {};
 		const parsed: unknown = JSON.parse(saved);
 		if (typeof parsed !== "object" || parsed === null) return {};
 		return Object.fromEntries(
-			Object.entries(parsed as Record<string, unknown>)
-				.filter(([, value]) => typeof value === "number" && value > 0)
-				.map(([key, value]) => [Number(key), value as number]),
+			Object.entries(parsed as Record<string, unknown>).filter(
+				([, value]) => typeof value === "number" && value > 0,
+			) as [string, number][],
 		);
 	} catch {
 		// Unreadable or shut off: every row is a screenful again, and the
@@ -142,7 +144,12 @@ function chunk<T>(items: readonly T[], size: number) {
 function SideBySidePage() {
 	const navigate = useNavigate();
 	const search = Route.useSearch();
-	const { all } = useAccessibleWorkspaces();
+	// `status` asks each host what its agents are doing — one query per host,
+	// not one per tile. Without it the rows come back permanently idle, which
+	// is what a board of tiles that never lit up was: the frames were right
+	// and the state behind them was never fetched. Diff totals stay off; the
+	// board shows no churn numbers.
+	const { all } = useAccessibleWorkspaces({ liveState: "status" });
 	// Shortcuts are global, so exactly one tile answers them. The tile you
 	// last touched is that tile; a split lands where you are looking.
 	const [focusedIndex, setFocusedIndex] = useState(0);
@@ -229,7 +236,26 @@ function SideBySidePage() {
 	// screenful tall, so the top of the board fills the window and the rest
 	// is reached by scrolling — never by squashing what is already there.
 	const [heights, setHeights] = useState(() => readSizes(HEIGHTS_KEY));
-	const [widths, setWidths] = useState(() => readSizes(WIDTHS_KEY));
+	const [widths, setWidths] = useState(() =>
+		withTilePlaceKeys(readSizes(WIDTHS_KEY)),
+	);
+	/**
+	 * Which project each tile is showing — the name under which its width is
+	 * kept. A tile whose workspace is not on this device, or not yet picked,
+	 * has none, and falls back to its place on the board.
+	 */
+	const widthKeyAt = useCallback(
+		(index: number) => {
+			const id = tiles[index] ?? null;
+			const project =
+				id === null
+					? null
+					: (choices.find((candidate) => candidate.id === id)?.projectId ??
+						null);
+			return tileWidthKey({ projectId: project, index });
+		},
+		[tiles, choices],
+	);
 	useEffect(() => {
 		try {
 			localStorage.setItem(HEIGHTS_KEY, JSON.stringify(heights));
@@ -268,10 +294,10 @@ function SideBySidePage() {
 			for (const row of rows) {
 				const shared = Math.floor(boxWidth / row.items.length) - 1;
 				for (let inRow = 0; inRow < row.items.length; inRow += 1) {
-					const index = row.start + inRow;
-					next[index] = Math.max(
+					const key = widthKeyAt(row.start + inRow);
+					next[key] = Math.max(
 						MIN_TILE_WIDTH,
-						(current[index] ?? Math.max(MIN_TILE_WIDTH, shared)) + by,
+						(current[key] ?? Math.max(MIN_TILE_WIDTH, shared)) + by,
 					);
 				}
 			}
@@ -308,13 +334,15 @@ function SideBySidePage() {
 		const widest = rows.reduce((wide, row) => {
 			const needed = row.items.reduce(
 				(sum, _item, inRow) =>
-					sum + (widths[row.start + inRow] ?? MIN_TILE_WIDTH) + SIDE_EDGE,
+					sum +
+					(widths[widthKeyAt(row.start + inRow)] ?? MIN_TILE_WIDTH) +
+					SIDE_EDGE,
 				0,
 			);
 			return Math.max(wide, needed);
 		}, 0);
 		return Math.max(boxWidth, Math.ceil(widest));
-	}, [rows, widths, boxWidth, tiles.length]);
+	}, [rows, widths, boxWidth, tiles.length, widthKeyAt]);
 
 	useHotkey("GROW_BOARD", () => stretchBoard(BOARD_STEP));
 	useHotkey("SHRINK_BOARD", () => stretchBoard(-BOARD_STEP));
@@ -330,7 +358,8 @@ function SideBySidePage() {
 		<div className="flex min-h-0 min-w-full grow">
 			{row.items.map((id, inRow) => {
 				const index = row.start + inRow;
-				const set = widths[index];
+				const key = widthKeyAt(index);
+				const set = widths[key];
 				return (
 					<Fragment key={`${id ?? "empty"}-${index}`}>
 						<div
@@ -351,7 +380,7 @@ function SideBySidePage() {
 							minSize={MIN_TILE_WIDTH}
 							scale={canvas.zoom}
 							onSize={(next) =>
-								setWidths((current) => ({ ...current, [index]: next }))
+								setWidths((current) => ({ ...current, [key]: next }))
 							}
 						/>
 					</Fragment>
