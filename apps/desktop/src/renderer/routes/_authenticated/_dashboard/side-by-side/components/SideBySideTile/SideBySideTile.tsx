@@ -67,6 +67,19 @@ export function SideBySideTile({
 	// workspace: two worktrees of one repository are the same area of the
 	// screen, so they wear the same frame. State keeps its own colours inside.
 	const tint = repoTintFor(row?.projectId ?? null);
+	/**
+	 * Anything but work in progress wants a person: an agent that stopped to
+	 * ask, one that finished a turn nobody has looked at, one that failed.
+	 * Only `working` is left alone — it is the one state where waving at you
+	 * would be wrong. The frame goes out by itself once the tile is read.
+	 *
+	 * Colour is the app's own word for it: amber is "needs input" and red is
+	 * "it failed" wherever else they are said. The repository's colour never
+	 * uses those arcs, so the frame saying who and the frame saying what
+	 * cannot be confused.
+	 */
+	const status = row?.agentStatus ?? "idle";
+	const waitsForYou = status !== "idle" && status !== "working";
 
 	const picker = (trigger: React.ReactNode) => (
 		<DropdownMenu modal={false}>
@@ -158,7 +171,7 @@ export function SideBySideTile({
 			className={cn(
 				// A container, so what rides in the tab bar can give up its
 				// less important words when this tile is the narrow one.
-				"@container flex h-full min-h-0 min-w-0 grow flex-col",
+				"@container relative flex h-full min-h-0 min-w-0 grow flex-col",
 				tint !== null && "border-2",
 				// The frame says which repository; the inner line says which tile
 				// answers the keyboard. Two marks, so neither reads as the other.
@@ -166,6 +179,18 @@ export function SideBySideTile({
 			)}
 			style={tint === null ? undefined : { borderColor: tint.line }}
 		>
+			{waitsForYou && (
+				<span
+					aria-hidden="true"
+					// The frame is drawn once and only its opacity loops, so the
+					// blink costs the compositor and nothing else — it is on screen
+					// for as long as the tile goes unanswered.
+					className={cn(
+						"pointer-events-none absolute inset-0 z-20 animate-pulse ring-2 ring-inset",
+						status === "failed" ? "ring-destructive" : "ring-warning",
+					)}
+				/>
+			)}
 			{workspace === null ? (
 				<>
 					<div
