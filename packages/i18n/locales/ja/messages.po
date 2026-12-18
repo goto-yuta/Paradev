@@ -20852,6 +20852,9 @@ msgstr "ワークスペースの実行コマンドを開始または停止する
 msgid "Start script"
 msgstr "起動スクリプト"
 
+msgid "Start something here"
+msgstr "ここで何かを始める"
+
 msgid "Start something here. Any project — not just this one."
 msgstr "ここで何かを始める。このプロジェクトに限りません。"
 

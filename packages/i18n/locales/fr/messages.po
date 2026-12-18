@@ -20852,6 +20852,9 @@ msgstr "Démarrer ou arrêter la commande de l'espace de travail"
 msgid "Start script"
 msgstr "Script de démarrage"
 
+msgid "Start something here"
+msgstr "Démarrer quelque chose ici"
+
 msgid "Start something here. Any project — not just this one."
 msgstr "Démarrez quelque chose ici. N'importe quel projet — pas seulement celui-ci."
 

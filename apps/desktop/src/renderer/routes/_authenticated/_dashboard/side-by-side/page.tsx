@@ -20,7 +20,6 @@ import { LuPlus } from "react-icons/lu";
 import { useHotkey } from "renderer/hotkeys";
 import { useBareContentCard } from "renderer/routes/_authenticated/_dashboard/components/ContentCard";
 import { useAccessibleWorkspaces } from "renderer/routes/_authenticated/_dashboard/workspaces/hooks/useAccessibleWorkspaces";
-import { useOpenEmptyProjectModal } from "renderer/stores/add-repository-modal";
 import { BoardSizeControls } from "./components/BoardSizeControls";
 import { SideBySideTile } from "./components/SideBySideTile";
 import { StretchHandle } from "./components/StretchHandle";
@@ -154,7 +153,6 @@ function SideBySidePage() {
 	// the edges above give the tiles their room, and this draws whatever they
 	// came to, at whatever size you can see it at.
 	const canvas = useBoardCanvas({ viewport: boxRef, content: contentRef });
-	const openEmptyProject = useOpenEmptyProjectModal();
 	useBareContentCard();
 
 	const tiles = useMemo(() => {
@@ -212,19 +210,16 @@ function SideBySidePage() {
 	);
 
 	/**
-	 * Start a project from the canvas beside the board.
+	 * Start something on the canvas beside the board.
 	 *
-	 * The same modal the rest of the app opens, and then the board keeps you:
-	 * a project made while looking at the board should land on it, not send
-	 * you somewhere else to find it. The new tile is empty and focused, which
-	 * is the tile's own invitation to say what to start — and the project
-	 * just made is now in its list.
+	 * It lays down an empty tile and gives it the caret — which is the
+	 * sentence box, the same one the "Now" screen opens with: say what you
+	 * want and it finds the project, or pick one, or make a new one from
+	 * that picker. Asking which project first, in a window over the board,
+	 * would be asking the one question the box was built to stop asking.
 	 */
-	const startProjectFromCanvas = async () => {
-		const made = await openEmptyProject();
-		// Closed without making one, or the board is already as wide as it
-		// goes: the project still exists, it simply has no tile here.
-		if (!made || tiles.length >= MAX_TILES) return;
+	const startOnCanvas = () => {
+		if (tiles.length >= MAX_TILES) return;
 		setTiles(withTileAdded(tiles));
 		setFocusedIndex(tiles.length);
 	};
@@ -471,9 +466,12 @@ function SideBySidePage() {
 				{/* Only the canvas opens this: the board itself keeps its own
 				    right-click, so a terminal's menu is still a terminal's. */}
 				<ContextMenuContent>
-					<ContextMenuItem onSelect={() => void startProjectFromCanvas()}>
+					<ContextMenuItem
+						disabled={tiles.length >= MAX_TILES}
+						onSelect={startOnCanvas}
+					>
 						<LuPlus aria-hidden="true" />
-						<Trans>New project</Trans>
+						<Trans>Start something here</Trans>
 					</ContextMenuItem>
 				</ContextMenuContent>
 			</ContextMenu>

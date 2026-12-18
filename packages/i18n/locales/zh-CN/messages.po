@@ -20852,6 +20852,9 @@ msgstr "启动或停止工作区运行命令"
 msgid "Start script"
 msgstr "启动脚本"
 
+msgid "Start something here"
+msgstr "在这里开始"
+
 msgid "Start something here. Any project — not just this one."
 msgstr "在这里开始新的工作。任何项目 — 不只是当前这个。"
 

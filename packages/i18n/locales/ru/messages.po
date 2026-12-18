@@ -20852,6 +20852,9 @@ msgstr "Запустить или остановить команду запус
 msgid "Start script"
 msgstr "Скрипт запуска"
 
+msgid "Start something here"
+msgstr "Начать что-нибудь здесь"
+
 msgid "Start something here. Any project — not just this one."
 msgstr "Начните что-нибудь здесь. В любом проекте — не только в этом."
 

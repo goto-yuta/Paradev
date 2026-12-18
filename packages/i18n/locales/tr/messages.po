@@ -20852,6 +20852,9 @@ msgstr "Çalışma alanı çalıştırma komutunu başlat veya durdur"
 msgid "Start script"
 msgstr "Başlangıç betiği"
 
+msgid "Start something here"
+msgstr "Burada bir şey başlat"
+
 msgid "Start something here. Any project — not just this one."
 msgstr "Burada bir şey başlat. Herhangi bir proje — sadece bu değil."
 

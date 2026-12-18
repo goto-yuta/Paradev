@@ -20852,6 +20852,9 @@ msgstr "Uruchom lub zatrzymaj polecenie obszaru roboczego"
 msgid "Start script"
 msgstr "Skrypt startowy"
 
+msgid "Start something here"
+msgstr "Zacznij coś tutaj"
+
 msgid "Start something here. Any project — not just this one."
 msgstr "Zacznij coś tutaj. W dowolnym projekcie — nie tylko w tym."
 

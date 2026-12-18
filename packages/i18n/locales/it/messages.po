@@ -20852,6 +20852,9 @@ msgstr "Avvia o arresta il comando di esecuzione del workspace"
 msgid "Start script"
 msgstr "Script di avvio"
 
+msgid "Start something here"
+msgstr "Avvia qualcosa qui"
+
 msgid "Start something here. Any project — not just this one."
 msgstr "Avvia qualcosa qui. Qualsiasi progetto — non solo questo."
 

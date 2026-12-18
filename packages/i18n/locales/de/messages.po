@@ -20852,6 +20852,9 @@ msgstr "Den Run-Befehl des Arbeitsbereichs starten oder stoppen"
 msgid "Start script"
 msgstr "Startskript"
 
+msgid "Start something here"
+msgstr "Hier etwas starten"
+
 msgid "Start something here. Any project — not just this one."
 msgstr "Starte hier etwas. Jedes Projekt — nicht nur dieses."
 

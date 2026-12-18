@@ -20852,6 +20852,9 @@ msgstr "Het run-commando van de werkruimte starten of stoppen"
 msgid "Start script"
 msgstr "Startscript"
 
+msgid "Start something here"
+msgstr "Hier iets starten"
+
 msgid "Start something here. Any project — not just this one."
 msgstr "Start hier iets. Elk project — niet alleen dit project."
 

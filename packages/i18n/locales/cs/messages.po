@@ -20852,6 +20852,9 @@ msgstr "Spustit nebo zastavit spouštěcí příkaz pracovního prostoru"
 msgid "Start script"
 msgstr "Spouštěcí skript"
 
+msgid "Start something here"
+msgstr "Začít tu něco"
+
 msgid "Start something here. Any project — not just this one."
 msgstr "Začněte tu něco. Jakýkoli projekt — nejen tento."
 

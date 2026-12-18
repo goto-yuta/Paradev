@@ -20852,6 +20852,9 @@ msgstr "워크스페이스 실행 명령을 시작하거나 중지합니다"
 msgid "Start script"
 msgstr "시작 스크립트"
 
+msgid "Start something here"
+msgstr "여기서 시작하기"
+
 msgid "Start something here. Any project — not just this one."
 msgstr "여기서 무언가를 시작하세요. 어떤 프로젝트든 — 이 프로젝트만이 아닙니다."
 

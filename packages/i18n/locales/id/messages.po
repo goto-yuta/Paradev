@@ -20852,6 +20852,9 @@ msgstr "Mulai atau hentikan perintah run workspace"
 msgid "Start script"
 msgstr "Skrip mulai"
 
+msgid "Start something here"
+msgstr "Mulai sesuatu di sini"
+
 msgid "Start something here. Any project — not just this one."
 msgstr "Mulai sesuatu di sini. Proyek apa pun — bukan hanya yang ini."
 

@@ -20852,6 +20852,9 @@ msgstr "Bắt đầu hoặc dừng lệnh chạy của workspace"
 msgid "Start script"
 msgstr "Script khởi động"
 
+msgid "Start something here"
+msgstr "Bắt đầu việc gì đó ở đây"
+
 msgid "Start something here. Any project — not just this one."
 msgstr "Bắt đầu việc gì đó ở đây. Bất kỳ dự án nào — không chỉ dự án này."
 
