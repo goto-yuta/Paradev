@@ -117,3 +117,119 @@ export function boardExtent(frames: readonly TileFrame[]): {
 	}
 	return { width: width + TILE_GAP, height: height + TILE_GAP };
 }
+
+/** Two tiles are clear of each other when this much air is between them. */
+function touches(a: TileFrame, b: TileFrame, gap: number): boolean {
+	return (
+		a.x < b.x + b.width + gap &&
+		b.x < a.x + a.width + gap &&
+		a.y < b.y + b.height + gap &&
+		b.y < a.y + a.height + gap
+	);
+}
+
+/** The ways out of one neighbour: left of it, right of it, over or under. */
+function waysOut(
+	frame: TileFrame,
+	other: TileFrame,
+	gap: number,
+): { x: number; y: number }[] {
+	return [
+		{ x: other.x - frame.width - gap, y: frame.y },
+		{ x: other.x + other.width + gap, y: frame.y },
+		{ x: frame.x, y: other.y - frame.height - gap },
+		{ x: frame.x, y: other.y + other.height + gap },
+	];
+}
+
+/** True while this frame is sitting on top of any of the others. */
+export function overlapsAny(
+	frame: TileFrame,
+	others: readonly TileFrame[],
+	gap = TILE_GAP,
+): boolean {
+	return others.some((other) => touches(frame, other, gap));
+}
+
+/**
+ * A tile being moved, kept off the others.
+ *
+ * Two tiles on top of each other is a board you cannot read: the one
+ * underneath is still live — its agent is working, its terminal is
+ * printing — and you cannot see it. So a tile being carried slides off
+ * whatever it meets, by the shortest way out, and keeps the same air
+ * around it that the board lays tiles down with.
+ *
+ * Each pass clears one neighbour and may walk into the next, so it runs
+ * until the board settles. A board tight enough to never settle hands
+ * back the last try; the caller is the one that knows where the tile was
+ * before, and can leave it there.
+ */
+export function clearedFrame(
+	frame: TileFrame,
+	others: readonly TileFrame[],
+	gap = TILE_GAP,
+): TileFrame {
+	// Where it has already been. Squeezed between two tiles, the shortest
+	// way out of one is the way back into the other, and without this it
+	// would rock between them for ever instead of going round.
+	const tried = new Set<string>([`${frame.x},${frame.y}`]);
+	let placed = frame;
+	for (let pass = 0; pass < 24; pass += 1) {
+		const hit = others.find((other) => touches(placed, other, gap));
+		if (!hit) return placed;
+		let best: { x: number; y: number } | null = null;
+		let shortest = Number.POSITIVE_INFINITY;
+		for (const way of waysOut(placed, hit, gap)) {
+			// Off the board is not a way out, and neither is a place this
+			// tile has already been pushed away from.
+			if (way.x < 0 || way.y < 0) continue;
+			if (tried.has(`${way.x},${way.y}`)) continue;
+			const far = Math.abs(way.x - placed.x) + Math.abs(way.y - placed.y);
+			if (far < shortest) {
+				shortest = far;
+				best = way;
+			}
+		}
+		if (!best) return placed;
+		tried.add(`${best.x},${best.y}`);
+		placed = { ...placed, x: best.x, y: best.y };
+	}
+	return placed;
+}
+
+/**
+ * A tile being resized, stopped at its neighbours.
+ *
+ * Growing moves the right and bottom edges only, so a neighbour in the way
+ * is a ceiling rather than a shove: the tile stops against it instead of
+ * jumping somewhere else while you are still dragging the corner.
+ */
+export function cappedFrame(
+	frame: TileFrame,
+	others: readonly TileFrame[],
+	gap = TILE_GAP,
+): TileFrame {
+	let width = frame.width;
+	let height = frame.height;
+	for (const other of others) {
+		const sharesRows =
+			frame.y < other.y + other.height + gap &&
+			other.y < frame.y + height + gap;
+		if (sharesRows && other.x >= frame.x) {
+			width = Math.min(
+				width,
+				Math.max(MIN_TILE_WIDTH, other.x - gap - frame.x),
+			);
+		}
+		const sharesColumns =
+			frame.x < other.x + other.width + gap && other.x < frame.x + width + gap;
+		if (sharesColumns && other.y >= frame.y) {
+			height = Math.min(
+				height,
+				Math.max(MIN_TILE_HEIGHT, other.y - gap - frame.y),
+			);
+		}
+	}
+	return { ...frame, width, height };
+}

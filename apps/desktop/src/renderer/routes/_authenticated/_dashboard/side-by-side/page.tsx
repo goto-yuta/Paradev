@@ -27,6 +27,8 @@ import { useBoardCanvas } from "./hooks/useBoardCanvas";
 import { readLastTiles, writeLastTiles } from "./utils/lastTiles";
 import {
 	boardExtent,
+	cappedFrame,
+	clearedFrame,
 	defaultFrame,
 	MIN_TILE_WIDTH,
 	movedFrame,
@@ -242,7 +244,12 @@ function SideBySidePage() {
 			onNudge={(by) =>
 				setFrames((current) => ({
 					...current,
-					[frameKeyAt(index)]: movedFrame(frameAt(index), by),
+					[frameKeyAt(index)]: clearedFrame(
+						movedFrame(frameAt(index), by),
+						tiles
+							.map((_tile, at) => (at === index ? null : frameAt(at)))
+							.filter((frame): frame is TileFrame => frame !== null),
+					),
 				}))
 			}
 		/>
@@ -348,6 +355,12 @@ function SideBySidePage() {
 		const start = frameAt(index);
 		const from = { x: event.clientX, y: event.clientY };
 		const key = frameKeyAt(index);
+		// Everything else standing on the board, as it is now. A tile being
+		// moved slides off these rather than landing on top of them: the one
+		// underneath would still be live and you could not see it.
+		const others = tiles
+			.map((_tile, at) => (at === index ? null : frameAt(at)))
+			.filter((frame): frame is TileFrame => frame !== null);
 		// The pointer moves in the window's pixels and the board is drawn at
 		// whatever size you left it, so every delta is converted back.
 		const framedAt = (at: { clientX: number; clientY: number }): TileFrame => {
@@ -356,8 +369,8 @@ function SideBySidePage() {
 				y: (at.clientY - from.y) / canvas.zoom,
 			};
 			return kind === "move"
-				? movedFrame(start, by)
-				: resizedFrame(start, by, kind);
+				? clearedFrame(movedFrame(start, by), others)
+				: cappedFrame(resizedFrame(start, by, kind), others);
 		};
 
 		const draw = (moved: PointerEvent) => {

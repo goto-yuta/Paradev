@@ -1,10 +1,13 @@
 import { describe, expect, test } from "bun:test";
 import {
 	boardExtent,
+	cappedFrame,
+	clearedFrame,
 	defaultFrame,
 	MIN_TILE_HEIGHT,
 	MIN_TILE_WIDTH,
 	movedFrame,
+	overlapsAny,
 	resizedFrame,
 	stretchedFrame,
 	TILE_GAP,
@@ -118,5 +121,82 @@ describe("boardExtent", () => {
 
 	test("an empty board is just the air", () => {
 		expect(boardExtent([])).toEqual({ width: TILE_GAP, height: TILE_GAP });
+	});
+});
+
+describe("clearedFrame", () => {
+	const standing = { x: 600, y: 0, width: 600, height: 400 };
+
+	test("a tile with the board to itself stays where it was put", () => {
+		const frame = { x: 10, y: 10, width: 400, height: 300 };
+		expect(clearedFrame(frame, [standing])).toEqual(frame);
+	});
+
+	test("slides out the short way when it lands on a neighbour", () => {
+		// Mostly to the left of the neighbour: it settles on its left side.
+		const frame = { x: 500, y: 0, width: 400, height: 400 };
+		const placed = clearedFrame(frame, [standing]);
+		expect(overlapsAny(placed, [standing])).toBe(false);
+		expect(placed.y).toBe(0);
+		expect(placed.x + placed.width + TILE_GAP).toBeLessThanOrEqual(standing.x);
+	});
+
+	test("never walks off the board", () => {
+		const frame = { x: 0, y: 0, width: 600, height: 400 };
+		const placed = clearedFrame(frame, [
+			{ x: 0, y: 0, width: 600, height: 400 },
+		]);
+		expect(placed.x).toBeGreaterThanOrEqual(0);
+		expect(placed.y).toBeGreaterThanOrEqual(0);
+		expect(overlapsAny(placed, [{ x: 0, y: 0, width: 600, height: 400 }])).toBe(
+			false,
+		);
+	});
+
+	test("clears a second neighbour it slid into", () => {
+		const others = [
+			{ x: 600, y: 0, width: 600, height: 400 },
+			{ x: 0, y: 0, width: 300, height: 400 },
+		];
+		const placed = clearedFrame(
+			{ x: 450, y: 0, width: 400, height: 400 },
+			others,
+		);
+		expect(overlapsAny(placed, others)).toBe(false);
+	});
+});
+
+describe("cappedFrame", () => {
+	test("growing stops at the neighbour on the right", () => {
+		const frame = { x: 0, y: 0, width: 900, height: 400 };
+		const capped = cappedFrame(frame, [
+			{ x: 700, y: 0, width: 600, height: 400 },
+		]);
+		expect(capped.width).toBe(700 - TILE_GAP);
+		expect(capped.x).toBe(0);
+	});
+
+	test("growing stops at the neighbour below", () => {
+		const frame = { x: 0, y: 0, width: 600, height: 900 };
+		const capped = cappedFrame(frame, [
+			{ x: 0, y: 700, width: 600, height: 400 },
+		]);
+		expect(capped.height).toBe(700 - TILE_GAP);
+	});
+
+	test("a neighbour that is not in the way changes nothing", () => {
+		const frame = { x: 0, y: 0, width: 600, height: 400 };
+		expect(
+			cappedFrame(frame, [{ x: 2000, y: 2000, width: 600, height: 400 }]),
+		).toEqual(frame);
+	});
+
+	test("never caps below a workable tile", () => {
+		const frame = { x: 0, y: 0, width: 600, height: 400 };
+		const capped = cappedFrame(frame, [
+			{ x: 100, y: 100, width: 600, height: 400 },
+		]);
+		expect(capped.width).toBeGreaterThanOrEqual(MIN_TILE_WIDTH);
+		expect(capped.height).toBeGreaterThanOrEqual(MIN_TILE_HEIGHT);
 	});
 });
