@@ -34,6 +34,14 @@ export function TileStart({ onStarted, autoFocus }: TileStartProps) {
 		),
 	);
 
+	// A project made from here is where you meant to start, so the box is
+	// pointed at it and the caret stays where it was. Closed without making
+	// one: nothing moves.
+	const makeProject = async () => {
+		const made = await openEmptyProject();
+		if (made !== null) startLine.onPickProject(made.projectId);
+	};
+
 	return (
 		<div className="flex min-h-0 flex-1 flex-col items-center justify-center overflow-y-auto p-5">
 			<div className="w-full max-w-xl">
@@ -43,7 +51,7 @@ export function TileStart({ onStarted, autoFocus }: TileStartProps) {
 				<NowStartLine
 					{...startLine}
 					autoFocus={autoFocus}
-					onNewProject={() => void openEmptyProject()}
+					onNewProject={() => void makeProject()}
 				/>
 			</div>
 		</div>

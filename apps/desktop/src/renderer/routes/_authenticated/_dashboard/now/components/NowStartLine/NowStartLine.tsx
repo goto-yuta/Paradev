@@ -72,6 +72,26 @@ export function NowStartLine({
 	const canStart = value.trim().length > 0 && target !== null && !isStarting;
 	const showsRepoList = projects.length === 0 && repos.length > 0;
 
+	/**
+	 * Starting something that does not exist yet is its own way to begin,
+	 * not the last line of a list of what already does. So it stands beside
+	 * the picker rather than at the bottom of it, and stays there once the
+	 * sentence has found a project — changing your mind about where this
+	 * goes should not mean going back into a menu to find it.
+	 */
+	const newProject = (
+		<Button
+			type="button"
+			size="sm"
+			variant="outline"
+			className="h-6"
+			onClick={() => onNewProject()}
+		>
+			<LuPlus aria-hidden="true" />
+			<Trans>New project</Trans>
+		</Button>
+	);
+
 	const projectMenu = (trigger: React.ReactNode) => (
 		<DropdownMenu modal={false}>
 			<DropdownMenuTrigger asChild>{trigger}</DropdownMenuTrigger>
@@ -181,11 +201,16 @@ export function NowStartLine({
 								<Trans>— the project you worked in last</Trans>
 							)}
 						</span>
+						{newProject}
 					</>
 				) : showsRepoList ? (
-					<Trans>
-						Repositories found on this computer. Pick one to make it a project.
-					</Trans>
+					<>
+						<Trans>
+							Repositories found on this computer. Pick one to make it a
+							project.
+						</Trans>
+						{newProject}
+					</>
 				) : projects.length === 0 && repos.length === 0 ? (
 					<>
 						<Trans>No git repository found on this computer.</Trans>
@@ -201,12 +226,15 @@ export function NowStartLine({
 						</Button>
 					</>
 				) : (
-					projectMenu(
-						<Button type="button" size="sm" variant="outline" className="h-6">
-							<Trans>Pick a project</Trans>
-							<LuChevronDown aria-hidden="true" />
-						</Button>,
-					)
+					<>
+						{projectMenu(
+							<Button type="button" size="sm" variant="outline" className="h-6">
+								<Trans>Pick a project</Trans>
+								<LuChevronDown aria-hidden="true" />
+							</Button>,
+						)}
+						{newProject}
+					</>
 				)}
 			</div>
 

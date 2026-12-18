@@ -102,6 +102,13 @@ function NowPage() {
 		),
 	);
 
+	// Made from the start line: the box points at it, so the sentence you
+	// were about to type starts there.
+	const makeProject = async () => {
+		const made = await openEmptyProject();
+		if (made !== null) startLine.onPickProject(made.projectId);
+	};
+
 	const open = useCallback(
 		(workspaceId: string) => {
 			void navigateToWorkspace(workspaceId, navigate);
@@ -200,10 +207,7 @@ function NowPage() {
 			</header>
 
 			<div className="min-h-0 grow overflow-y-auto px-7 pt-4 pb-7">
-				<NowStartLine
-					{...startLine}
-					onNewProject={() => void openEmptyProject()}
-				/>
+				<NowStartLine {...startLine} onNewProject={() => void makeProject()} />
 
 				{nothingHappening && (
 					<p className="pt-10 text-center text-muted-foreground text-sm">
