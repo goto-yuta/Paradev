@@ -18086,11 +18086,8 @@ msgstr "Resets now"
 msgid "Resizable"
 msgstr "Resizable"
 
-msgid "Resize rows"
-msgstr "Resize rows"
-
-msgid "Resize sides"
-msgstr "Resize sides"
+msgid "Resize this tile"
+msgstr "Resize this tile"
 
 msgid "Resize to {suggestedName}"
 msgstr "Resize to {suggestedName}"

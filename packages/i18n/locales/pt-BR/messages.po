@@ -18086,11 +18086,8 @@ msgstr "Zera agora"
 msgid "Resizable"
 msgstr "Resizable"
 
-msgid "Resize rows"
-msgstr "Mudar a altura"
-
-msgid "Resize sides"
-msgstr "Mudar a largura"
+msgid "Resize this tile"
+msgstr "Redimensionar este painel"
 
 msgid "Resize to {suggestedName}"
 msgstr "Alterar para {suggestedName}"

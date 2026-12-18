@@ -18086,11 +18086,8 @@ msgstr "Đặt lại ngay bây giờ"
 msgid "Resizable"
 msgstr "Resizable"
 
-msgid "Resize rows"
-msgstr "Đổi chiều cao"
-
-msgid "Resize sides"
-msgstr "Đổi chiều rộng"
+msgid "Resize this tile"
+msgstr "Đổi kích thước ô này"
 
 msgid "Resize to {suggestedName}"
 msgstr "Đổi sang {suggestedName}"

@@ -9,6 +9,10 @@ interface DeadKey {
  * the writer.
  */
 export const DEAD_KEYS: DeadKey[] = [
+	// The board's rows and shared tile widths; tiles now carry their own
+	// place and size (side-by-side-frames)
+	{ key: "side-by-side-row-heights", match: "exact" },
+	{ key: "side-by-side-tile-widths", match: "exact" },
 	// The channel side panel's tabs and the emoji picker's skin tone; both removed with the chat redesign
 	{ key: "channel-panels-v1", match: "exact" },
 	{ key: "channels-emoji-skin-tone", match: "exact" },

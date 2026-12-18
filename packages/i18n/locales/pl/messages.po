@@ -18086,11 +18086,8 @@ msgstr "Resetuje się teraz"
 msgid "Resizable"
 msgstr "Resizable"
 
-msgid "Resize rows"
-msgstr "Zmień wysokość"
-
-msgid "Resize sides"
-msgstr "Zmień szerokość"
+msgid "Resize this tile"
+msgstr "Zmień rozmiar tego kafelka"
 
 msgid "Resize to {suggestedName}"
 msgstr "Zmień na {suggestedName}"

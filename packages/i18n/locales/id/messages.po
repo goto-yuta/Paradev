@@ -18086,11 +18086,8 @@ msgstr "Reset sekarang"
 msgid "Resizable"
 msgstr "Resizable"
 
-msgid "Resize rows"
-msgstr "Ubah tinggi"
-
-msgid "Resize sides"
-msgstr "Ubah lebar"
+msgid "Resize this tile"
+msgstr "Ubah ukuran petak ini"
 
 msgid "Resize to {suggestedName}"
 msgstr "Ubah ke {suggestedName}"

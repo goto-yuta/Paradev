@@ -1,4 +1,4 @@
-import { Trans } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { Button } from "@superset/ui/button";
 import {
 	ContextMenu,
@@ -9,7 +9,7 @@ import {
 import { cn } from "@superset/ui/utils";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import {
-	Fragment,
+	type PointerEvent as ReactPointerEvent,
 	useCallback,
 	useEffect,
 	useLayoutEffect,
@@ -23,9 +23,18 @@ import { useBareContentCard } from "renderer/routes/_authenticated/_dashboard/co
 import { useAccessibleWorkspaces } from "renderer/routes/_authenticated/_dashboard/workspaces/hooks/useAccessibleWorkspaces";
 import { BoardSizeControls } from "./components/BoardSizeControls";
 import { SideBySideTile } from "./components/SideBySideTile";
-import { StretchHandle } from "./components/StretchHandle";
 import { useBoardCanvas } from "./hooks/useBoardCanvas";
 import { readLastTiles, writeLastTiles } from "./utils/lastTiles";
+import {
+	boardExtent,
+	defaultFrame,
+	MIN_TILE_WIDTH,
+	movedFrame,
+	resizedFrame,
+	stretchedFrame,
+	TILE_GAP,
+	type TileFrame,
+} from "./utils/tileFrames";
 import {
 	MAX_TILES,
 	parseTileIds,
@@ -33,10 +42,9 @@ import {
 	withTileAdded,
 	withTileAddedAfter,
 	withTileAt,
-	withTileMoved,
 	withTileRemoved,
 } from "./utils/tileIds";
-import { tileWidthKey, withTilePlaceKeys } from "./utils/tileWidthKeys";
+import { tileWidthKey } from "./utils/tileWidthKeys";
 
 export const Route = createFileRoute(
 	"/_authenticated/_dashboard/side-by-side/",
@@ -53,29 +61,18 @@ export const Route = createFileRoute(
 	}),
 });
 
-/**
- * Below this a tile is too narrow to work in. It decides two things: how
- * many tiles a row holds before the next one starts a row of its own, and
- * how far a divider can be dragged.
- */
-const MIN_TILE_WIDTH = 520;
-/** A row never shrinks below this, however short the window is. */
-const MIN_TILE_HEIGHT = 340;
-/** The gap under a row plus the edge that sits in it. */
-const ROW_CHROME = 2;
-/** The edge that follows every tile across a row. One line wide. */
-const SIDE_EDGE = 1;
 /** One press of grow or shrink. Enough to see, small enough to aim. */
 const BOARD_STEP = 120;
+/** One press of an arrow while a tile's handle is held. */
+const _NUDGE = 24;
 
 /**
- * The window, as the board needs to know it: how many tiles fit across, and
- * how tall one screenful is.
+ * The window, as the board needs to know it.
  *
- * The board reads like a page rather than a dashboard — a row you have not
- * sized is a whole screenful tall, and the next row waits below the fold.
- * So the height is measured for the same reason the width is: it is the
- * size rows are born with, not a limit on them.
+ * Nothing here decides where a tile goes any more — a tile carries its own
+ * place. This is only what a tile that has never been placed is born with:
+ * the window's size, shared the way the board used to share it, so a board
+ * opened for the first time looks like the one you already know.
  */
 function useScreenful(ref: React.RefObject<HTMLDivElement | null>) {
 	const [box, setBox] = useState<{ width: number; height: number } | null>(
@@ -101,40 +98,36 @@ function useScreenful(ref: React.RefObject<HTMLDivElement | null>) {
 		boxWidth: Math.round(width),
 		boxHeight: Math.round(height),
 		perRow: Math.max(1, Math.floor(width / MIN_TILE_WIDTH)),
-		// Less the gap and the edge, so a single row lands exactly on the
-		// window instead of handing you a scrollbar for two stray pixels.
-		rowHeight: Math.max(MIN_TILE_HEIGHT, Math.round(height) - ROW_CHROME),
 	};
 }
 
-/** Where the sizes you have set are kept between runs. */
-const HEIGHTS_KEY = "side-by-side-row-heights";
-const WIDTHS_KEY = "side-by-side-tile-widths";
+/** Where the places you have put the tiles are kept between runs. */
+const FRAMES_KEY = "side-by-side-frames";
 
-function readSizes(key: string): Record<string, number> {
+function isFrame(value: unknown): value is TileFrame {
+	if (typeof value !== "object" || value === null) return false;
+	const frame = value as Record<string, unknown>;
+	return (["x", "y", "width", "height"] as const).every(
+		(side) => typeof frame[side] === "number" && Number.isFinite(frame[side]),
+	);
+}
+
+function readFrames(): Record<string, TileFrame> {
 	try {
-		const saved = localStorage.getItem(key);
+		const saved = localStorage.getItem(FRAMES_KEY);
 		if (!saved) return {};
 		const parsed: unknown = JSON.parse(saved);
 		if (typeof parsed !== "object" || parsed === null) return {};
 		return Object.fromEntries(
-			Object.entries(parsed as Record<string, unknown>).filter(
-				([, value]) => typeof value === "number" && value > 0,
-			) as [string, number][],
+			Object.entries(parsed as Record<string, unknown>).filter(([, value]) =>
+				isFrame(value),
+			) as [string, TileFrame][],
 		);
 	} catch {
-		// Unreadable or shut off: every row is a screenful again, and the
-		// tiles across it share the width. Nothing is lost but your dragging.
+		// Unreadable or shut off: the tiles are laid out fresh. Nothing is
+		// lost but where you had put them.
 		return {};
 	}
-}
-
-function chunk<T>(items: readonly T[], size: number) {
-	const rows: { start: number; items: T[] }[] = [];
-	for (let at = 0; at < items.length; at += size) {
-		rows.push({ start: at, items: items.slice(at, at + size) });
-	}
-	return rows;
 }
 
 /**
@@ -144,6 +137,7 @@ function chunk<T>(items: readonly T[], size: number) {
  * workspace view with its own tabs and its own splits.
  */
 function SideBySidePage() {
+	const { t } = useLingui();
 	const navigate = useNavigate();
 	const search = Route.useSearch();
 	// `status` asks each host what its agents are doing — one query per host,
@@ -157,7 +151,9 @@ function SideBySidePage() {
 	const [focusedIndex, setFocusedIndex] = useState(0);
 	const boxRef = useRef<HTMLDivElement>(null);
 	const contentRef = useRef<HTMLDivElement>(null);
-	const { boxWidth, boxHeight, perRow, rowHeight } = useScreenful(boxRef);
+	/** Where the canvas was last right-clicked, in the board's own pixels. */
+	const openedAt = useRef<{ x: number; y: number } | null>(null);
+	const { boxWidth, boxHeight, perRow } = useScreenful(boxRef);
 	// Sizing the board and drawing it are two different things: the keys and
 	// the edges above give the tiles their room, and this draws whatever they
 	// came to, at whatever size you can see it at.
@@ -213,37 +209,6 @@ function SideBySidePage() {
 	});
 
 	/**
-	 * A tile being carried to another place on the board, and the edge it
-	 * would land against.
-	 *
-	 * The rows are read off the order of the tiles, so this is the whole of
-	 * "take this one out of that row": move it past the end of its row and
-	 * it lands on the next one — alone, if nothing follows it.
-	 */
-	const [carrying, setCarrying] = useState<number | null>(null);
-	const [landing, setLanding] = useState<{
-		index: number;
-		side: "left" | "right";
-	} | null>(null);
-
-	const dropCarried = () => {
-		if (carrying === null || landing === null) {
-			setCarrying(null);
-			setLanding(null);
-			return;
-		}
-		// Where it goes in the list once it has been lifted out: dropping on
-		// the right half of a tile means after that tile, and lifting the
-		// carried one out first shifts everything past it down by one.
-		const against = landing.side === "left" ? landing.index : landing.index + 1;
-		const to = against > carrying ? against - 1 : against;
-		setTiles(withTileMoved(tiles, carrying, to));
-		setFocusedIndex(to);
-		setCarrying(null);
-		setLanding(null);
-	};
-
-	/**
 	 * The tile the workspace keys act on.
 	 *
 	 * Focus and the keys part company here. An empty tile holds the caret —
@@ -272,23 +237,14 @@ function SideBySidePage() {
 				setTiles(withTileRemoved(tiles, index));
 				setFocusedIndex((focused) => (focused > index ? focused - 1 : focused));
 			}}
-			isCarried={carrying === index}
-			landingSide={
-				carrying !== null && landing?.index === index ? landing.side : null
+			isMoving={gesture?.index === index && gesture.kind === "move"}
+			onGrab={(event) => beginGesture(index, "move", event)}
+			onNudge={(by) =>
+				setFrames((current) => ({
+					...current,
+					[frameKeyAt(index)]: movedFrame(frameAt(index), by),
+				}))
 			}
-			onCarry={() => setCarrying(index)}
-			onMoveBy={(step) => {
-				const to = index + step;
-				if (to < 0 || to >= tiles.length) return;
-				setTiles(withTileMoved(tiles, index, to));
-				setFocusedIndex(to);
-			}}
-			onCarryOver={(side) => setLanding({ index, side })}
-			onCarryEnd={() => {
-				setCarrying(null);
-				setLanding(null);
-			}}
-			onDropCarried={dropCarried}
 		/>
 	);
 
@@ -303,24 +259,31 @@ function SideBySidePage() {
 	 */
 	const startOnCanvas = () => {
 		if (tiles.length >= MAX_TILES) return;
+		const at = openedAt.current;
+		if (at) {
+			// It lands where you asked for it, which on a canvas is where you
+			// right-clicked — not at the end of a queue.
+			setFrames((current) => ({
+				...current,
+				[tileWidthKey({ projectId: null, index: tiles.length })]: {
+					...defaultFrame({ index: 0, perRow, boxWidth, boxHeight }),
+					x: Math.max(0, Math.round(at.x)),
+					y: Math.max(0, Math.round(at.y)),
+				},
+			}));
+		}
 		setTiles(withTileAdded(tiles));
 		setFocusedIndex(tiles.length);
 	};
 
-	const rows = useMemo(() => chunk(tiles, perRow), [tiles, perRow]);
-	// A row you have sized keeps that height in pixels. One you have not is a
-	// screenful tall, so the top of the board fills the window and the rest
-	// is reached by scrolling — never by squashing what is already there.
-	const [heights, setHeights] = useState(() => readSizes(HEIGHTS_KEY));
-	const [widths, setWidths] = useState(() =>
-		withTilePlaceKeys(readSizes(WIDTHS_KEY)),
-	);
 	/**
-	 * Which project each tile is showing — the name under which its width is
-	 * kept. A tile whose workspace is not on this device, or not yet picked,
-	 * has none, and falls back to its place on the board.
+	 * Where each tile sits, kept under the same name as its width used to
+	 * be: the project it is showing, so a tile keeps its place and its size
+	 * wherever it is opened, and a tile with nothing in it keeps the place
+	 * it was put down in.
 	 */
-	const widthKeyAt = useCallback(
+	const [frames, setFrames] = useState(readFrames);
+	const frameKeyAt = useCallback(
 		(index: number) => {
 			const id = tiles[index] ?? null;
 			const project =
@@ -332,14 +295,20 @@ function SideBySidePage() {
 		},
 		[tiles, choices],
 	);
+	const frameAt = useCallback(
+		(index: number): TileFrame =>
+			frames[frameKeyAt(index)] ??
+			defaultFrame({ index, perRow, boxWidth, boxHeight }),
+		[frames, frameKeyAt, perRow, boxWidth, boxHeight],
+	);
 	useEffect(() => {
 		try {
-			localStorage.setItem(HEIGHTS_KEY, JSON.stringify(heights));
-			localStorage.setItem(WIDTHS_KEY, JSON.stringify(widths));
+			localStorage.setItem(FRAMES_KEY, JSON.stringify(frames));
 		} catch {
-			// A browser with storage shut off still resizes; it just forgets.
+			// A browser with storage shut off still moves tiles; it just
+			// forgets where they were put.
 		}
-	}, [heights, widths]);
+	}, [frames]);
 	// Left behind for the rail: what was standing on the board when you went
 	// somewhere else.
 	useEffect(() => {
@@ -347,83 +316,102 @@ function SideBySidePage() {
 	}, [tiles]);
 
 	/**
-	 * Grow or shrink the whole board in one stroke.
+	 * Moving and resizing, done to the element rather than to React.
 	 *
-	 * Dragging an edge is for one tile at a time, and wanting more room is
-	 * usually not about one tile — it is the board that is too tight. So
-	 * these give every row and every tile the same step: the same place
-	 * dragging every edge by hand would have reached.
-	 *
-	 * A row or tile you have never dragged has no size of its own, so it is
-	 * asked what it currently works out to — a screenful tall, and the
-	 * window divided between the tiles across it — and the step is added
-	 * to that. Nothing jumps on the first press.
+	 * A tile holds a live terminal, so re-rendering the board on every
+	 * pointer move would drag like treacle. The gesture writes the new
+	 * place straight onto the tile's own box and tells React once, when the
+	 * pointer comes up — which is also the only moment worth remembering.
 	 */
-	const stretchBoard = (by: number) => {
-		setHeights((current) => {
-			const next = { ...current };
-			for (const row of rows) {
-				next[row.start] = Math.max(
-					MIN_TILE_HEIGHT,
-					(current[row.start] ?? rowHeight) + by,
-				);
-			}
-			return next;
-		});
-		setWidths((current) => {
-			const next = { ...current };
-			for (const row of rows) {
-				const shared = Math.floor(boxWidth / row.items.length) - 1;
-				for (let inRow = 0; inRow < row.items.length; inRow += 1) {
-					const key = widthKeyAt(row.start + inRow);
-					next[key] = Math.max(
-						MIN_TILE_WIDTH,
-						(current[key] ?? Math.max(MIN_TILE_WIDTH, shared)) + by,
-					);
-				}
-			}
-			return next;
-		});
-	};
-
-	// Back to the beginning: no row or tile carries a size, so the board is
-	// a screenful again and the tiles share the width.
-	const fitBoard = () => {
-		setHeights({});
-		setWidths({});
-	};
-	const isStretched =
-		Object.keys(heights).length > 0 || Object.keys(widths).length > 0;
+	const boxes = useRef(new Map<number, HTMLDivElement | null>());
+	const [gesture, setGesture] = useState<{
+		index: number;
+		kind: "move" | "right" | "bottom" | "corner";
+	} | null>(null);
 
 	/**
-	 * How wide the board itself is.
+	 * The pointer is followed from the window, not from the handle.
 	 *
-	 * Normally the window's width: the board is laid out at the window's
-	 * size so that drawing it smaller never rearranges it. But a tile
-	 * dragged past the edge makes its row wider than that, and the row is
-	 * what you see — so the board has to be as wide as its widest row, or
-	 * its surface stops short and the row sticks out over bare canvas.
-	 *
-	 * A tile nobody has dragged shares what is left and can be pressed down
-	 * to `MIN_TILE_WIDTH`, which is as narrow as it can be made; that is
-	 * what it contributes here.
+	 * The handle would be the obvious place — `setPointerCapture` and be
+	 * done — but taking hold of a tile also tells React that this one is
+	 * moving, and that redraw builds the handle again. The capture dies
+	 * with the old element and the tile stops two pixels in. The window
+	 * outlives every redraw, so the gesture lives there.
 	 */
-	const boardWidth = useMemo(() => {
-		// One tile is drawn on its own, without rows or edges, and simply
-		// fills the window whatever width it has been given elsewhere.
-		if (tiles.length <= 1) return boxWidth;
-		const widest = rows.reduce((wide, row) => {
-			const needed = row.items.reduce(
-				(sum, _item, inRow) =>
-					sum +
-					(widths[widthKeyAt(row.start + inRow)] ?? MIN_TILE_WIDTH) +
-					SIDE_EDGE,
-				0,
-			);
-			return Math.max(wide, needed);
-		}, 0);
-		return Math.max(boxWidth, Math.ceil(widest));
-	}, [rows, widths, boxWidth, tiles.length, widthKeyAt]);
+	const beginGesture = (
+		index: number,
+		kind: "move" | "right" | "bottom" | "corner",
+		event: ReactPointerEvent<HTMLElement>,
+	) => {
+		event.preventDefault();
+		event.stopPropagation();
+		const start = frameAt(index);
+		const from = { x: event.clientX, y: event.clientY };
+		const key = frameKeyAt(index);
+		// The pointer moves in the window's pixels and the board is drawn at
+		// whatever size you left it, so every delta is converted back.
+		const framedAt = (at: { clientX: number; clientY: number }): TileFrame => {
+			const by = {
+				x: (at.clientX - from.x) / canvas.zoom,
+				y: (at.clientY - from.y) / canvas.zoom,
+			};
+			return kind === "move"
+				? movedFrame(start, by)
+				: resizedFrame(start, by, kind);
+		};
+
+		const draw = (moved: PointerEvent) => {
+			const node = boxes.current.get(index);
+			if (!node) return;
+			const next = framedAt(moved);
+			node.style.left = `${next.x}px`;
+			node.style.top = `${next.y}px`;
+			node.style.width = `${next.width}px`;
+			node.style.height = `${next.height}px`;
+		};
+		const finish = (ended: PointerEvent) => {
+			window.removeEventListener("pointermove", draw);
+			window.removeEventListener("pointerup", finish);
+			window.removeEventListener("pointercancel", finish);
+			setGesture(null);
+			setFrames((current) => ({ ...current, [key]: framedAt(ended) }));
+		};
+		window.addEventListener("pointermove", draw);
+		window.addEventListener("pointerup", finish);
+		window.addEventListener("pointercancel", finish);
+
+		setGesture({ index, kind });
+		setFocusedIndex(index);
+	};
+
+	/**
+	 * Grow or shrink every tile in one stroke.
+	 *
+	 * Dragging a corner is for one tile, and wanting more room is usually
+	 * not about one tile — it is the board that is too tight. Places stay
+	 * where they are: this is about size, and moving everything as well
+	 * would be a different wish.
+	 */
+	const stretchBoard = (by: number) => {
+		setFrames((current) => {
+			const next = { ...current };
+			for (let index = 0; index < tiles.length; index += 1) {
+				next[frameKeyAt(index)] = stretchedFrame(frameAt(index), by);
+			}
+			return next;
+		});
+	};
+
+	// Back to the beginning: nobody has placed anything, so every tile is
+	// laid out again the way a new board lays them out.
+	const fitBoard = () => setFrames({});
+	const isStretched = Object.keys(frames).length > 0;
+
+	/** The board reaches as far as the tiles standing on it. */
+	const extent = useMemo(
+		() => boardExtent(tiles.map((_tile, index) => frameAt(index))),
+		[tiles, frameAt],
+	);
 
 	useHotkey("GROW_BOARD", () => stretchBoard(BOARD_STEP));
 	useHotkey("SHRINK_BOARD", () => stretchBoard(-BOARD_STEP));
@@ -432,43 +420,52 @@ function SideBySidePage() {
 	useHotkey("ZOOM_BOARD_OUT", canvas.zoomOut);
 	useHotkey("ZOOM_BOARD_FIT", canvas.fitWhole);
 
-	// One row: the tiles across it, each with an edge you can drag. The ones
-	// you have not touched divide what is left between them; past the
-	// window's width the board scrolls sideways.
-	const rowBody = (row: { start: number; items: (string | null)[] }) => (
-		<div className="flex min-h-0 min-w-full grow">
-			{row.items.map((id, inRow) => {
-				const index = row.start + inRow;
-				const key = widthKeyAt(index);
-				const set = widths[key];
-				return (
-					<Fragment key={`${id ?? "empty"}-${index}`}>
-						<div
-							className={cn(
-								"flex min-h-0 bg-background",
-								set ? "shrink-0" : "flex-1",
-							)}
-							style={
-								set
-									? { width: `${set}px` }
-									: { minWidth: `${MIN_TILE_WIDTH}px` }
-							}
-						>
-							{tileAt(index)}
-						</div>
-						<StretchHandle
-							axis="sides"
-							minSize={MIN_TILE_WIDTH}
-							scale={canvas.zoom}
-							onSize={(next) =>
-								setWidths((current) => ({ ...current, [key]: next }))
-							}
-						/>
-					</Fragment>
-				);
-			})}
-		</div>
-	);
+	/**
+	 * One tile in its place on the canvas, with the edges you take hold of
+	 * to make it bigger. The handles sit on the tile's own box rather than
+	 * between tiles: nothing is shared any more, so widening one takes
+	 * nothing from its neighbour.
+	 */
+	const placedTile = (index: number) => {
+		const frame = frameAt(index);
+		const grip = (edge: "right" | "bottom" | "corner", className: string) => (
+			<button
+				type="button"
+				aria-label={t({ message: "Resize this tile" })}
+				className={cn(
+					"absolute z-20 bg-transparent outline-none hover:bg-highlight/40 focus-visible:bg-highlight/60",
+					className,
+				)}
+				onPointerDown={(event) => beginGesture(index, edge, event)}
+			/>
+		);
+		return (
+			<div
+				key={`${tiles[index] ?? "empty"}-${index}`}
+				ref={(node) => {
+					boxes.current.set(index, node);
+				}}
+				className={cn(
+					"absolute",
+					// The one you are working in sits over the others, which is
+					// also what makes an overlap usable rather than a trap.
+					focusedIndex === index ? "z-10" : "z-0",
+					gesture?.index === index && "opacity-90",
+				)}
+				style={{
+					left: `${frame.x}px`,
+					top: `${frame.y}px`,
+					width: `${frame.width}px`,
+					height: `${frame.height}px`,
+				}}
+			>
+				{tileAt(index)}
+				{grip("right", "top-0 right-0 h-full w-1.5 cursor-col-resize")}
+				{grip("bottom", "bottom-0 left-0 h-1.5 w-full cursor-row-resize")}
+				{grip("corner", "right-0 bottom-0 size-3 cursor-nwse-resize")}
+			</div>
+		);
+	};
 
 	return (
 		// The strip sits outside what scrolls, so it stays put while the board
@@ -479,6 +476,11 @@ function SideBySidePage() {
 			    there moves the board, so the attribute marks it as such. */}
 			<ContextMenu>
 				<ContextMenuTrigger asChild>
+					{/* The handlers here are the canvas itself — a drag moves it,
+					    a right-click asks it where it was clicked — not a control
+					    offered to anyone. Everything that can be operated sits on
+					    the tiles. */}
+					{/* biome-ignore lint/a11y/noStaticElementInteractions: see above — this is the canvas, not a control. */}
 					<div
 						ref={boxRef}
 						data-board-canvas=""
@@ -487,50 +489,52 @@ function SideBySidePage() {
 							canvas.panning && "cursor-grabbing select-none",
 						)}
 						{...canvas.viewportHandlers}
+						onContextMenu={(event) => {
+							const ground = contentRef.current?.getBoundingClientRect();
+							openedAt.current = ground
+								? {
+										x: (event.clientX - ground.left) / canvas.zoom,
+										y: (event.clientY - ground.top) / canvas.zoom,
+									}
+								: null;
+						}}
 					>
-						{/* What is scrolled is the board's own size times what it is
-						    drawn at. The board inside is scaled from its top left, so
-						    scrolling and scaling never have to agree on an origin. */}
+						{/* What is scrolled is the canvas: as much ground as the tiles
+						    reach, times what it is all drawn at. The ground inside is
+						    scaled from its top left, so scrolling and scaling never have
+						    to agree on an origin. */}
 						<div
 							data-board-canvas=""
-							// Drawn around the board rather than on it: a line and a
-							// shadow at the window's scale, so the board keeps a visible
-							// edge against the canvas however small it is drawn.
-							className="shadow-2xl ring-1 ring-border"
 							style={{
 								width: `${Math.round(canvas.natural.width * canvas.zoom)}px`,
 								height: `${Math.round(canvas.natural.height * canvas.zoom)}px`,
 							}}
 						>
 							{/* The right-click handler is a boundary, not a control: it
-							    keeps the canvas's menu from opening over the board, and the
+							    keeps the canvas's menu from opening over a tile, and the
 							    menus inside the tiles have already had the event by then. */}
 							{/* biome-ignore lint/a11y/noStaticElementInteractions: see above — this stops a menu rather than offering one. */}
 							<div
 								ref={contentRef}
 								onContextMenu={(event) => event.stopPropagation()}
-								className="flex flex-col gap-px bg-border"
+								data-board-canvas=""
+								className="relative"
 								style={{
-									// Laid out at the window's size whatever it is drawn at:
-									// that is what keeps the tiles and the terminals from
-									// rearranging themselves every time you pull back. Wider
-									// only when a row is wider, so the surface reaches the
-									// far edge of what is standing on it.
-									width: `${boardWidth}px`,
-									// And as tall as the rows standing on it. A windowful
-									// is the floor only where there are no rows to measure:
-									// a single tile and the empty board are told to fill
-									// what they are given, so without it they collapse.
-									// With rows, the floor would leave a slab of bare board
-									// under the last one — which, drawn small, reads as a
-									// second background rather than as empty room.
-									minHeight: tiles.length <= 1 ? `${boxHeight}px` : undefined,
+									// The ground the tiles stand on, as far as they reach. It
+									// is never laid out from the window's size any more: a tile
+									// keeps the place and the size you gave it, whatever the
+									// window does and whatever the board is drawn at.
+									width: `${Math.max(extent.width, boxWidth)}px`,
+									height: `${Math.max(extent.height, boxHeight)}px`,
 									transform: `scale(${canvas.zoom})`,
 									transformOrigin: "0 0",
 								}}
 							>
 								{tiles.length === 0 ? (
-									<div className="flex flex-1 flex-col items-center justify-center gap-3 text-muted-foreground text-sm">
+									<div
+										className="absolute flex flex-col items-center gap-3 text-muted-foreground text-sm"
+										style={{ left: `${TILE_GAP}px`, top: `${TILE_GAP}px` }}
+									>
 										<Trans>No tiles. Add one to get started.</Trans>
 										<Button
 											type="button"
@@ -541,33 +545,8 @@ function SideBySidePage() {
 											<Trans>Add a tile</Trans>
 										</Button>
 									</div>
-								) : tiles.length === 1 ? (
-									<div className="min-h-0 flex-1">{tileAt(0)}</div>
 								) : (
-									rows.map((row) => {
-										const set = heights[row.start];
-										return (
-											<Fragment key={`row-${row.start}`}>
-												<div
-													className="flex shrink-0"
-													style={{ height: `${set ?? rowHeight}px` }}
-												>
-													{rowBody(row)}
-												</div>
-												<StretchHandle
-													axis="rows"
-													minSize={MIN_TILE_HEIGHT}
-													scale={canvas.zoom}
-													onSize={(next) =>
-														setHeights((current) => ({
-															...current,
-															[row.start]: next,
-														}))
-													}
-												/>
-											</Fragment>
-										);
-									})
+									tiles.map((_tile, index) => placedTile(index))
 								)}
 							</div>
 						</div>
@@ -590,7 +569,7 @@ function SideBySidePage() {
 				onShrink={() => stretchBoard(-BOARD_STEP)}
 				onFit={fitBoard}
 				canFit={isStretched}
-				canSize={tiles.length > 1}
+				canSize={tiles.length > 0}
 				zoom={canvas.zoom}
 				onZoomIn={canvas.zoomIn}
 				onZoomOut={canvas.zoomOut}

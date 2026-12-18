@@ -18086,11 +18086,8 @@ msgstr "Resetuje se teď"
 msgid "Resizable"
 msgstr "Resizable"
 
-msgid "Resize rows"
-msgstr "Změnit výšku"
-
-msgid "Resize sides"
-msgstr "Změnit šířku"
+msgid "Resize this tile"
+msgstr "Změnit velikost dlaždice"
 
 msgid "Resize to {suggestedName}"
 msgstr "Změnit na {suggestedName}"

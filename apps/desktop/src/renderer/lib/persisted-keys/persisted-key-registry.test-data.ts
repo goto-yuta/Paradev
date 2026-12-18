@@ -104,7 +104,7 @@ export const PERSISTED_KEY_REGISTRY: ReadonlyArray<
 	],
 	[
 		"src/renderer/routes/_authenticated/_dashboard/side-by-side/page.tsx",
-		["side-by-side-row-heights", "side-by-side-tile-widths"],
+		["side-by-side-frames"],
 	],
 	[
 		"src/renderer/routes/_authenticated/_dashboard/side-by-side/utils/lastTiles/lastTiles.ts",

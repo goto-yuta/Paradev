@@ -18086,11 +18086,8 @@ msgstr "今すぐリセット"
 msgid "Resizable"
 msgstr "Resizable"
 
-msgid "Resize rows"
-msgstr "高さを変える"
-
-msgid "Resize sides"
-msgstr "幅を変える"
+msgid "Resize this tile"
+msgstr "この札の大きさを変える"
 
 msgid "Resize to {suggestedName}"
 msgstr "{suggestedName} に変更"

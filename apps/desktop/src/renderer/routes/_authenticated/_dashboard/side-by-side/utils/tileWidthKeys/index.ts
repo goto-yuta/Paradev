@@ -1,1 +1,1 @@
-export { tileWidthKey, withTilePlaceKeys } from "./tileWidthKeys";
+export { tileWidthKey } from "./tileWidthKeys";

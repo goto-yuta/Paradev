@@ -18086,11 +18086,8 @@ msgstr "Reset nu"
 msgid "Resizable"
 msgstr "Resizable"
 
-msgid "Resize rows"
-msgstr "Hoogte aanpassen"
-
-msgid "Resize sides"
-msgstr "Breedte aanpassen"
+msgid "Resize this tile"
+msgstr "Formaat van deze tegel wijzigen"
 
 msgid "Resize to {suggestedName}"
 msgstr "Wijzigen naar {suggestedName}"

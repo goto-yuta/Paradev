@@ -18080,11 +18080,8 @@ msgstr "Скидання зараз"
 msgid "Resizable"
 msgstr "Змінний розмір"
 
-msgid "Resize rows"
-msgstr "Змінити висоту"
-
-msgid "Resize sides"
-msgstr "Змінити ширину"
+msgid "Resize this tile"
+msgstr "Змінити розмір цієї плитки"
 
 msgid "Resize to {suggestedName}"
 msgstr "Перейти на {suggestedName}"

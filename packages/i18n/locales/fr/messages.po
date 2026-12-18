@@ -18086,11 +18086,8 @@ msgstr "Réinitialisation maintenant"
 msgid "Resizable"
 msgstr "Redimensionnable"
 
-msgid "Resize rows"
-msgstr "Changer la hauteur"
-
-msgid "Resize sides"
-msgstr "Changer la largeur"
+msgid "Resize this tile"
+msgstr "Redimensionner cette tuile"
 
 msgid "Resize to {suggestedName}"
 msgstr "Passer à {suggestedName}"

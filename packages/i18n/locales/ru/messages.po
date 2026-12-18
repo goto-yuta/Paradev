@@ -18086,11 +18086,8 @@ msgstr "Сброс сейчас"
 msgid "Resizable"
 msgstr "Изменяемый размер"
 
-msgid "Resize rows"
-msgstr "Изменить высоту"
-
-msgid "Resize sides"
-msgstr "Изменить ширину"
+msgid "Resize this tile"
+msgstr "Изменить размер плитки"
 
 msgid "Resize to {suggestedName}"
 msgstr "Перейти на {suggestedName}"

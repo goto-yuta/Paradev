@@ -8,7 +8,7 @@ import {
 	DropdownMenuTrigger,
 } from "@superset/ui/dropdown-menu";
 import { cn } from "@superset/ui/utils";
-import { useMemo } from "react";
+import { type PointerEvent as ReactPointerEvent, useMemo } from "react";
 import { LuChevronDown, LuGripVertical, LuPlus, LuX } from "react-icons/lu";
 import { useTerminalAgentBindings } from "renderer/hooks/host-service/useTerminalAgentBindings";
 import { WorkspaceProjectIcon } from "renderer/routes/_authenticated/_dashboard/workspaces/components/WorkspaceProjectIcon";
@@ -39,19 +39,18 @@ interface SideBySideTileProps {
 	onAdd: () => void;
 	canAdd: boolean;
 	onRemove: () => void;
-	/** This tile is the one being carried, so it steps back while it moves. */
-	isCarried: boolean;
-	/** The side a carried tile would land on, drawn as a line. */
-	landingSide: "left" | "right" | null;
-	onCarry: () => void;
-	/** One place left or right, for the keyboard. */
-	onMoveBy: (step: number) => void;
-	onCarryOver: (side: "left" | "right") => void;
-	onCarryEnd: () => void;
-	onDropCarried: () => void;
+	/** True while this tile is the one being carried about the canvas. */
+	isMoving: boolean;
+	/** The handle was taken hold of; the board follows the pointer from here. */
+	onGrab: (event: ReactPointerEvent<HTMLElement>) => void;
+	/** A step on the canvas, for the keyboard. */
+	onNudge: (by: { x: number; y: number }) => void;
 }
 
 const noop = () => {};
+
+/** One press of an arrow on the handle: far enough to see it move. */
+const NUDGE = 24;
 
 /**
  * One side of the side-by-side screen: a strip saying which workspace this
@@ -69,13 +68,9 @@ export function SideBySideTile({
 	onAdd,
 	canAdd,
 	onRemove,
-	isCarried,
-	landingSide,
-	onCarry,
-	onMoveBy,
-	onCarryOver,
-	onCarryEnd,
-	onDropCarried,
+	isMoving,
+	onGrab,
+	onNudge,
 }: SideBySideTileProps) {
 	const { t } = useLingui();
 	const { workspaces: hostWorkspaces } = useHostWorkspaces();
@@ -184,33 +179,36 @@ export function SideBySideTile({
 	);
 
 	/**
-	 * What you take hold of to move the tile.
+	 * What you take hold of to move the tile about the canvas.
 	 *
-	 * A handle of its own rather than the name beside it: the name opens the
-	 * picker, and a control that both opens a menu and starts a drag does
-	 * neither well. The rows are read off the order of the tiles, so moving
-	 * one far enough is also how it leaves a row and takes the next one.
+	 * A handle of its own rather than the name beside it: the name opens
+	 * the picker, and a control that both opens a menu and starts a drag
+	 * does neither well. The board does the tracking — it is the one that
+	 * knows what the canvas is drawn at — so this only hands over the
+	 * pointer.
 	 */
 	const grip = (
 		<button
 			type="button"
-			draggable
 			aria-label={t({ message: "Move this tile" })}
-			className="-ml-1 flex h-7 cursor-grab items-center px-0.5 text-muted-foreground/60 outline-none hover:text-foreground focus-visible:text-foreground active:cursor-grabbing"
-			onDragStart={(event) => {
-				// Something has to be carried or Electron drops the drag on the
-				// floor; the index is held in React, not here.
-				event.dataTransfer.setData("text/plain", "tile");
-				event.dataTransfer.effectAllowed = "move";
-				onCarry();
-			}}
-			onDragEnd={onCarryEnd}
+			className={cn(
+				"-ml-1 flex h-7 touch-none items-center px-0.5 text-muted-foreground/60 outline-none hover:text-foreground focus-visible:text-foreground",
+				isMoving ? "cursor-grabbing text-foreground" : "cursor-grab",
+			)}
+			onPointerDown={onGrab}
 			// A handle that can only be dragged is no handle at all for the
-			// keyboard, so the arrows move the tile one place at a time.
+			// keyboard, so the arrows walk the tile around the canvas.
 			onKeyDown={(event) => {
-				if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+				const step: Record<string, { x: number; y: number }> = {
+					ArrowLeft: { x: -NUDGE, y: 0 },
+					ArrowRight: { x: NUDGE, y: 0 },
+					ArrowUp: { x: 0, y: -NUDGE },
+					ArrowDown: { x: 0, y: NUDGE },
+				};
+				const by = step[event.key];
+				if (!by) return;
 				event.preventDefault();
-				onMoveBy(event.key === "ArrowLeft" ? -1 : 1);
+				onNudge(by);
 			}}
 		>
 			<LuGripVertical aria-hidden="true" className="size-3.5" />
@@ -245,29 +243,11 @@ export function SideBySideTile({
 	);
 
 	return (
-		// The drag handlers below make this a place a tile can be dropped,
-		// which is not a control: the handle in the tab bar is the control,
-		// and its arrow keys do the same job without a pointer.
-		// biome-ignore lint/a11y/noStaticElementInteractions: see above — a drop target, not a control.
 		<section
 			// Focus first, so a keystroke that follows a click lands here. Capture
 			// phase: the pane underneath stops plenty of these on its own.
 			onFocusCapture={onTakeFocus}
 			onPointerDownCapture={onTakeFocus}
-			// A tile is its own drop target: which half the pointer is over
-			// decides which side of it the carried tile would land on.
-			onDragOver={(event) => {
-				event.preventDefault();
-				event.dataTransfer.dropEffect = "move";
-				const box = event.currentTarget.getBoundingClientRect();
-				onCarryOver(
-					event.clientX < box.left + box.width / 2 ? "left" : "right",
-				);
-			}}
-			onDrop={(event) => {
-				event.preventDefault();
-				onDropCarried();
-			}}
 			className={cn(
 				// A container, so what rides in the tab bar can give up its
 				// less important words when this tile is the narrow one.
@@ -276,9 +256,9 @@ export function SideBySideTile({
 				// The frame says which repository; the inner line says which tile
 				// answers the keyboard. Two marks, so neither reads as the other.
 				hasFocus ? "ring-1 ring-highlight/60 ring-inset" : "opacity-80",
-				// While it is being carried it steps back, so what you are
-				// looking at is the gap it would leave.
-				isCarried && "opacity-40",
+				// While it is being carried it lifts off the canvas a little,
+				// the way a thing you have picked up does.
+				isMoving && "shadow-2xl",
 			)}
 			style={
 				tint === null
@@ -286,17 +266,6 @@ export function SideBySideTile({
 					: { borderColor: waiting === null ? tint.line : "transparent" }
 			}
 		>
-			{landingSide !== null && (
-				<span
-					aria-hidden="true"
-					// Where it would land: a line down the edge it would go
-					// against, over everything, in the way of nothing.
-					className={cn(
-						"pointer-events-none absolute inset-y-0 z-30 w-[3px] bg-highlight",
-						landingSide === "left" ? "left-0" : "right-0",
-					)}
-				/>
-			)}
 			{waiting !== null && (
 				<span
 					aria-hidden="true"

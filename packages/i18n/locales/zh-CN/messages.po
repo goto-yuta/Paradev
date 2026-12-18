@@ -18086,11 +18086,8 @@ msgstr "即将重置"
 msgid "Resizable"
 msgstr "可调整大小"
 
-msgid "Resize rows"
-msgstr "改变高度"
-
-msgid "Resize sides"
-msgstr "改变宽度"
+msgid "Resize this tile"
+msgstr "调整这个分屏的大小"
 
 msgid "Resize to {suggestedName}"
 msgstr "调整为 {suggestedName}"
