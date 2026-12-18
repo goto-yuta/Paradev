@@ -13153,6 +13153,9 @@ msgstr "Przenieś akcje z t3.json do .paradev/config.json albo poproś agenta, �
 msgid "Move the scripts in orca.yaml to .paradev/config.json, or ask an agent to do it for you."
 msgstr "Przenieś skrypty z orca.yaml do .paradev/config.json albo poproś agenta, żeby zrobił to za Ciebie."
 
+msgid "Move this tile"
+msgstr "Przenieś ten kafelek"
+
 msgid "Move this workspace to {computerName}?"
 msgstr "Przenieść ten obszar roboczy na {computerName}?"
 

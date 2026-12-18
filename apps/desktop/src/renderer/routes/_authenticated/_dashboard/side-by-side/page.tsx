@@ -25,6 +25,7 @@ import { BoardSizeControls } from "./components/BoardSizeControls";
 import { SideBySideTile } from "./components/SideBySideTile";
 import { StretchHandle } from "./components/StretchHandle";
 import { useBoardCanvas } from "./hooks/useBoardCanvas";
+import { readLastTiles, writeLastTiles } from "./utils/lastTiles";
 import {
 	MAX_TILES,
 	parseTileIds,
@@ -32,6 +33,7 @@ import {
 	withTileAdded,
 	withTileAddedAfter,
 	withTileAt,
+	withTileMoved,
 	withTileRemoved,
 } from "./utils/tileIds";
 import { tileWidthKey, withTilePlaceKeys } from "./utils/tileWidthKeys";
@@ -162,13 +164,6 @@ function SideBySidePage() {
 	const canvas = useBoardCanvas({ viewport: boxRef, content: contentRef });
 	useBareContentCard();
 
-	const tiles = useMemo(() => {
-		const fromIds = parseTileIds(search.ids);
-		if (fromIds.length > 0) return fromIds;
-		const legacy = [search.left ?? null, search.right ?? null];
-		return legacy.some((id) => id !== null) ? legacy : [null, null];
-	}, [search.ids, search.left, search.right]);
-
 	const choices = useMemo(
 		() =>
 			all
@@ -181,6 +176,23 @@ function SideBySidePage() {
 				),
 		[all],
 	);
+
+	const tiles = useMemo(() => {
+		const fromIds = parseTileIds(search.ids);
+		if (fromIds.length > 0) return fromIds;
+		const legacy = [search.left ?? null, search.right ?? null];
+		if (legacy.some((id) => id !== null)) return legacy;
+		// The address says nothing — opened from the rail, or the app was
+		// started again, which is the same thing from here. Pick the board
+		// back up where it was left rather than handing over an empty one.
+		const remembered = parseTileIds(readLastTiles() ?? undefined);
+		if (remembered.some((id) => id !== null)) return remembered;
+		// Nothing was left either. An empty board is a dead end — no pane to
+		// split, no terminal to type in, nothing the keys can act on — so it
+		// opens holding the workspace you were last in, the way the key that
+		// brings you here does.
+		return [choices[0]?.id ?? null, null];
+	}, [search.ids, search.left, search.right, choices[0]?.id]);
 
 	const setTiles = (next: (string | null)[]) => {
 		void navigate({
@@ -200,10 +212,57 @@ function SideBySidePage() {
 		setFocusedIndex(at + 1);
 	});
 
+	/**
+	 * A tile being carried to another place on the board, and the edge it
+	 * would land against.
+	 *
+	 * The rows are read off the order of the tiles, so this is the whole of
+	 * "take this one out of that row": move it past the end of its row and
+	 * it lands on the next one — alone, if nothing follows it.
+	 */
+	const [carrying, setCarrying] = useState<number | null>(null);
+	const [landing, setLanding] = useState<{
+		index: number;
+		side: "left" | "right";
+	} | null>(null);
+
+	const dropCarried = () => {
+		if (carrying === null || landing === null) {
+			setCarrying(null);
+			setLanding(null);
+			return;
+		}
+		// Where it goes in the list once it has been lifted out: dropping on
+		// the right half of a tile means after that tile, and lifting the
+		// carried one out first shifts everything past it down by one.
+		const against = landing.side === "left" ? landing.index : landing.index + 1;
+		const to = against > carrying ? against - 1 : against;
+		setTiles(withTileMoved(tiles, carrying, to));
+		setFocusedIndex(to);
+		setCarrying(null);
+		setLanding(null);
+	};
+
+	/**
+	 * The tile the workspace keys act on.
+	 *
+	 * Focus and the keys part company here. An empty tile holds the caret —
+	 * it has a sentence box to type into — but it has no panes, no tabs and
+	 * no terminal, so a split or a close pressed while it is focused would
+	 * fall on the floor and read as a broken key. The keys go to the first
+	 * tile that can answer them instead, while the ring stays where you are
+	 * actually working.
+	 */
+	const workingIndex =
+		tiles[focusedIndex] != null
+			? focusedIndex
+			: tiles.findIndex((id) => id !== null);
+
 	const tileAt = (index: number) => (
 		<SideBySideTile
 			workspaceId={tiles[index] ?? null}
 			hasFocus={focusedIndex === index}
+			hasKeyboard={workingIndex === index}
 			onTakeFocus={() => setFocusedIndex(index)}
 			choices={choices}
 			onPick={(workspaceId) => setTiles(withTileAt(tiles, index, workspaceId))}
@@ -213,6 +272,23 @@ function SideBySidePage() {
 				setTiles(withTileRemoved(tiles, index));
 				setFocusedIndex((focused) => (focused > index ? focused - 1 : focused));
 			}}
+			isCarried={carrying === index}
+			landingSide={
+				carrying !== null && landing?.index === index ? landing.side : null
+			}
+			onCarry={() => setCarrying(index)}
+			onMoveBy={(step) => {
+				const to = index + step;
+				if (to < 0 || to >= tiles.length) return;
+				setTiles(withTileMoved(tiles, index, to));
+				setFocusedIndex(to);
+			}}
+			onCarryOver={(side) => setLanding({ index, side })}
+			onCarryEnd={() => {
+				setCarrying(null);
+				setLanding(null);
+			}}
+			onDropCarried={dropCarried}
 		/>
 	);
 
@@ -264,6 +340,11 @@ function SideBySidePage() {
 			// A browser with storage shut off still resizes; it just forgets.
 		}
 	}, [heights, widths]);
+	// Left behind for the rail: what was standing on the board when you went
+	// somewhere else.
+	useEffect(() => {
+		writeLastTiles(serializeTileIds(tiles));
+	}, [tiles]);
 
 	/**
 	 * Grow or shrink the whole board in one stroke.

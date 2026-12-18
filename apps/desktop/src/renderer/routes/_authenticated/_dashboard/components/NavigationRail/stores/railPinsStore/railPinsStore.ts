@@ -3,15 +3,25 @@ import { persist } from "zustand/middleware";
 
 export const RAIL_PINS_STORAGE_KEY = "rail-pins";
 
+/**
+ * What the rail shows before anyone has said otherwise.
+ *
+ * Pinned is not "exists" — everything unpinned is one click away under
+ * "More", and right-clicking either place moves a destination between the
+ * two. So the default is about what is worth a permanent place: the three
+ * screens this fork is actually worked in. The rest start folded away
+ * rather than standing in a row nobody reads.
+ */
 export const DEFAULT_RAIL_PINS = {
 	mail: true,
 	workspaces: true,
+	board: true,
 	chat: false,
-	pages: true,
+	pages: false,
 	plugins: true,
-	automations: true,
-	tasks: true,
-	pullRequests: true,
+	automations: false,
+	tasks: false,
+	pullRequests: false,
 } as const satisfies Record<string, boolean>;
 
 export type RailDestinationId = keyof typeof DEFAULT_RAIL_PINS;

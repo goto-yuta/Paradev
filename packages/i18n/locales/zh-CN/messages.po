@@ -13153,6 +13153,9 @@ msgstr "把 t3.json 中的操作移到 .paradev/config.json，或者让智能体
 msgid "Move the scripts in orca.yaml to .paradev/config.json, or ask an agent to do it for you."
 msgstr "把 orca.yaml 中的脚本移到 .paradev/config.json，或者让智能体替你完成。"
 
+msgid "Move this tile"
+msgstr "移动这个分屏"
+
 msgid "Move this workspace to {computerName}?"
 msgstr "将此工作区移至 {computerName}？"
 

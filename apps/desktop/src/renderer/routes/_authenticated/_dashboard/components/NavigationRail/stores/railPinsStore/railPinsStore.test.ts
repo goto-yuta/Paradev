@@ -22,9 +22,9 @@ describe("isRailDestinationPinned", () => {
 
 describe("withRailPin", () => {
 	test("drops the override when the choice matches the default again", () => {
-		const unpinned = withRailPin({}, "tasks", false);
-		expect(unpinned).toEqual({ tasks: false });
-		expect(withRailPin(unpinned, "tasks", true)).toEqual({});
+		const unpinned = withRailPin({}, "board", false);
+		expect(unpinned).toEqual({ board: false });
+		expect(withRailPin(unpinned, "board", true)).toEqual({});
 	});
 });
 
@@ -35,9 +35,10 @@ describe("withRailOrder", () => {
 			["tasks", "workspaces", "pages", "automations", "pullRequests"],
 		);
 		expect(order).toEqual([
-			// Not in the visible list, so it keeps its own slot at the front.
+			// Not in the visible list, so each keeps its own slot.
 			"mail",
 			"tasks",
+			"board",
 			"chat",
 			"workspaces",
 			"plugins",
@@ -49,8 +50,10 @@ describe("withRailOrder", () => {
 
 	test("stores nothing when the order is the default again", () => {
 		const moved = withRailOrder([], ["chat", "workspaces"]);
-		// Slot 0 is mail, which was not one of the two being swapped.
-		expect(resolveRailOrder(moved).slice(1, 3)).toEqual(["chat", "workspaces"]);
+		// The two that were swapped sit in each other's slots; everything
+		// between them — the board — stays where it was.
+		const order = resolveRailOrder(moved);
+		expect([order[1], order[3]]).toEqual(["chat", "workspaces"]);
 		expect(withRailOrder(moved, ["workspaces", "chat"])).toEqual([]);
 	});
 });

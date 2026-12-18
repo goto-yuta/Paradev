@@ -7,6 +7,7 @@ import {
 	pullRequestsSearchFromFilters,
 	usePullRequestsFilterStore,
 } from "renderer/routes/_authenticated/_dashboard/pull-requests/stores/pullRequestsFilterStore";
+import { readLastTiles } from "renderer/routes/_authenticated/_dashboard/side-by-side/utils/lastTiles";
 import {
 	tasksSearchFromFilters,
 	useTasksFilterStore,
@@ -104,5 +105,16 @@ export function useDashboardNavigation() {
 
 		isMailOpen: !!matchRoute({ to: "/mail", fuzzy: true }),
 		openMail: () => navigate({ to: "/mail" }),
+
+		isBoardOpen: !!matchRoute({ to: "/side-by-side", fuzzy: true }),
+		// The board's tiles live in the address, so going there with none
+		// would wipe it. It leaves what it was holding behind for this.
+		openBoard: () => {
+			const ids = readLastTiles();
+			return navigate({
+				to: "/side-by-side",
+				search: ids === null ? {} : { ids },
+			});
+		},
 	};
 }

@@ -46,6 +46,31 @@ export function withTileAddedAfter(
 	return next;
 }
 
+/**
+ * Move a tile to another place in the list.
+ *
+ * The rows are read off this order — so many tiles across, then the next
+ * row — so moving a tile is also how a tile is taken out of a row: send it
+ * past the end of the one it is in and it lands on the next, alone if
+ * nothing follows it.
+ *
+ * `to` is where it should end up once it has been lifted out, so the caller
+ * never has to reason about whether its own removal shifted the target.
+ */
+export function withTileMoved(
+	ids: readonly (string | null)[],
+	from: number,
+	to: number,
+): (string | null)[] {
+	if (from < 0 || from >= ids.length) return [...ids];
+	const landing = Math.min(Math.max(to, 0), ids.length - 1);
+	if (landing === from) return [...ids];
+	const next = [...ids];
+	const [lifted] = next.splice(from, 1);
+	next.splice(landing, 0, lifted ?? null);
+	return next;
+}
+
 export function withTileAdded(
 	ids: readonly (string | null)[],
 ): (string | null)[] {

@@ -1,4 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
+import { agentStatusFromEvent } from "@superset/shared/agent-status";
 import { Button } from "@superset/ui/button";
 import {
 	DropdownMenu,
@@ -8,7 +9,8 @@ import {
 } from "@superset/ui/dropdown-menu";
 import { cn } from "@superset/ui/utils";
 import { useMemo } from "react";
-import { LuChevronDown, LuPlus, LuX } from "react-icons/lu";
+import { LuChevronDown, LuGripVertical, LuPlus, LuX } from "react-icons/lu";
+import { useTerminalAgentBindings } from "renderer/hooks/host-service/useTerminalAgentBindings";
 import { WorkspaceProjectIcon } from "renderer/routes/_authenticated/_dashboard/workspaces/components/WorkspaceProjectIcon";
 import type { AccessibleV2Workspace } from "renderer/routes/_authenticated/_dashboard/workspaces/hooks/useAccessibleWorkspaces";
 import { useHostWorkspaces } from "renderer/routes/_authenticated/providers/HostWorkspacesProvider";
@@ -22,8 +24,14 @@ import { TileStart } from "../TileStart";
 
 interface SideBySideTileProps {
 	workspaceId: string | null;
-	/** The side you are working in: keyboard shortcuts act on this one. */
+	/** The side you are looking at: it wears the ring and holds the caret. */
 	hasFocus: boolean;
+	/**
+	 * The side the workspace keys act on. The same tile as `hasFocus`,
+	 * except while an empty one is focused — an empty tile can answer none
+	 * of them, so they go to a tile that can.
+	 */
+	hasKeyboard: boolean;
 	onTakeFocus: () => void;
 	/** Everything that can be put in this tile, newest first. */
 	choices: readonly AccessibleV2Workspace[];
@@ -31,6 +39,16 @@ interface SideBySideTileProps {
 	onAdd: () => void;
 	canAdd: boolean;
 	onRemove: () => void;
+	/** This tile is the one being carried, so it steps back while it moves. */
+	isCarried: boolean;
+	/** The side a carried tile would land on, drawn as a line. */
+	landingSide: "left" | "right" | null;
+	onCarry: () => void;
+	/** One place left or right, for the keyboard. */
+	onMoveBy: (step: number) => void;
+	onCarryOver: (side: "left" | "right") => void;
+	onCarryEnd: () => void;
+	onDropCarried: () => void;
 }
 
 const noop = () => {};
@@ -44,12 +62,20 @@ const noop = () => {};
 export function SideBySideTile({
 	workspaceId,
 	hasFocus,
+	hasKeyboard,
 	onTakeFocus,
 	choices,
 	onPick,
 	onAdd,
 	canAdd,
 	onRemove,
+	isCarried,
+	landingSide,
+	onCarry,
+	onMoveBy,
+	onCarryOver,
+	onCarryEnd,
+	onDropCarried,
 }: SideBySideTileProps) {
 	const { t } = useLingui();
 	const { workspaces: hostWorkspaces } = useHostWorkspaces();
@@ -68,18 +94,40 @@ export function SideBySideTile({
 	// screen, so they wear the same frame. State keeps its own colours inside.
 	const tint = repoTintFor(row?.projectId ?? null);
 	/**
-	 * Anything but work in progress wants a person: an agent that stopped to
-	 * ask, one that finished a turn nobody has looked at, one that failed.
-	 * Only `working` is left alone — it is the one state where waving at you
-	 * would be wrong. The frame goes out by itself once the tile is read.
+	 * Whether this tile is waiting on a person, read from what its agents
+	 * last did rather than from the workspace's status.
 	 *
-	 * Colour is the app's own word for it: amber is "needs input" and red is
-	 * "it failed" wherever else they are said. The repository's colour never
-	 * uses those arcs, so the frame saying who and the frame saying what
-	 * cannot be confused.
+	 * The status would be wrong here: `review` is cleared the moment the
+	 * terminal is looked at, so the tile you are reading is never marked as
+	 * waiting — which is exactly the tile that is. Waiting ends when the
+	 * agent starts working again, not when you glance at it.
+	 *
+	 * Anything but a turn in progress counts: stopped (its turn is over and
+	 * yours has begun), asking for permission, or failed. An agent that has
+	 * only just attached has not had a turn, so it waits for nothing.
 	 */
-	const status = row?.agentStatus ?? "idle";
-	const waitsForYou = status !== "idle" && status !== "working";
+	const bindings = useTerminalAgentBindings(workspaceId ?? "", {
+		enabled: workspaceId !== null,
+	});
+	const waiting = useMemo(() => {
+		let wants = false;
+		for (const binding of bindings.values()) {
+			const was = agentStatusFromEvent(binding.lastEventType);
+			if (was === "failed") return "failed" as const;
+			if (was === "permission" || was === "review") wants = true;
+		}
+		return wants ? ("yours" as const) : null;
+	}, [bindings]);
+	/**
+	 * The tile's own frame does the blinking, in the colour it already wears
+	 * — a failure excepted, which is red wherever the app says it. While it
+	 * blinks the frame underneath is held back, so what you see is one frame
+	 * going on and off rather than two frames of slightly different size.
+	 */
+	const waitingColor =
+		waiting === "failed"
+			? "var(--color-destructive)"
+			: (tint?.line ?? "var(--color-warning)");
 
 	const picker = (trigger: React.ReactNode) => (
 		<DropdownMenu modal={false}>
@@ -135,6 +183,40 @@ export function SideBySideTile({
 		</Button>,
 	);
 
+	/**
+	 * What you take hold of to move the tile.
+	 *
+	 * A handle of its own rather than the name beside it: the name opens the
+	 * picker, and a control that both opens a menu and starts a drag does
+	 * neither well. The rows are read off the order of the tiles, so moving
+	 * one far enough is also how it leaves a row and takes the next one.
+	 */
+	const grip = (
+		<button
+			type="button"
+			draggable
+			aria-label={t({ message: "Move this tile" })}
+			className="-ml-1 flex h-7 cursor-grab items-center px-0.5 text-muted-foreground/60 outline-none hover:text-foreground focus-visible:text-foreground active:cursor-grabbing"
+			onDragStart={(event) => {
+				// Something has to be carried or Electron drops the drag on the
+				// floor; the index is held in React, not here.
+				event.dataTransfer.setData("text/plain", "tile");
+				event.dataTransfer.effectAllowed = "move";
+				onCarry();
+			}}
+			onDragEnd={onCarryEnd}
+			// A handle that can only be dragged is no handle at all for the
+			// keyboard, so the arrows move the tile one place at a time.
+			onKeyDown={(event) => {
+				if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+				event.preventDefault();
+				onMoveBy(event.key === "ArrowLeft" ? -1 : 1);
+			}}
+		>
+			<LuGripVertical aria-hidden="true" className="size-3.5" />
+		</button>
+	);
+
 	// Set apart by a line: in the tab bar the tab's own "+" is right there,
 	// and "one more tab" and "one more tile" must not read as the same button.
 	const tileButtons = (
@@ -163,11 +245,29 @@ export function SideBySideTile({
 	);
 
 	return (
+		// The drag handlers below make this a place a tile can be dropped,
+		// which is not a control: the handle in the tab bar is the control,
+		// and its arrow keys do the same job without a pointer.
+		// biome-ignore lint/a11y/noStaticElementInteractions: see above — a drop target, not a control.
 		<section
 			// Focus first, so a keystroke that follows a click lands here. Capture
 			// phase: the pane underneath stops plenty of these on its own.
 			onFocusCapture={onTakeFocus}
 			onPointerDownCapture={onTakeFocus}
+			// A tile is its own drop target: which half the pointer is over
+			// decides which side of it the carried tile would land on.
+			onDragOver={(event) => {
+				event.preventDefault();
+				event.dataTransfer.dropEffect = "move";
+				const box = event.currentTarget.getBoundingClientRect();
+				onCarryOver(
+					event.clientX < box.left + box.width / 2 ? "left" : "right",
+				);
+			}}
+			onDrop={(event) => {
+				event.preventDefault();
+				onDropCarried();
+			}}
 			className={cn(
 				// A container, so what rides in the tab bar can give up its
 				// less important words when this tile is the narrow one.
@@ -176,19 +276,35 @@ export function SideBySideTile({
 				// The frame says which repository; the inner line says which tile
 				// answers the keyboard. Two marks, so neither reads as the other.
 				hasFocus ? "ring-1 ring-highlight/60 ring-inset" : "opacity-80",
+				// While it is being carried it steps back, so what you are
+				// looking at is the gap it would leave.
+				isCarried && "opacity-40",
 			)}
-			style={tint === null ? undefined : { borderColor: tint.line }}
+			style={
+				tint === null
+					? undefined
+					: { borderColor: waiting === null ? tint.line : "transparent" }
+			}
 		>
-			{waitsForYou && (
+			{landingSide !== null && (
 				<span
 					aria-hidden="true"
-					// The frame is drawn once and only its opacity loops, so the
-					// blink costs the compositor and nothing else — it is on screen
-					// for as long as the tile goes unanswered.
+					// Where it would land: a line down the edge it would go
+					// against, over everything, in the way of nothing.
 					className={cn(
-						"pointer-events-none absolute inset-0 z-20 animate-pulse ring-2 ring-inset",
-						status === "failed" ? "ring-destructive" : "ring-warning",
+						"pointer-events-none absolute inset-y-0 z-30 w-[3px] bg-highlight",
+						landingSide === "left" ? "left-0" : "right-0",
 					)}
+				/>
+			)}
+			{waiting !== null && (
+				<span
+					aria-hidden="true"
+					// Sits exactly where the frame is — a shadow 2px wide around the
+					// box, which is the border's own place — and only its opacity
+					// loops, so the blink costs the compositor and nothing else.
+					className="pointer-events-none absolute inset-0 z-20 animate-[board-tile-waiting_1.4s_ease-in-out_infinite]"
+					style={{ boxShadow: `0 0 0 2px ${waitingColor}` }}
 				/>
 			)}
 			{workspace === null ? (
@@ -197,6 +313,7 @@ export function SideBySideTile({
 						className="flex h-9 shrink-0 items-center gap-2 border-border border-b px-2"
 						style={tint === null ? undefined : { backgroundColor: tint.soft }}
 					>
+						{grip}
 						{nameChip}
 						<span className="grow" />
 						{tileButtons}
@@ -221,7 +338,7 @@ export function SideBySideTile({
 							consumeSearch={noop}
 							titleBarSlot={undefined}
 							isWindowView={false}
-							hasFocus={hasFocus}
+							hasFocus={hasKeyboard}
 							tabBarLeading={
 								<div
 									className="flex items-center pr-1 pl-2"
@@ -229,6 +346,7 @@ export function SideBySideTile({
 										tint === null ? undefined : { backgroundColor: tint.soft }
 									}
 								>
+									{grip}
 									{nameChip}
 								</div>
 							}

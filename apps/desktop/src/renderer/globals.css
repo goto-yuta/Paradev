@@ -449,6 +449,20 @@
 	}
 }
 
+/* The frame of a tile whose agent has stopped and is waiting on a person.
+   Opacity only: the compositor runs it, nothing is painted again, and it
+   may sit on screen for as long as the tile goes unanswered. */
+@keyframes board-tile-waiting {
+	0%,
+	40% {
+		opacity: 1;
+	}
+	60%,
+	100% {
+		opacity: 0.12;
+	}
+}
+
 @keyframes ascii-bar {
 	to {
 		transform: translateY(-100%);

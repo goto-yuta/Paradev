@@ -3,7 +3,13 @@ import { FEATURE_FLAGS } from "@superset/shared/constants";
 import { useFeatureFlagEnabled } from "posthog-js/react";
 import type { ComponentType } from "react";
 import { PiChatsCircle, PiClockClockwise } from "react-icons/pi";
-import { TbGitPullRequest, TbMail, TbNote, TbStack2 } from "react-icons/tb";
+import {
+	TbColumns2,
+	TbGitPullRequest,
+	TbMail,
+	TbNote,
+	TbStack2,
+} from "react-icons/tb";
 import { VscExtensions } from "react-icons/vsc";
 import { env } from "renderer/env.renderer";
 import { useUnreadChatCount } from "renderer/routes/_authenticated/_dashboard/chats/hooks/useUnreadChatCount";
@@ -74,6 +80,15 @@ export function useRailDestinations(
 			icon: TbStack2,
 			isActive: navigation.isWorkspacesOpen,
 			onClick: navigation.openWorkspaces,
+		},
+		{
+			// The board was reachable by one key and nothing else, which is no
+			// way to find a screen. It opens holding what it last held.
+			id: "board",
+			label: t({ message: "Board" }),
+			icon: TbColumns2,
+			isActive: navigation.isBoardOpen,
+			onClick: navigation.openBoard,
 		},
 		{
 			id: "chat",

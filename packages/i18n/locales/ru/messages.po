@@ -13153,6 +13153,9 @@ msgstr "Перенесите действия из t3.json в .paradev/config.js
 msgid "Move the scripts in orca.yaml to .paradev/config.json, or ask an agent to do it for you."
 msgstr "Перенесите скрипты из orca.yaml в .paradev/config.json или попросите агента сделать это за вас."
 
+msgid "Move this tile"
+msgstr "Переместить эту плитку"
+
 msgid "Move this workspace to {computerName}?"
 msgstr "Перенести эту рабочую область на {computerName}?"
 

@@ -13153,6 +13153,9 @@ msgstr "t3.json의 액션을 .paradev/config.json으로 옮기거나, 에이전�
 msgid "Move the scripts in orca.yaml to .paradev/config.json, or ask an agent to do it for you."
 msgstr "orca.yaml의 스크립트를 .paradev/config.json으로 옮기거나, 에이전트에게 맡기세요."
 
+msgid "Move this tile"
+msgstr "이 타일 옮기기"
+
 msgid "Move this workspace to {computerName}?"
 msgstr "이 워크스페이스를 {computerName}(으)로 옮길까요?"
 

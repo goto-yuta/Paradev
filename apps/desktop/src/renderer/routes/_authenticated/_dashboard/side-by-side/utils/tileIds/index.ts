@@ -5,5 +5,6 @@ export {
 	withTileAdded,
 	withTileAddedAfter,
 	withTileAt,
+	withTileMoved,
 	withTileRemoved,
 } from "./tileIds";

@@ -107,6 +107,10 @@ export const PERSISTED_KEY_REGISTRY: ReadonlyArray<
 		["side-by-side-row-heights", "side-by-side-tile-widths"],
 	],
 	[
+		"src/renderer/routes/_authenticated/_dashboard/side-by-side/utils/lastTiles/lastTiles.ts",
+		["side-by-side-tiles"],
+	],
+	[
 		"src/renderer/routes/_authenticated/_dashboard/side-by-side/hooks/useBoardCanvas/useBoardCanvas.ts",
 		["side-by-side-zoom"],
 	],

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "bun:test";
+import { describe, expect, it, test } from "bun:test";
 import {
 	MAX_TILES,
 	parseTileIds,
@@ -6,6 +6,7 @@ import {
 	withTileAdded,
 	withTileAddedAfter,
 	withTileAt,
+	withTileMoved,
 	withTileRemoved,
 } from "./tileIds";
 
@@ -74,5 +75,31 @@ describe("withTileAdded", () => {
 	it("refuses to go past the maximum", () => {
 		const full = Array.from({ length: MAX_TILES }, (_, i) => `w${i}`);
 		expect(withTileAdded(full)).toHaveLength(MAX_TILES);
+	});
+});
+
+describe("withTileMoved", () => {
+	test("moves a tile to the right", () => {
+		expect(withTileMoved(["a", "b", "c"], 0, 2)).toEqual(["b", "c", "a"]);
+	});
+
+	test("moves a tile to the left", () => {
+		expect(withTileMoved(["a", "b", "c"], 2, 0)).toEqual(["c", "a", "b"]);
+	});
+
+	test("carries an empty tile like any other", () => {
+		expect(withTileMoved(["a", null, "c"], 1, 2)).toEqual(["a", "c", null]);
+	});
+
+	test("staying put changes nothing", () => {
+		expect(withTileMoved(["a", "b"], 1, 1)).toEqual(["a", "b"]);
+	});
+
+	test("past the end lands on the end", () => {
+		expect(withTileMoved(["a", "b", "c"], 0, 9)).toEqual(["b", "c", "a"]);
+	});
+
+	test("a tile that is not there leaves the list alone", () => {
+		expect(withTileMoved(["a", "b"], 5, 0)).toEqual(["a", "b"]);
 	});
 });
