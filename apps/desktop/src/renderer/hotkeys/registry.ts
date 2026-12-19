@@ -503,11 +503,15 @@ export const HOTKEYS_REGISTRY = {
 	// Putting the board in order rather than sizing it. A canvas you can
 	// put anything anywhere on ends up with things anywhere; this gathers
 	// them back into rows without changing how big any of them is.
+	// ⌘O, asked for by name on 2026-12-20. Putting the board in order is
+	// reached for all day on a canvas you can drop tiles anywhere on, so
+	// it gets a plain chord. Opening the workspace in an editor, which
+	// held ⌘O, moved to ⌘⌥O.
 	TIDY_BOARD: {
 		key: {
-			mac: L("meta+alt+t"),
-			windows: L("ctrl+alt+t"),
-			linux: L("ctrl+alt+t"),
+			mac: L("meta+o"),
+			windows: L("ctrl+o"),
+			linux: L("ctrl+o"),
 		},
 		label: msg({ message: "Tidy the Board" }),
 		category: "Layout",
@@ -1132,9 +1136,10 @@ export const HOTKEYS_REGISTRY = {
 				"Terminal font size when a terminal is focused, page zoom in a browser pane, otherwise the whole app",
 		}),
 	},
+	// ⌘O went to TIDY_BOARD, the one pressed all day on the board.
 	OPEN_IN_APP: {
 		key: {
-			mac: L("meta+o"),
+			mac: L("meta+alt+o"),
 			windows: L("ctrl+shift+o"),
 			linux: L("ctrl+shift+o"),
 		},
