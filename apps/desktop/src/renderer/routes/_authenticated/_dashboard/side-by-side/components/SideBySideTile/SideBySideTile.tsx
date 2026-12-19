@@ -8,9 +8,14 @@ import {
 	DropdownMenuTrigger,
 } from "@superset/ui/dropdown-menu";
 import { cn } from "@superset/ui/utils";
-import { type PointerEvent as ReactPointerEvent, useMemo } from "react";
+import {
+	type PointerEvent as ReactPointerEvent,
+	useEffect,
+	useMemo,
+} from "react";
 import { LuChevronDown, LuGripVertical, LuPlus, LuX } from "react-icons/lu";
 import { useTerminalAgentBindings } from "renderer/hooks/host-service/useTerminalAgentBindings";
+import { OnBoardContext } from "renderer/hooks/useOnBoard";
 import { WorkspaceProjectIcon } from "renderer/routes/_authenticated/_dashboard/workspaces/components/WorkspaceProjectIcon";
 import type { AccessibleV2Workspace } from "renderer/routes/_authenticated/_dashboard/workspaces/hooks/useAccessibleWorkspaces";
 import { useHostWorkspaces } from "renderer/routes/_authenticated/providers/HostWorkspacesProvider";
@@ -45,6 +50,13 @@ interface SideBySideTileProps {
 	onGrab: (event: ReactPointerEvent<HTMLElement>) => void;
 	/** A step on the canvas, for the keyboard. */
 	onNudge: (by: { x: number; y: number }) => void;
+	/**
+	 * Which of this tile's terminals have stopped and are waiting on a
+	 * person — including the ones in tabs nobody is looking at. The board
+	 * counts them and walks you round them; the blink itself is the
+	 * terminal's own.
+	 */
+	onWaiting: (workspaceId: string, terminalIds: readonly string[]) => void;
 }
 
 const noop = () => {};
@@ -71,6 +83,7 @@ export function SideBySideTile({
 	isMoving,
 	onGrab,
 	onNudge,
+	onWaiting,
 }: SideBySideTileProps) {
 	const { t } = useLingui();
 	const { workspaces: hostWorkspaces } = useHostWorkspaces();
@@ -89,12 +102,12 @@ export function SideBySideTile({
 	// screen, so they wear the same frame. State keeps its own colours inside.
 	const tint = repoTintFor(row?.projectId ?? null);
 	/**
-	 * Whether this tile is waiting on a person, read from what its agents
-	 * last did rather than from the workspace's status.
+	 * What this tile is waiting on, read from what its agents last did
+	 * rather than from the workspace's status.
 	 *
 	 * The status would be wrong here: `review` is cleared the moment the
-	 * terminal is looked at, so the tile you are reading is never marked as
-	 * waiting — which is exactly the tile that is. Waiting ends when the
+	 * terminal is looked at, so the tile you are reading would never be
+	 * counted — and that is the one that is waiting. Waiting ends when the
 	 * agent starts working again, not when you glance at it.
 	 *
 	 * Anything but a turn in progress counts: stopped (its turn is over and
@@ -104,25 +117,21 @@ export function SideBySideTile({
 	const bindings = useTerminalAgentBindings(workspaceId ?? "", {
 		enabled: workspaceId !== null,
 	});
-	const waiting = useMemo(() => {
-		let wants = false;
-		for (const binding of bindings.values()) {
+	const waitingIds = useMemo(() => {
+		const ids: string[] = [];
+		for (const [terminalId, binding] of bindings) {
 			const was = agentStatusFromEvent(binding.lastEventType);
-			if (was === "failed") return "failed" as const;
-			if (was === "permission" || was === "review") wants = true;
+			if (was === "review" || was === "permission" || was === "failed") {
+				ids.push(terminalId);
+			}
 		}
-		return wants ? ("yours" as const) : null;
+		// The host's order is not promised, and the board walks this list.
+		return ids.sort();
 	}, [bindings]);
-	/**
-	 * The tile's own frame does the blinking, in the colour it already wears
-	 * — a failure excepted, which is red wherever the app says it. While it
-	 * blinks the frame underneath is held back, so what you see is one frame
-	 * going on and off rather than two frames of slightly different size.
-	 */
-	const waitingColor =
-		waiting === "failed"
-			? "var(--color-destructive)"
-			: (tint?.line ?? "var(--color-warning)");
+	useEffect(() => {
+		if (workspaceId === null) return;
+		onWaiting(workspaceId, waitingIds);
+	}, [workspaceId, waitingIds, onWaiting]);
 
 	const picker = (trigger: React.ReactNode) => (
 		<DropdownMenu modal={false}>
@@ -277,22 +286,8 @@ export function SideBySideTile({
 				// the way a thing you have picked up does.
 				isMoving && "shadow-2xl",
 			)}
-			style={
-				tint === null
-					? undefined
-					: { borderColor: waiting === null ? tint.line : "transparent" }
-			}
+			style={tint === null ? undefined : { borderColor: tint.line }}
 		>
-			{waiting !== null && (
-				<span
-					aria-hidden="true"
-					// Sits exactly where the frame is — a shadow 2px wide around the
-					// box, which is the border's own place — and only its opacity
-					// loops, so the blink costs the compositor and nothing else.
-					className="pointer-events-none absolute inset-0 z-20 animate-[board-tile-waiting_1.4s_ease-in-out_infinite]"
-					style={{ boxShadow: `0 0 0 2px ${waitingColor}` }}
-				/>
-			)}
 			{workspace === null ? (
 				<>
 					<div
@@ -322,31 +317,33 @@ export function SideBySideTile({
 				</>
 			) : (
 				<div className="relative flex min-h-0 min-w-0 flex-1">
-					<WorkspaceProvider key={workspace.id} workspace={workspace}>
-						<WorkspaceView
-							search={NO_WORKSPACE_SEARCH}
-							consumeSearch={noop}
-							titleBarSlot={undefined}
-							isWindowView={false}
-							hasFocus={hasKeyboard}
-							tabBarLeading={
-								<div
-									className={cn(
-										"flex items-center self-stretch pr-2 pl-1",
-										grabSurface.className,
-									)}
-									onPointerDown={grabSurface.onPointerDown}
-									style={
-										tint === null ? undefined : { backgroundColor: tint.soft }
-									}
-								>
-									{grip}
-									{nameChip}
-								</div>
-							}
-							tabBarTrailing={tileButtons}
-						/>
-					</WorkspaceProvider>
+					<OnBoardContext.Provider value={true}>
+						<WorkspaceProvider key={workspace.id} workspace={workspace}>
+							<WorkspaceView
+								search={NO_WORKSPACE_SEARCH}
+								consumeSearch={noop}
+								titleBarSlot={undefined}
+								isWindowView={false}
+								hasFocus={hasKeyboard}
+								tabBarLeading={
+									<div
+										className={cn(
+											"flex items-center self-stretch pr-2 pl-1",
+											grabSurface.className,
+										)}
+										onPointerDown={grabSurface.onPointerDown}
+										style={
+											tint === null ? undefined : { backgroundColor: tint.soft }
+										}
+									>
+										{grip}
+										{nameChip}
+									</div>
+								}
+								tabBarTrailing={tileButtons}
+							/>
+						</WorkspaceProvider>
+					</OnBoardContext.Provider>
 				</div>
 			)}
 		</section>

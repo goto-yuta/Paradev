@@ -10049,6 +10049,9 @@ msgstr "Brány"
 msgid "Gates open"
 msgstr "Otevřené brány"
 
+msgid "Gather every tile on the side-by-side board back into rows, keeping the size you gave each one"
+msgstr "Shromáždit všechny dlaždice na ploše zpět do řad a zachovat velikost, kterou jste každé dal"
+
 msgid "General"
 msgstr "Obecné"
 
@@ -10315,6 +10318,9 @@ msgstr "Přejděte do Nastavení a pak do Vzdálený přístup"
 
 msgid "Go to Slack integration settings"
 msgstr "Přejít do nastavení integrace Slacku"
+
+msgid "Go to the Next Terminal Waiting on You"
+msgstr "Přejít na další terminál, který čeká na vás"
 
 msgid "Go to workspace"
 msgstr "Přejít do pracovního prostoru"
@@ -22836,6 +22842,9 @@ msgstr "Tři kroky · dotýká se packages/ui a apps/desktop"
 msgid "Ticket to production under one day, median"
 msgstr "Od ticketu do produkce pod jeden den, medián"
 
+msgid "Tidy the Board"
+msgstr "Uklidit plochu"
+
 msgid "Tier"
 msgstr "Tarif"
 
@@ -24189,6 +24198,9 @@ msgstr "Čeká na vás — otevřete a uvidíte, na co se ptá."
 msgid "Waking up…"
 msgstr "Probouzí se…"
 
+msgid "Walk round the terminals on the board whose agent has stopped and is waiting for an answer"
+msgstr "Projít terminály na ploše, jejichž agent se zastavil a čeká na odpověď"
+
 msgid "Want something sooner? <0>Tell us in Discord</0>. Much of what's here started as a user request."
 msgstr "Chcete něco dřív? <0>Napište nám na Discordu</0>. Spousta z toho, co je tady, začala jako přání uživatele."
 
@@ -25240,6 +25252,9 @@ msgstr "Tvoje úroveň je vážené skóre z os, kterých bylo změřeno {0}, ta
 
 msgid "Your tokens"
 msgstr "Vaše tokeny"
+
+msgid "Your turn"
+msgstr "Jste na řadě"
 
 msgid "Your usage by day"
 msgstr "Vaše využití podle dnů"

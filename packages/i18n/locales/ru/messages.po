@@ -10049,6 +10049,9 @@ msgstr "Шлюзы"
 msgid "Gates open"
 msgstr "Шлюзов открыто"
 
+msgid "Gather every tile on the side-by-side board back into rows, keeping the size you gave each one"
+msgstr "Собрать все плитки доски обратно в ряды, сохранив размер, который вы задали каждой"
+
 msgid "General"
 msgstr "Общие"
 
@@ -10315,6 +10318,9 @@ msgstr "Откройте Настройки, затем Удалённый до�
 
 msgid "Go to Slack integration settings"
 msgstr "Перейти к настройкам интеграции Slack"
+
+msgid "Go to the Next Terminal Waiting on You"
+msgstr "Перейти к следующему терминалу, который ждёт вас"
 
 msgid "Go to workspace"
 msgstr "Перейти в рабочую область"
@@ -22836,6 +22842,9 @@ msgstr "Три шага · затрагивает packages/ui и apps/desktop"
 msgid "Ticket to production under one day, median"
 msgstr "От тикета до продакшена меньше суток, медиана"
 
+msgid "Tidy the Board"
+msgstr "Прибраться на доске"
+
 msgid "Tier"
 msgstr "Уровень"
 
@@ -24189,6 +24198,9 @@ msgstr "Ждёт вас — откройте, чтобы увидеть вопр
 msgid "Waking up…"
 msgstr "Просыпается…"
 
+msgid "Walk round the terminals on the board whose agent has stopped and is waiting for an answer"
+msgstr "Обойти терминалы на доске, агент которых остановился и ждёт ответа"
+
 msgid "Want something sooner? <0>Tell us in Discord</0>. Much of what's here started as a user request."
 msgstr "Хотите что-то быстрее? <0>Скажите нам в Discord</0>. Многое из этого началось с пожелания пользователя."
 
@@ -25240,6 +25252,9 @@ msgstr "Ваш уровень — взвешенная оценка по ося�
 
 msgid "Your tokens"
 msgstr "Ваши токены"
+
+msgid "Your turn"
+msgstr "Ваш ход"
 
 msgid "Your usage by day"
 msgstr "Ваше использование по дням"

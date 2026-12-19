@@ -500,6 +500,39 @@ export const HOTKEYS_REGISTRY = {
 			message: "Make all panes equal size",
 		}),
 	},
+	// Putting the board in order rather than sizing it. A canvas you can
+	// put anything anywhere on ends up with things anywhere; this gathers
+	// them back into rows without changing how big any of them is.
+	TIDY_BOARD: {
+		key: {
+			mac: L("meta+alt+t"),
+			windows: L("ctrl+alt+t"),
+			linux: L("ctrl+alt+t"),
+		},
+		label: msg({ message: "Tidy the Board" }),
+		category: "Layout",
+		description: msg({
+			message:
+				"Gather every tile on the side-by-side board back into rows, keeping the size you gave each one",
+		}),
+	},
+	// Walking the board rather than sizing it: a board can hold more
+	// terminals than fit on a screen, and most of the ones waiting on an
+	// answer are in a tab nobody is looking at. J for jump; ⌘J is taken by
+	// the chat box, and alt is free here.
+	GO_TO_WAITING: {
+		key: {
+			mac: L("meta+alt+j"),
+			windows: L("ctrl+alt+j"),
+			linux: L("ctrl+alt+j"),
+		},
+		label: msg({ message: "Go to the Next Terminal Waiting on You" }),
+		category: "Layout",
+		description: msg({
+			message:
+				"Walk round the terminals on the board whose agent has stopped and is waiting for an answer",
+		}),
+	},
 	// The board's size keys were + and −, and on a Japanese keyboard they
 	// reached nothing. A logical binding is resolved by finding the key whose
 	// unshifted glyph matches, and no key on JIS prints "=" unshifted — so the

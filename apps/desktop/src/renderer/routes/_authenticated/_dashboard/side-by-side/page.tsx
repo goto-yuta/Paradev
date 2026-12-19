@@ -20,12 +20,15 @@ import {
 import { LuPlus } from "react-icons/lu";
 import { useHotkey } from "renderer/hotkeys";
 import { useBareContentCard } from "renderer/routes/_authenticated/_dashboard/components/ContentCard";
+import { focusTerminalPane } from "renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/utils/focusTerminalPane";
 import { useAccessibleWorkspaces } from "renderer/routes/_authenticated/_dashboard/workspaces/hooks/useAccessibleWorkspaces";
+import { getV2PaneLayoutStore } from "renderer/stores/v2-pane-layout-stores";
 import { BoardSizeControls } from "./components/BoardSizeControls";
 import { SideBySideTile } from "./components/SideBySideTile";
 import { useBoardCanvas } from "./hooks/useBoardCanvas";
 import { readLastTiles, writeLastTiles } from "./utils/lastTiles";
 import {
+	BOARD_MARGIN,
 	boardExtent,
 	cappedFrame,
 	clearedFrame,
@@ -33,9 +36,11 @@ import {
 	MIN_TILE_WIDTH,
 	movedFrame,
 	resizedFrame,
+	snappedFrame,
+	snappedSize,
 	stretchedFrame,
-	TILE_GAP,
 	type TileFrame,
+	tidiedFrames,
 	untangledFrames,
 } from "./utils/tileFrames";
 import {
@@ -48,6 +53,7 @@ import {
 	withTileRemoved,
 } from "./utils/tileIds";
 import { tileWidthKey } from "./utils/tileWidthKeys";
+import { nextTurn, type WaitingTurn, waitingTurns } from "./utils/waitingTurns";
 
 export const Route = createFileRoute(
 	"/_authenticated/_dashboard/side-by-side/",
@@ -252,17 +258,21 @@ function SideBySidePage() {
 			}}
 			isMoving={gesture?.index === index && gesture.kind === "move"}
 			onGrab={(event) => beginGesture(index, "move", event)}
-			onNudge={(by) =>
+			onWaiting={noteWaiting}
+			onNudge={(by) => {
+				const others = tiles
+					.map((_tile, at) => (at === index ? null : frameAt(at)))
+					.filter((frame): frame is TileFrame => frame !== null);
 				setFrames((current) => ({
 					...current,
+					// A nudge is 24px and the pull reaches 12, so a tile walks up
+					// to its neighbour, sticks to it, and still walks away again.
 					[frameKeyAt(index)]: clearedFrame(
-						movedFrame(frameAt(index), by),
-						tiles
-							.map((_tile, at) => (at === index ? null : frameAt(at)))
-							.filter((frame): frame is TileFrame => frame !== null),
+						snappedFrame(movedFrame(frameAt(index), by), others),
+						others,
 					),
-				}))
-			}
+				}));
+			}}
 		/>
 	);
 
@@ -280,14 +290,22 @@ function SideBySidePage() {
 		const at = openedAt.current;
 		if (at) {
 			// It lands where you asked for it, which on a canvas is where you
-			// right-clicked — not at the end of a queue.
+			// right-clicked — not at the end of a queue — and if you asked just
+			// beside a tile that already stands there, flush against it.
+			const others = tiles.map((_tile, index) => frameAt(index));
 			setFrames((current) => ({
 				...current,
-				[tileWidthKey({ projectId: null, index: tiles.length })]: {
-					...defaultFrame({ index: 0, perRow, boxWidth, boxHeight }),
-					x: Math.max(0, Math.round(at.x)),
-					y: Math.max(0, Math.round(at.y)),
-				},
+				[tileWidthKey({ projectId: null, index: tiles.length })]: clearedFrame(
+					snappedFrame(
+						{
+							...defaultFrame({ index: 0, perRow, boxWidth, boxHeight }),
+							x: Math.max(0, Math.round(at.x)),
+							y: Math.max(0, Math.round(at.y)),
+						},
+						others,
+					),
+					others,
+				),
 			}));
 		}
 		setTiles(withTileAdded(tiles));
@@ -412,9 +430,16 @@ function SideBySidePage() {
 				x: (at.clientX - from.x) / canvas.zoom,
 				y: (at.clientY - from.y) / canvas.zoom,
 			};
+			// Pulled onto the neighbours' edges first, then kept off them: the
+			// snap is what lands a tile flush, and clearing afterwards is what
+			// stops a snap that lined two edges up from laying one over the
+			// other.
 			return kind === "move"
-				? clearedFrame(movedFrame(start, by), others)
-				: cappedFrame(resizedFrame(start, by, kind), others);
+				? clearedFrame(snappedFrame(movedFrame(start, by), others), others)
+				: cappedFrame(
+						snappedSize(resizedFrame(start, by, kind), others, kind),
+						others,
+					);
 		};
 
 		const draw = (moved: PointerEvent) => {
@@ -462,6 +487,40 @@ function SideBySidePage() {
 	// Back to the beginning: nobody has placed anything, so every tile is
 	// laid out again the way a new board lays them out.
 	const fitBoard = () => setFrames({});
+
+	/**
+	 * Every tile gathered back into rows, in the order they are read.
+	 *
+	 * The other half of a canvas: being able to put a tile anywhere means
+	 * ending up with tiles anywhere, and this is the one stroke that puts
+	 * it right. Sizes are kept — a tile you made big is one you wanted big
+	 * — which is what makes it a different thing from fitting the board to
+	 * the window, and why both are offered.
+	 *
+	 * The view goes with them: tidying a board you had scrolled away from
+	 * would otherwise leave you looking at the bare canvas they just left.
+	 */
+	const tidyBoard = () => {
+		const settled = tidiedFrames(
+			tiles.map((_tile, index) => frameAt(index)),
+			boxWidth,
+		);
+		if (settled.length === 0) return;
+		setFrames((current) => {
+			const next = { ...current };
+			settled.forEach((frame, index) => {
+				next[frameKeyAt(index)] = frame;
+			});
+			return next;
+		});
+		const gathered = boardExtent(settled);
+		canvas.reveal({
+			x: 0,
+			y: 0,
+			width: gathered.width,
+			height: gathered.height,
+		});
+	};
 	const isStretched = Object.keys(frames).length > 0;
 
 	/** The board reaches as far as the tiles standing on it. */
@@ -470,6 +529,55 @@ function SideBySidePage() {
 		[tiles, frameAt],
 	);
 
+	/**
+	 * How many terminals have stopped and are waiting on you, and where.
+	 *
+	 * Each tile reads its own workspace and says what it is waiting on;
+	 * the board only adds them up. It has to be gathered here rather than
+	 * seen on the tiles, because most waiting terminals are not on screen
+	 * at all — they sit in a tab of a tile, or in a tile scrolled off the
+	 * side of a canvas that has no end.
+	 */
+	const [waiting, setWaiting] = useState<Record<string, readonly string[]>>({});
+	const noteWaiting = useCallback(
+		(workspaceId: string, terminalIds: readonly string[]) => {
+			setWaiting((current) => {
+				const was = current[workspaceId];
+				const same =
+					was !== undefined &&
+					was.length === terminalIds.length &&
+					was.every((id, at) => id === terminalIds[at]);
+				return same ? current : { ...current, [workspaceId]: terminalIds };
+			});
+		},
+		[],
+	);
+	const turns = useMemo(() => waitingTurns(tiles, waiting), [tiles, waiting]);
+	// Where the walk has got to. A ref: it is not drawn, and moving it must
+	// not redraw a board full of terminals.
+	const walkedTo = useRef<WaitingTurn | null>(null);
+
+	/**
+	 * Go to the next terminal that is waiting on you.
+	 *
+	 * Three things, because a terminal on a board is three deep: the view
+	 * walks over to the tile, the tile takes the keyboard, and the
+	 * workspace inside it opens the tab and the pane that terminal is in.
+	 * The last one goes through the pane layout that tile has mounted, so
+	 * it works on a tile nobody has touched since the board opened.
+	 */
+	const goToWaiting = () => {
+		const next = nextTurn(turns, walkedTo.current);
+		if (!next) return;
+		walkedTo.current = next;
+		setFocusedIndex(next.index);
+		canvas.reveal(frameAt(next.index));
+		const panes = getV2PaneLayoutStore(next.workspaceId, "paneLayout");
+		if (panes) focusTerminalPane(panes, next.terminalId);
+	};
+
+	useHotkey("GO_TO_WAITING", goToWaiting);
+	useHotkey("TIDY_BOARD", tidyBoard);
 	useHotkey("GROW_BOARD", () => stretchBoard(BOARD_STEP));
 	useHotkey("SHRINK_BOARD", () => stretchBoard(-BOARD_STEP));
 	useHotkey("FIT_BOARD", fitBoard);
@@ -598,7 +706,10 @@ function SideBySidePage() {
 								{tiles.length === 0 ? (
 									<div
 										className="absolute flex flex-col items-center gap-3 text-muted-foreground text-sm"
-										style={{ left: `${TILE_GAP}px`, top: `${TILE_GAP}px` }}
+										style={{
+											left: `${BOARD_MARGIN}px`,
+											top: `${BOARD_MARGIN}px`,
+										}}
 									>
 										<Trans>No tiles. Add one to get started.</Trans>
 										<Button
@@ -630,10 +741,13 @@ function SideBySidePage() {
 				</ContextMenuContent>
 			</ContextMenu>
 			<BoardSizeControls
+				waitingCount={turns.length}
+				onGoToWaiting={goToWaiting}
 				onGrow={() => stretchBoard(BOARD_STEP)}
 				onShrink={() => stretchBoard(-BOARD_STEP)}
 				onFit={fitBoard}
 				canFit={isStretched}
+				onTidy={tidyBoard}
 				canSize={tiles.length > 0}
 				zoom={canvas.zoom}
 				onZoomIn={canvas.zoomIn}

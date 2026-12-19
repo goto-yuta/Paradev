@@ -10049,6 +10049,9 @@ msgstr "Eşikler"
 msgid "Gates open"
 msgstr "Açık eşikler"
 
+msgid "Gather every tile on the side-by-side board back into rows, keeping the size you gave each one"
+msgstr "Panodaki tüm kartları, her birine verdiğiniz boyutu koruyarak yeniden sıralara toplayın"
+
 msgid "General"
 msgstr "Genel"
 
@@ -10315,6 +10318,9 @@ msgstr "Ayarlar'a, ardından Uzaktan erişim'e gidin"
 
 msgid "Go to Slack integration settings"
 msgstr "Slack entegrasyon ayarlarına git"
+
+msgid "Go to the Next Terminal Waiting on You"
+msgstr "Sizi bekleyen sonraki terminale git"
 
 msgid "Go to workspace"
 msgstr "Çalışma alanına git"
@@ -22836,6 +22842,9 @@ msgstr "Üç adım · packages/ui ve apps/desktop dizinlerine dokunur"
 msgid "Ticket to production under one day, median"
 msgstr "Biletten üretime bir günün altında, medyan"
 
+msgid "Tidy the Board"
+msgstr "Panoyu düzenle"
+
 msgid "Tier"
 msgstr "Katman"
 
@@ -24189,6 +24198,9 @@ msgstr "Sizi bekliyor — ne sorduğunu görmek için açın."
 msgid "Waking up…"
 msgstr "Uyanıyor…"
 
+msgid "Walk round the terminals on the board whose agent has stopped and is waiting for an answer"
+msgstr "Panodaki, aracısı durup yanıt bekleyen terminalleri sırayla dolaş"
+
 msgid "Want something sooner? <0>Tell us in Discord</0>. Much of what's here started as a user request."
 msgstr "Bir şeyi daha erken mi istiyorsunuz? <0>Discord'da bize söyleyin</0>. Buradakilerin çoğu bir kullanıcı isteği olarak başladı."
 
@@ -25240,6 +25252,9 @@ msgstr "Seviyen, senin için ölçülen {0} eksenin ağırlıklı puanıdır; g�
 
 msgid "Your tokens"
 msgstr "Token'larınız"
+
+msgid "Your turn"
+msgstr "Sıra sizde"
 
 msgid "Your usage by day"
 msgstr "Güne göre kullanımınız"

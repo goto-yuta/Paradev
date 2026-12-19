@@ -62,6 +62,17 @@ export interface BoardCanvas {
 	actualSize: () => void;
 	/** Draw the whole board small enough to be seen at once. */
 	fitWhole: () => void;
+	/**
+	 * Put one tile in the middle of the window, in the board's own pixels.
+	 * Nothing is moved and nothing is redrawn: this is the view walking
+	 * over to it.
+	 */
+	reveal: (frame: {
+		x: number;
+		y: number;
+		width: number;
+		height: number;
+	}) => void;
 	/** True while the board is being dragged about. */
 	panning: boolean;
 	/** Spread onto the element that scrolls. */
@@ -382,6 +393,38 @@ export function useBoardCanvas({
 		event.currentTarget.releasePointerCapture(event.pointerId);
 	};
 
+	/**
+	 * Walk the view over to one tile.
+	 *
+	 * The board is drawn from the canvas's top left, so a tile's own
+	 * coordinates have the canvas on the near sides added to them and are
+	 * then scaled — the same sum the tiles themselves are placed with. The
+	 * view counts as touched afterwards: it has been put somewhere on
+	 * purpose, and the opening centre must not take it back.
+	 */
+	const reveal = useCallback(
+		(frame: { x: number; y: number; width: number; height: number }) => {
+			const view = viewport.current;
+			if (!view) return;
+			touched.current = true;
+			const at = zoomRef.current;
+			const air = padRef.current;
+			const to = (near: number, middle: number, window: number) =>
+				Math.max(0, (near + middle) * at - window / 2);
+			view.scrollLeft = to(
+				air.left,
+				frame.x + frame.width / 2,
+				view.clientWidth,
+			);
+			view.scrollTop = to(
+				air.top,
+				frame.y + frame.height / 2,
+				view.clientHeight,
+			);
+		},
+		[viewport],
+	);
+
 	return {
 		zoom,
 		natural,
@@ -390,6 +433,7 @@ export function useBoardCanvas({
 		zoomOut,
 		actualSize,
 		fitWhole,
+		reveal,
 		panning,
 		viewportHandlers: {
 			onScroll,

@@ -10049,6 +10049,9 @@ msgstr "Gerbang"
 msgid "Gates open"
 msgstr "Gerbang terbuka"
 
+msgid "Gather every tile on the side-by-side board back into rows, keeping the size you gave each one"
+msgstr "Kumpulkan semua ubin di papan kembali menjadi baris, dengan ukuran yang Anda beri pada masing-masing"
+
 msgid "General"
 msgstr "Umum"
 
@@ -10315,6 +10318,9 @@ msgstr "Buka Pengaturan, lalu Akses Jarak Jauh"
 
 msgid "Go to Slack integration settings"
 msgstr "Ke pengaturan integrasi Slack"
+
+msgid "Go to the Next Terminal Waiting on You"
+msgstr "Buka terminal berikutnya yang menunggu Anda"
 
 msgid "Go to workspace"
 msgstr "Ke workspace"
@@ -22836,6 +22842,9 @@ msgstr "Tiga langkah · menyentuh packages/ui dan apps/desktop"
 msgid "Ticket to production under one day, median"
 msgstr "Tiket ke produksi di bawah satu hari, median"
 
+msgid "Tidy the Board"
+msgstr "Rapikan papan"
+
 msgid "Tier"
 msgstr "Tingkat"
 
@@ -24189,6 +24198,9 @@ msgstr "Menunggu Anda — buka untuk melihat apa yang ditanyakan."
 msgid "Waking up…"
 msgstr "Sedang bangun…"
 
+msgid "Walk round the terminals on the board whose agent has stopped and is waiting for an answer"
+msgstr "Telusuri terminal di papan yang agennya berhenti dan menunggu jawaban"
+
 msgid "Want something sooner? <0>Tell us in Discord</0>. Much of what's here started as a user request."
 msgstr "Ingin sesuatu lebih cepat? <0>Beri tahu kami di Discord</0>. Banyak yang ada di sini bermula dari permintaan pengguna."
 
@@ -25240,6 +25252,9 @@ msgstr "Peringkat Anda adalah skor berbobot dari {0} sumbu yang terukur untuk An
 
 msgid "Your tokens"
 msgstr "Token Anda"
+
+msgid "Your turn"
+msgstr "Giliran Anda"
 
 msgid "Your usage by day"
 msgstr "Penggunaan Anda per hari"

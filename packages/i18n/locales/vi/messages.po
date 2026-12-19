@@ -10049,6 +10049,9 @@ msgstr "Cổng"
 msgid "Gates open"
 msgstr "Cổng còn mở"
 
+msgid "Gather every tile on the side-by-side board back into rows, keeping the size you gave each one"
+msgstr "Gom tất cả các ô trên bảng về thành hàng, giữ nguyên kích thước bạn đã đặt cho từng ô"
+
 msgid "General"
 msgstr "Chung"
 
@@ -10315,6 +10318,9 @@ msgstr "Vào Cài đặt, rồi Truy cập từ xa"
 
 msgid "Go to Slack integration settings"
 msgstr "Tới cài đặt tích hợp Slack"
+
+msgid "Go to the Next Terminal Waiting on You"
+msgstr "Đến terminal tiếp theo đang chờ bạn"
 
 msgid "Go to workspace"
 msgstr "Đi tới workspace"
@@ -22836,6 +22842,9 @@ msgstr "Ba bước · động tới packages/ui và apps/desktop"
 msgid "Ticket to production under one day, median"
 msgstr "Từ ticket đến production dưới một ngày, tính trung vị"
 
+msgid "Tidy the Board"
+msgstr "Dọn gọn bảng"
+
 msgid "Tier"
 msgstr "Hạng"
 
@@ -24189,6 +24198,9 @@ msgstr "Đang chờ bạn — mở ra để xem nó đã hỏi gì."
 msgid "Waking up…"
 msgstr "Đang thức dậy…"
 
+msgid "Walk round the terminals on the board whose agent has stopped and is waiting for an answer"
+msgstr "Đi lần lượt qua các terminal trên bảng có tác nhân đã dừng và đang chờ trả lời"
+
 msgid "Want something sooner? <0>Tell us in Discord</0>. Much of what's here started as a user request."
 msgstr "Muốn có sớm hơn? <0>Hãy nói với chúng tôi trên Discord</0>. Phần lớn những gì ở đây bắt đầu từ yêu cầu của người dùng."
 
@@ -25240,6 +25252,9 @@ msgstr "Hạng của bạn là điểm số có trọng số trên {0} trục đ
 
 msgid "Your tokens"
 msgstr "Token của bạn"
+
+msgid "Your turn"
+msgstr "Đến lượt bạn"
 
 msgid "Your usage by day"
 msgstr "Mức sử dụng của bạn theo ngày"

@@ -449,10 +449,10 @@
 	}
 }
 
-/* The frame of a tile whose agent has stopped and is waiting on a person.
-   Opacity only: the compositor runs it, nothing is painted again, and it
-   may sit on screen for as long as the tile goes unanswered. */
-@keyframes board-tile-waiting {
+/* The ring around a terminal whose agent has stopped and is waiting on a
+   person. Opacity only: the compositor runs it, nothing is painted again,
+   and it may sit on screen for as long as the terminal goes unanswered. */
+@keyframes board-waiting {
 	0%,
 	40% {
 		opacity: 1;

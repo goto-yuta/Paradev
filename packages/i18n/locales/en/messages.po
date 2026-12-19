@@ -10049,6 +10049,9 @@ msgstr "Gates"
 msgid "Gates open"
 msgstr "Gates open"
 
+msgid "Gather every tile on the side-by-side board back into rows, keeping the size you gave each one"
+msgstr "Gather every tile on the side-by-side board back into rows, keeping the size you gave each one"
+
 msgid "General"
 msgstr "General"
 
@@ -10315,6 +10318,9 @@ msgstr "Go to Settings, then Remote Access"
 
 msgid "Go to Slack integration settings"
 msgstr "Go to Slack integration settings"
+
+msgid "Go to the Next Terminal Waiting on You"
+msgstr "Go to the Next Terminal Waiting on You"
 
 msgid "Go to workspace"
 msgstr "Go to workspace"
@@ -22836,6 +22842,9 @@ msgstr "Three steps · touches packages/ui and apps/desktop"
 msgid "Ticket to production under one day, median"
 msgstr "Ticket to production under one day, median"
 
+msgid "Tidy the Board"
+msgstr "Tidy the Board"
+
 msgid "Tier"
 msgstr "Tier"
 
@@ -24189,6 +24198,9 @@ msgstr "Waiting on you — open it to see what it asked."
 msgid "Waking up…"
 msgstr "Waking up…"
 
+msgid "Walk round the terminals on the board whose agent has stopped and is waiting for an answer"
+msgstr "Walk round the terminals on the board whose agent has stopped and is waiting for an answer"
+
 msgid "Want something sooner? <0>Tell us in Discord</0>. Much of what's here started as a user request."
 msgstr "Want something sooner? <0>Tell us in Discord</0>. Much of what's here started as a user request."
 
@@ -25240,6 +25252,9 @@ msgstr "Your tier is a weighted score across the {0} axes measured for you, so a
 
 msgid "Your tokens"
 msgstr "Your tokens"
+
+msgid "Your turn"
+msgstr "Your turn"
 
 msgid "Your usage by day"
 msgstr "Your usage by day"

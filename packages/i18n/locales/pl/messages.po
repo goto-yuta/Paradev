@@ -10049,6 +10049,9 @@ msgstr "Bramki"
 msgid "Gates open"
 msgstr "Bramki otwarte"
 
+msgid "Gather every tile on the side-by-side board back into rows, keeping the size you gave each one"
+msgstr "Zbierz wszystkie kafelki na tablicy z powrotem w rzędy, zachowując rozmiar nadany każdemu z nich"
+
 msgid "General"
 msgstr "Ogólne"
 
@@ -10315,6 +10318,9 @@ msgstr "Przejdź do Ustawień, a potem do Dostępu zdalnego"
 
 msgid "Go to Slack integration settings"
 msgstr "Przejdź do ustawień integracji ze Slackiem"
+
+msgid "Go to the Next Terminal Waiting on You"
+msgstr "Przejdź do następnego terminala, który na Ciebie czeka"
 
 msgid "Go to workspace"
 msgstr "Przejdź do obszaru roboczego"
@@ -22836,6 +22842,9 @@ msgstr "Trzy kroki · dotyka packages/ui i apps/desktop"
 msgid "Ticket to production under one day, median"
 msgstr "Od zgłoszenia do produkcji poniżej jednego dnia, mediana"
 
+msgid "Tidy the Board"
+msgstr "Uporządkuj tablicę"
+
 msgid "Tier"
 msgstr "Poziom"
 
@@ -24189,6 +24198,9 @@ msgstr "Czeka na Ciebie — otwórz, aby zobaczyć pytanie."
 msgid "Waking up…"
 msgstr "Budzi się…"
 
+msgid "Walk round the terminals on the board whose agent has stopped and is waiting for an answer"
+msgstr "Obejdź terminale na tablicy, których agent zatrzymał się i czeka na odpowiedź"
+
 msgid "Want something sooner? <0>Tell us in Discord</0>. Much of what's here started as a user request."
 msgstr "Chcesz coś szybciej? <0>Napisz na Discordzie</0>. Wiele z tego, co tu jest, zaczęło się od prośby użytkownika."
 
@@ -25240,6 +25252,9 @@ msgstr "Twój poziom to ważona ocena z osi, których zmierzono {0}, więc mocna
 
 msgid "Your tokens"
 msgstr "Twoje tokeny"
+
+msgid "Your turn"
+msgstr "Twoja kolej"
 
 msgid "Your usage by day"
 msgstr "Twoje użycie według dni"

@@ -10049,6 +10049,9 @@ msgstr "ゲート"
 msgid "Gates open"
 msgstr "通過したゲート"
 
+msgid "Gather every tile on the side-by-side board back into rows, keeping the size you gave each one"
+msgstr "板の札を、それぞれの大きさはそのままに、並びだけ整えて列に戻す"
+
 msgid "General"
 msgstr "全般"
 
@@ -10315,6 +10318,9 @@ msgstr "設定からリモートアクセスを開く"
 
 msgid "Go to Slack integration settings"
 msgstr "Slack連携の設定へ"
+
+msgid "Go to the Next Terminal Waiting on You"
+msgstr "返事待ちの次のターミナルへ移動"
 
 msgid "Go to workspace"
 msgstr "ワークスペースへ移動"
@@ -22836,6 +22842,9 @@ msgstr "3ステップ · packages/uiとapps/desktopに変更"
 msgid "Ticket to production under one day, median"
 msgstr "チケットから本番まで中央値1日未満"
 
+msgid "Tidy the Board"
+msgstr "板を片づける"
+
 msgid "Tier"
 msgstr "ティア"
 
@@ -24189,6 +24198,9 @@ msgstr "あなたを待っています。開くと何を聞かれたか分かり
 msgid "Waking up…"
 msgstr "起動中…"
 
+msgid "Walk round the terminals on the board whose agent has stopped and is waiting for an answer"
+msgstr "板の上で、エージェントが止まって返事を待っているターミナルを順に見て回る"
+
 msgid "Want something sooner? <0>Tell us in Discord</0>. Much of what's here started as a user request."
 msgstr "もっと早く欲しいものがありますか?<0>Discordで教えてください</0>。ここにあるものの多くは、ユーザーの要望から始まりました。"
 
@@ -25240,6 +25252,9 @@ msgstr "あなたのティアは、計測できた{0}軸の加重スコアです
 
 msgid "Your tokens"
 msgstr "あなたのトークン"
+
+msgid "Your turn"
+msgstr "あなたの番"
 
 msgid "Your usage by day"
 msgstr "あなたの日別の使用量"

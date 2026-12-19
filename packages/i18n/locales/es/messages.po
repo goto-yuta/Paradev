@@ -10049,6 +10049,9 @@ msgstr "Metas"
 msgid "Gates open"
 msgstr "Metas abiertas"
 
+msgid "Gather every tile on the side-by-side board back into rows, keeping the size you gave each one"
+msgstr "Recoger todas las tarjetas del tablero en filas, conservando el tamaño que diste a cada una"
+
 msgid "General"
 msgstr "General"
 
@@ -10315,6 +10318,9 @@ msgstr "Ve a Configuración y luego a Acceso remoto"
 
 msgid "Go to Slack integration settings"
 msgstr "Ir a la configuración de la integración de Slack"
+
+msgid "Go to the Next Terminal Waiting on You"
+msgstr "Ir a la siguiente terminal que te espera"
 
 msgid "Go to workspace"
 msgstr "Ir al espacio de trabajo"
@@ -22836,6 +22842,9 @@ msgstr "Tres pasos · toca packages/ui y apps/desktop"
 msgid "Ticket to production under one day, median"
 msgstr "Del ticket a producción en menos de un día, en la mediana"
 
+msgid "Tidy the Board"
+msgstr "Ordenar el tablero"
+
 msgid "Tier"
 msgstr "Nivel"
 
@@ -24189,6 +24198,9 @@ msgstr "Te está esperando: ábrelo para ver qué preguntó."
 msgid "Waking up…"
 msgstr "Despertando…"
 
+msgid "Walk round the terminals on the board whose agent has stopped and is waiting for an answer"
+msgstr "Recorrer las terminales del tablero cuyo agente se ha detenido y espera una respuesta"
+
 msgid "Want something sooner? <0>Tell us in Discord</0>. Much of what's here started as a user request."
 msgstr "¿Quieres algo antes? <0>Cuéntanoslo en Discord</0>. Buena parte de lo que hay aquí empezó como una petición de un usuario."
 
@@ -25240,6 +25252,9 @@ msgstr "Tu nivel es una puntuación ponderada de los {0} ejes medidos para ti, a
 
 msgid "Your tokens"
 msgstr "Tus tokens"
+
+msgid "Your turn"
+msgstr "Tu turno"
 
 msgid "Your usage by day"
 msgstr "Tu uso por día"

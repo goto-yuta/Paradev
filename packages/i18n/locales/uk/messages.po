@@ -10043,6 +10043,9 @@ msgstr "Пороги"
 msgid "Gates open"
 msgstr "Відкрито порогів"
 
+msgid "Gather every tile on the side-by-side board back into rows, keeping the size you gave each one"
+msgstr "Зібрати всі плитки дошки назад у ряди, зберігши розмір, який ви задали кожній"
+
 msgid "General"
 msgstr "Загальні"
 
@@ -10309,6 +10312,9 @@ msgstr "Відкрийте «Налаштування», потім «Відда
 
 msgid "Go to Slack integration settings"
 msgstr "Перейти до налаштувань інтеграції Slack"
+
+msgid "Go to the Next Terminal Waiting on You"
+msgstr "Перейти до наступного термінала, який чекає на вас"
 
 msgid "Go to workspace"
 msgstr "Перейти до робочого простору"
@@ -22830,6 +22836,9 @@ msgstr "Три кроки · зачіпає packages/ui і apps/desktop"
 msgid "Ticket to production under one day, median"
 msgstr "Від тікета до продакшену менше ніж за день (медіана)"
 
+msgid "Tidy the Board"
+msgstr "Прибрати на дошці"
+
 msgid "Tier"
 msgstr "Рівень"
 
@@ -24183,6 +24192,9 @@ msgstr "Чекає на вас — відкрийте, щоб побачити �
 msgid "Waking up…"
 msgstr "Прокидається…"
 
+msgid "Walk round the terminals on the board whose agent has stopped and is waiting for an answer"
+msgstr "Обійти термінали на дошці, агент яких зупинився й чекає на відповідь"
+
 msgid "Want something sooner? <0>Tell us in Discord</0>. Much of what's here started as a user request."
 msgstr "Хочете щось раніше? <0>Напишіть нам у Discord</0>. Багато з того, що тут є, почалося із запиту користувача."
 
@@ -25234,6 +25246,9 @@ msgstr "Ваш рівень — це зважена оцінка за вимір
 
 msgid "Your tokens"
 msgstr "Ваші токени"
+
+msgid "Your turn"
+msgstr "Ваша черга"
 
 msgid "Your usage by day"
 msgstr "Ваше використання за днями"

@@ -10049,6 +10049,9 @@ msgstr "Drempels"
 msgid "Gates open"
 msgstr "Open drempels"
 
+msgid "Gather every tile on the side-by-side board back into rows, keeping the size you gave each one"
+msgstr "Alle tegels op het bord terug in rijen zetten, met de grootte die je elke tegel gaf"
+
 msgid "General"
 msgstr "Algemeen"
 
@@ -10315,6 +10318,9 @@ msgstr "Ga naar Instellingen en dan Externe toegang"
 
 msgid "Go to Slack integration settings"
 msgstr "Naar de instellingen van de Slack-integratie"
+
+msgid "Go to the Next Terminal Waiting on You"
+msgstr "Ga naar de volgende terminal die op je wacht"
 
 msgid "Go to workspace"
 msgstr "Naar werkruimte"
@@ -22836,6 +22842,9 @@ msgstr "Drie stappen · raakt packages/ui en apps/desktop"
 msgid "Ticket to production under one day, median"
 msgstr "Ticket tot productie onder één dag, mediaan"
 
+msgid "Tidy the Board"
+msgstr "Bord opruimen"
+
 msgid "Tier"
 msgstr "Tier"
 
@@ -24189,6 +24198,9 @@ msgstr "Wacht op jou — open het om de vraag te zien."
 msgid "Waking up…"
 msgstr "Wordt wakker…"
 
+msgid "Walk round the terminals on the board whose agent has stopped and is waiting for an answer"
+msgstr "Loop langs de terminals op het bord waarvan de agent is gestopt en op antwoord wacht"
+
 msgid "Want something sooner? <0>Tell us in Discord</0>. Much of what's here started as a user request."
 msgstr "Wil je iets eerder zien? <0>Laat het weten in Discord</0>. Veel van wat hier staat begon als gebruikersverzoek."
 
@@ -25240,6 +25252,9 @@ msgstr "Je niveau is een gewogen score over de {0} assen die voor jou gemeten zi
 
 msgid "Your tokens"
 msgstr "Je tokens"
+
+msgid "Your turn"
+msgstr "Jij bent"
 
 msgid "Your usage by day"
 msgstr "Jouw gebruik per dag"

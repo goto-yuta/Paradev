@@ -10049,6 +10049,9 @@ msgstr "관문"
 msgid "Gates open"
 msgstr "열린 관문"
 
+msgid "Gather every tile on the side-by-side board back into rows, keeping the size you gave each one"
+msgstr "보드의 타일을 각자의 크기는 그대로 둔 채 다시 줄로 모읍니다"
+
 msgid "General"
 msgstr "일반"
 
@@ -10315,6 +10318,9 @@ msgstr "설정에서 원격 액세스로 이동"
 
 msgid "Go to Slack integration settings"
 msgstr "Slack 연동 설정으로 이동"
+
+msgid "Go to the Next Terminal Waiting on You"
+msgstr "답변을 기다리는 다음 터미널로 이동"
 
 msgid "Go to workspace"
 msgstr "워크스페이스로 이동"
@@ -22836,6 +22842,9 @@ msgstr "3단계 · packages/ui와 apps/desktop을 수정"
 msgid "Ticket to production under one day, median"
 msgstr "티켓부터 프로덕션까지 중앙값 하루 미만"
 
+msgid "Tidy the Board"
+msgstr "보드 정리"
+
 msgid "Tier"
 msgstr "등급"
 
@@ -24189,6 +24198,9 @@ msgstr "당신을 기다리고 있습니다. 열어 보면 무엇을 물었는�
 msgid "Waking up…"
 msgstr "깨어나는 중…"
 
+msgid "Walk round the terminals on the board whose agent has stopped and is waiting for an answer"
+msgstr "보드에서 에이전트가 멈춰 답변을 기다리는 터미널을 차례로 둘러봅니다"
+
 msgid "Want something sooner? <0>Tell us in Discord</0>. Much of what's here started as a user request."
 msgstr "더 빨리 필요한 기능이 있나요? <0>Discord에서 알려 주세요</0>. 여기 있는 항목 상당수가 사용자 요청에서 시작했습니다."
 
@@ -25240,6 +25252,9 @@ msgstr "티어는 측정된 {0}개 축의 가중 점수라서 강한 축이 약�
 
 msgid "Your tokens"
 msgstr "내 토큰"
+
+msgid "Your turn"
+msgstr "당신 차례"
 
 msgid "Your usage by day"
 msgstr "내 일별 사용량"

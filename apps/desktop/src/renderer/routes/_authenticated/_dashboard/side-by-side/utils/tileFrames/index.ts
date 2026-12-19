@@ -1,4 +1,5 @@
 export {
+	BOARD_MARGIN,
 	boardExtent,
 	cappedFrame,
 	clearedFrame,
@@ -6,10 +7,14 @@ export {
 	MIN_TILE_HEIGHT,
 	MIN_TILE_WIDTH,
 	movedFrame,
+	OPEN_TIDY_REACH,
 	overlapsAny,
 	resizedFrame,
+	SNAP_REACH,
+	snappedFrame,
+	snappedSize,
 	stretchedFrame,
-	TILE_GAP,
 	type TileFrame,
+	tidiedFrames,
 	untangledFrames,
 } from "./tileFrames";

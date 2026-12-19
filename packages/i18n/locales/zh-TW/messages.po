@@ -10049,6 +10049,9 @@ msgstr "關卡"
 msgid "Gates open"
 msgstr "已開啟關卡"
 
+msgid "Gather every tile on the side-by-side board back into rows, keeping the size you gave each one"
+msgstr "把板上的卡片重新收成幾列，各自的大小維持不變"
+
 msgid "General"
 msgstr "通用"
 
@@ -10315,6 +10318,9 @@ msgstr "前往「設定」，然後開啟「遠端存取」"
 
 msgid "Go to Slack integration settings"
 msgstr "前往Slack整合設定"
+
+msgid "Go to the Next Terminal Waiting on You"
+msgstr "前往下一個等待你回覆的終端機"
 
 msgid "Go to workspace"
 msgstr "前往工作區"
@@ -22836,6 +22842,9 @@ msgstr "三個步驟 · 涉及packages/ui和apps/desktop"
 msgid "Ticket to production under one day, median"
 msgstr "從工單到上線中位不足一天"
 
+msgid "Tidy the Board"
+msgstr "整理板面"
+
 msgid "Tier"
 msgstr "等級"
 
@@ -24189,6 +24198,9 @@ msgstr "正在等你。開啟即可看到它問了什麼。"
 msgid "Waking up…"
 msgstr "正在喚醒…"
 
+msgid "Walk round the terminals on the board whose agent has stopped and is waiting for an answer"
+msgstr "依序查看板上代理已停下、正在等待回覆的終端機"
+
 msgid "Want something sooner? <0>Tell us in Discord</0>. Much of what's here started as a user request."
 msgstr "想讓某件事早點做？<0>在Discord上告訴我們</0>。這裡的很多條目最初都來自使用者的請求。"
 
@@ -25240,6 +25252,9 @@ msgstr "你的等級是為你測得的 {0} 個面向的加權分數，強項可�
 
 msgid "Your tokens"
 msgstr "你的 token 數"
+
+msgid "Your turn"
+msgstr "輪到你了"
 
 msgid "Your usage by day"
 msgstr "你的按天用量"

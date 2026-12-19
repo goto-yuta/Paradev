@@ -64,6 +64,7 @@ import { TerminalCopiedIndicator } from "./components/TerminalCopiedIndicator";
 import { TerminalNarrowedBanner } from "./components/TerminalNarrowedBanner";
 import { TerminalRichInput } from "./components/TerminalRichInput";
 import { TerminalSessionEndedFooter } from "./components/TerminalSessionEndedFooter";
+import { TerminalWaitingRing } from "./components/TerminalWaitingRing";
 import { terminalContextMenuLinkStore } from "./contextMenuLinkStore";
 import { useCopyOnSelect } from "./hooks/useCopyOnSelect";
 import { useLinkActionMenu } from "./hooks/useLinkActionMenu";
@@ -697,6 +698,7 @@ export function TerminalPane({
 						?.focus();
 				}}
 			/>
+			<TerminalWaitingRing workspaceId={workspaceId} terminalId={terminalId} />
 		</div>
 	);
 }
