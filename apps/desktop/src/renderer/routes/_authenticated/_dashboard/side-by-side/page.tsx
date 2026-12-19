@@ -22,6 +22,7 @@ import { useHotkey } from "renderer/hotkeys";
 import { useBareContentCard } from "renderer/routes/_authenticated/_dashboard/components/ContentCard";
 import { focusTerminalPane } from "renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/utils/focusTerminalPane";
 import { useAccessibleWorkspaces } from "renderer/routes/_authenticated/_dashboard/workspaces/hooks/useAccessibleWorkspaces";
+import { useBoardWaitingStore } from "renderer/stores/board-waiting";
 import { getV2PaneLayoutStore } from "renderer/stores/v2-pane-layout-stores";
 import { BoardSizeControls } from "./components/BoardSizeControls";
 import { SideBySideTile } from "./components/SideBySideTile";
@@ -575,6 +576,34 @@ function SideBySidePage() {
 		const panes = getV2PaneLayoutStore(next.workspaceId, "paneLayout");
 		if (panes) focusTerminalPane(panes, next.terminalId);
 	};
+
+	/**
+	 * The board leaves word of what it is waiting on, so the walk can be
+	 * asked for from outside — from the command palette, with the board
+	 * not even open. The function is wrapped round a ref: it closes over
+	 * the tiles and the canvas, both of which change on every render, and
+	 * what is left outside has to stay the same object.
+	 */
+	const walk = useRef(goToWaiting);
+	walk.current = goToWaiting;
+	useEffect(() => {
+		useBoardWaitingStore.getState().tell({
+			count: turns.length,
+			goTo: () => walk.current(),
+		});
+	}, [turns.length]);
+	useEffect(() => {
+		return () => {
+			useBoardWaitingStore.getState().tell({ count: 0, goTo: null });
+		};
+	}, []);
+	// Asked for before the board was open: do it as soon as there is
+	// something to walk to. The ask lapses by itself if nothing ever is.
+	useEffect(() => {
+		if (turns.length === 0) return;
+		if (!useBoardWaitingStore.getState().takeAsked()) return;
+		walk.current();
+	}, [turns.length]);
 
 	useHotkey("GO_TO_WAITING", goToWaiting);
 	useHotkey("TIDY_BOARD", tidyBoard);

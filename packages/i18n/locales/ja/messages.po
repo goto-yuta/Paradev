@@ -14514,6 +14514,9 @@ msgstr "動いているものも、待っているものもありません。"
 msgid "Nothing is running. Archive it and create a new one."
 msgstr "何も実行されていません。アーカイブして新しく作成してください。"
 
+msgid "Nothing is waiting on you"
+msgstr "返事待ちのターミナルはありません"
+
 msgid "Nothing lives at {pathname}."
 msgstr "{pathname}には何もありません。"
 

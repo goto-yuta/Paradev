@@ -14508,6 +14508,9 @@ msgstr "Нічого не виконується і ніщо не чекає н�
 msgid "Nothing is running. Archive it and create a new one."
 msgstr "Нічого не запущено. Заархівуйте його й створіть новий."
 
+msgid "Nothing is waiting on you"
+msgstr "Вас ніщо не чекає"
+
 msgid "Nothing lives at {pathname}."
 msgstr "За адресою {pathname} нічого немає."
 

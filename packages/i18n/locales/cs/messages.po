@@ -14514,6 +14514,9 @@ msgstr "Nic neběží a nic na tebe nečeká."
 msgid "Nothing is running. Archive it and create a new one."
 msgstr "Nic neběží. Archivujte ho a vytvořte nový."
 
+msgid "Nothing is waiting on you"
+msgstr "Nic na vás nečeká"
+
 msgid "Nothing lives at {pathname}."
 msgstr "Na {pathname} nic není."
 

@@ -14514,6 +14514,9 @@ msgstr "Er loopt niets en er wacht niets op je."
 msgid "Nothing is running. Archive it and create a new one."
 msgstr "Er draait niets. Archiveer deze en maak een nieuwe aan."
 
+msgid "Nothing is waiting on you"
+msgstr "Niets wacht op je"
+
 msgid "Nothing lives at {pathname}."
 msgstr "Er staat niets op {pathname}."
 

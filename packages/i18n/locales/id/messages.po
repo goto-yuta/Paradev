@@ -14514,6 +14514,9 @@ msgstr "Tidak ada yang berjalan dan tidak ada yang menunggumu."
 msgid "Nothing is running. Archive it and create a new one."
 msgstr "Tidak ada yang berjalan. Arsipkan dan buat yang baru."
 
+msgid "Nothing is waiting on you"
+msgstr "Tidak ada yang menunggu Anda"
+
 msgid "Nothing lives at {pathname}."
 msgstr "Tidak ada apa pun di {pathname}."
 

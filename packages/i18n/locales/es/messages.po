@@ -14514,6 +14514,9 @@ msgstr "No hay nada en marcha ni nada esperándote."
 msgid "Nothing is running. Archive it and create a new one."
 msgstr "No hay nada en ejecución. Archívalo y crea uno nuevo."
 
+msgid "Nothing is waiting on you"
+msgstr "Nada te está esperando"
+
 msgid "Nothing lives at {pathname}."
 msgstr "No hay nada en {pathname}."
 

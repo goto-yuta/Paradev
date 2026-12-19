@@ -14514,6 +14514,9 @@ msgstr "Ничего не выполняется и ничего не ждёт �
 msgid "Nothing is running. Archive it and create a new one."
 msgstr "Ничего не запущено. Архивируйте её и создайте новую."
 
+msgid "Nothing is waiting on you"
+msgstr "Вас ничто не ждёт"
+
 msgid "Nothing lives at {pathname}."
 msgstr "По адресу {pathname} ничего нет."
 

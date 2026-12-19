@@ -14514,6 +14514,9 @@ msgstr "Çalışan bir şey yok, seni bekleyen de yok."
 msgid "Nothing is running. Archive it and create a new one."
 msgstr "Hiçbir şey çalışmıyor. Bunu arşivleyip yeni bir tane oluşturun."
 
+msgid "Nothing is waiting on you"
+msgstr "Sizi bekleyen bir şey yok"
+
 msgid "Nothing lives at {pathname}."
 msgstr "{pathname} yolunda bir şey yok."
 

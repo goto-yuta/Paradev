@@ -1,7 +1,15 @@
 import { msg } from "@lingui/core/macro";
+import { i18n } from "@superset/i18n";
 import { CANONICAL_URLS } from "@superset/shared/constants";
-import { BookOpenIcon, HistoryIcon, SettingsIcon } from "lucide-react";
+import { toast } from "@superset/ui/sonner";
+import {
+	BellRingIcon,
+	BookOpenIcon,
+	HistoryIcon,
+	SettingsIcon,
+} from "lucide-react";
 import { TbStack2 } from "react-icons/tb";
+import { useBoardWaitingStore } from "renderer/stores/board-waiting";
 import { type SwitcherOpenedVia, useFrameStackStore } from "../../core/frames";
 import type { Command, CommandProvider } from "../../core/types";
 import { RecentlyViewedFrame } from "../../ui/RecentlyViewed/RecentlyViewedFrame";
@@ -57,6 +65,39 @@ export const navigationProvider: CommandProvider = {
 				hotkeyId: "OPEN_WORKSPACE_LIST",
 				keywords: ["workspace", "project", "repo", "repository", "switch"],
 				run: () => openWorkspaceList({ via: "command" }),
+			},
+			{
+				id: "nav.waitingTerminal",
+				// The same words as the key and the button on the board wear,
+				// so the three read as one thing.
+				title: msg({ message: "Go to the Next Terminal Waiting on You" }),
+				section: "navigation",
+				icon: BellRingIcon,
+				hotkeyId: "GO_TO_WAITING",
+				// Keywords are not translated, and this is a Japanese desk: the
+				// words actually typed to find this are on the board in
+				// Japanese, so they are here too.
+				keywords: [
+					"waiting",
+					"turn",
+					"your turn",
+					"agent",
+					"review",
+					"board",
+					"あなたの番",
+					"返事待ち",
+					"ばん",
+				],
+				run: (ctx) => {
+					const board = useBoardWaitingStore.getState();
+					if (board.goTo !== null && board.count === 0) {
+						toast.info(i18n._(msg({ message: "Nothing is waiting on you" })));
+						return;
+					}
+					// With the board shut, the ask is remembered and the board
+					// does it as soon as it knows what is waiting.
+					if (!board.ask()) ctx.navigate("/side-by-side");
+				},
 			},
 			{
 				id: "nav.docs",

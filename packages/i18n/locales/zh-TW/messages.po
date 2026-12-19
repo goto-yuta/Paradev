@@ -14514,6 +14514,9 @@ msgstr "沒有在跑的，也沒有等你的。"
 msgid "Nothing is running. Archive it and create a new one."
 msgstr "沒有任何東西在執行。封存它，再建一個。"
 
+msgid "Nothing is waiting on you"
+msgstr "沒有在等你的終端機"
+
 msgid "Nothing lives at {pathname}."
 msgstr "{pathname}下沒有任何內容。"
 

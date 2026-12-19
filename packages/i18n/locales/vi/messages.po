@@ -14514,6 +14514,9 @@ msgstr "Không có gì đang chạy và không có gì đang chờ bạn."
 msgid "Nothing is running. Archive it and create a new one."
 msgstr "Không có gì đang chạy. Hãy lưu trữ nó và tạo cái mới."
 
+msgid "Nothing is waiting on you"
+msgstr "Không có gì đang chờ bạn"
+
 msgid "Nothing lives at {pathname}."
 msgstr "Không có gì ở {pathname}."
 

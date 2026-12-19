@@ -14514,6 +14514,9 @@ msgstr "没有在跑的，也没有等你的。"
 msgid "Nothing is running. Archive it and create a new one."
 msgstr "没有任何东西在运行。归档它，再建一个。"
 
+msgid "Nothing is waiting on you"
+msgstr "没有在等你的终端"
+
 msgid "Nothing lives at {pathname}."
 msgstr "{pathname}下没有任何内容。"
 

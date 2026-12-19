@@ -14514,6 +14514,9 @@ msgstr "Nic nie działa i nic na ciebie nie czeka."
 msgid "Nothing is running. Archive it and create a new one."
 msgstr "Nic nie działa. Zarchiwizuj go i utwórz nowy."
 
+msgid "Nothing is waiting on you"
+msgstr "Nic na Ciebie nie czeka"
+
 msgid "Nothing lives at {pathname}."
 msgstr "Pod {pathname} nic nie ma."
 
