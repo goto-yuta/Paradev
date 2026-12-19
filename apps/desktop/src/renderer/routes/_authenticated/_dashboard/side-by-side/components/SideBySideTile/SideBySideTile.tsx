@@ -192,7 +192,10 @@ export function SideBySideTile({
 			type="button"
 			aria-label={t({ message: "Move this tile" })}
 			className={cn(
-				"-ml-1 flex h-7 touch-none items-center px-0.5 text-muted-foreground/60 outline-none hover:text-foreground focus-visible:text-foreground",
+				// Wide enough to catch: the board is often drawn at half size
+				// or less, and a handle that is six pixels on the glass is not
+				// a handle.
+				"-ml-1 flex h-full w-5 touch-none items-center justify-center text-muted-foreground/60 outline-none hover:bg-fill-hover hover:text-foreground focus-visible:text-foreground",
 				isMoving ? "cursor-grabbing text-foreground" : "cursor-grab",
 			)}
 			onPointerDown={onGrab}
@@ -211,12 +214,26 @@ export function SideBySideTile({
 				onNudge(by);
 			}}
 		>
-			<LuGripVertical aria-hidden="true" className="size-3.5" />
+			<LuGripVertical aria-hidden="true" className="size-4" />
 		</button>
 	);
 
 	// Set apart by a line: in the tab bar the tab's own "+" is right there,
 	// and "one more tab" and "one more tile" must not read as the same button.
+	/**
+	 * The strip the project's name rides on, which is also somewhere to take
+	 * hold of the tile — the handle alone is a small target on a board drawn
+	 * at half size. Only the strip itself answers: a press that lands on the
+	 * name, or on a button, belongs to that control.
+	 */
+	const grabSurface = {
+		onPointerDown: (event: ReactPointerEvent<HTMLElement>) => {
+			if (event.target !== event.currentTarget) return;
+			onGrab(event);
+		},
+		className: isMoving ? "cursor-grabbing" : "cursor-grab",
+	};
+
 	const tileButtons = (
 		<div className="ml-0.5 flex items-center gap-0.5 border-border border-l pl-1">
 			{canAdd && (
@@ -279,7 +296,11 @@ export function SideBySideTile({
 			{workspace === null ? (
 				<>
 					<div
-						className="flex h-9 shrink-0 items-center gap-2 border-border border-b px-2"
+						className={cn(
+							"flex h-9 shrink-0 items-center gap-2 border-border border-b px-2",
+							grabSurface.className,
+						)}
+						onPointerDown={grabSurface.onPointerDown}
 						style={tint === null ? undefined : { backgroundColor: tint.soft }}
 					>
 						{grip}
@@ -310,7 +331,11 @@ export function SideBySideTile({
 							hasFocus={hasKeyboard}
 							tabBarLeading={
 								<div
-									className="flex items-center pr-1 pl-2"
+									className={cn(
+										"flex items-center self-stretch pr-2 pl-1",
+										grabSurface.className,
+									)}
+									onPointerDown={grabSurface.onPointerDown}
 									style={
 										tint === null ? undefined : { backgroundColor: tint.soft }
 									}

@@ -233,3 +233,24 @@ export function cappedFrame(
 	}
 	return { ...frame, width, height };
 }
+
+/**
+ * A whole board, untangled.
+ *
+ * Boards saved before the tiles knew to stay off each other can open with
+ * one sitting on top of another, and a tile that is covered is a tile you
+ * cannot read. Each one in turn is kept off the ones already settled, so
+ * the first tile never moves and the answer is the same every time the
+ * board is opened — a board that rearranged itself differently on each
+ * run would be worse than one that overlaps.
+ */
+export function untangledFrames(
+	frames: readonly TileFrame[],
+	gap = TILE_GAP,
+): TileFrame[] {
+	const settled: TileFrame[] = [];
+	for (const frame of frames) {
+		settled.push(clearedFrame(frame, settled, gap));
+	}
+	return settled;
+}

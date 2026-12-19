@@ -11,6 +11,7 @@ import {
 	resizedFrame,
 	stretchedFrame,
 	TILE_GAP,
+	untangledFrames,
 } from "./tileFrames";
 
 const box = { boxWidth: 1600, boxHeight: 900, perRow: 2 };
@@ -198,5 +199,47 @@ describe("cappedFrame", () => {
 		]);
 		expect(capped.width).toBeGreaterThanOrEqual(MIN_TILE_WIDTH);
 		expect(capped.height).toBeGreaterThanOrEqual(MIN_TILE_HEIGHT);
+	});
+});
+
+describe("untangledFrames", () => {
+	test("a board that is already clear is left alone", () => {
+		const board = [
+			{ x: 0, y: 0, width: 600, height: 400 },
+			{ x: 700, y: 0, width: 600, height: 400 },
+		];
+		expect(untangledFrames(board)).toEqual(board);
+	});
+
+	test("the first tile never moves", () => {
+		const board = [
+			{ x: 10, y: 10, width: 600, height: 400 },
+			{ x: 20, y: 20, width: 600, height: 400 },
+		];
+		expect(untangledFrames(board)[0]).toEqual(board[0] as never);
+	});
+
+	test("every tile ends up clear of the others", () => {
+		const board = [
+			{ x: 0, y: 0, width: 600, height: 400 },
+			{ x: 100, y: 50, width: 600, height: 400 },
+			{ x: 200, y: 100, width: 600, height: 400 },
+		];
+		const settled = untangledFrames(board);
+		for (let at = 0; at < settled.length; at += 1) {
+			const rest = settled.filter((_frame, other) => other !== at);
+			expect(overlapsAny(settled[at] as never, rest)).toBe(false);
+		}
+	});
+
+	test("the same board settles the same way twice", () => {
+		const board = [
+			{ x: 0, y: 0, width: 600, height: 400 },
+			{ x: 60, y: 30, width: 600, height: 400 },
+		];
+		expect(untangledFrames(board)).toEqual(untangledFrames(board));
+		expect(untangledFrames(untangledFrames(board))).toEqual(
+			untangledFrames(board),
+		);
 	});
 });

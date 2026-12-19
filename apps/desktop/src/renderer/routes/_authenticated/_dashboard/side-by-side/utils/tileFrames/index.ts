@@ -11,4 +11,5 @@ export {
 	stretchedFrame,
 	TILE_GAP,
 	type TileFrame,
+	untangledFrames,
 } from "./tileFrames";

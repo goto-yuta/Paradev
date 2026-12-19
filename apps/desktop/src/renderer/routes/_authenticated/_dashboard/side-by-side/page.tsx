@@ -36,6 +36,7 @@ import {
 	stretchedFrame,
 	TILE_GAP,
 	type TileFrame,
+	untangledFrames,
 } from "./utils/tileFrames";
 import {
 	MAX_TILES,
@@ -65,8 +66,14 @@ export const Route = createFileRoute(
 
 /** One press of grow or shrink. Enough to see, small enough to aim. */
 const BOARD_STEP = 120;
-/** One press of an arrow while a tile's handle is held. */
-const _NUDGE = 24;
+/**
+ * The empty canvas the tiles start with on every side, in the board's own
+ * pixels. It is what makes this a canvas rather than a page: the board can
+ * be pushed in any direction, and what you are working on sits in the
+ * middle of the window instead of pinned against its top left corner. Push
+ * the board to an edge and the canvas grows there, so it never ends.
+ */
+const CANVAS_MARGIN = 900;
 
 /**
  * The window, as the board needs to know it.
@@ -159,7 +166,11 @@ function SideBySidePage() {
 	// Sizing the board and drawing it are two different things: the keys and
 	// the edges above give the tiles their room, and this draws whatever they
 	// came to, at whatever size you can see it at.
-	const canvas = useBoardCanvas({ viewport: boxRef, content: contentRef });
+	const canvas = useBoardCanvas({
+		viewport: boxRef,
+		content: contentRef,
+		margin: CANVAS_MARGIN,
+	});
 	useBareContentCard();
 
 	const choices = useMemo(
@@ -337,6 +348,39 @@ function SideBySidePage() {
 	} | null>(null);
 
 	/**
+	 * Boards saved before the tiles knew to stay off each other open with
+	 * overlaps in them, and a covered tile is one you cannot read while its
+	 * agent works on. So the board is untangled once, when it opens.
+	 *
+	 * Once, and only once: it waits for the rows, because until they are in
+	 * a tile cannot say which project it belongs to and the places would be
+	 * filed under the wrong names. Nothing you do afterwards can make an
+	 * overlap, so nothing has to watch for one.
+	 */
+	const untangled = useRef(false);
+	useEffect(() => {
+		if (untangled.current || tiles.length === 0) return;
+		const waitingForRows =
+			tiles.some((id) => id !== null) && choices.length === 0;
+		if (waitingForRows) return;
+		untangled.current = true;
+		setFrames((current) => {
+			const next = { ...current };
+			const settled = untangledFrames(
+				tiles.map((_tile, index) => frameAt(index)),
+			);
+			let moved = false;
+			settled.forEach((frame, index) => {
+				const was = frameAt(index);
+				if (frame.x === was.x && frame.y === was.y) return;
+				next[frameKeyAt(index)] = frame;
+				moved = true;
+			});
+			return moved ? next : current;
+		});
+	}, [tiles, choices.length, frameAt, frameKeyAt]);
+
+	/**
 	 * The pointer is followed from the window, not from the handle.
 	 *
 	 * The handle would be the obvious place — `setPointerCapture` and be
@@ -498,7 +542,9 @@ function SideBySidePage() {
 						ref={boxRef}
 						data-board-canvas=""
 						className={cn(
-							"min-h-0 w-full min-w-0 grow overflow-auto bg-board-canvas",
+							// No scrollbars: the canvas has no end, so a bar measuring
+							// how far along it you are would be measuring nothing.
+							"hide-scrollbar min-h-0 w-full min-w-0 grow overflow-auto bg-board-canvas",
 							canvas.panning && "cursor-grabbing select-none",
 						)}
 						{...canvas.viewportHandlers}
@@ -518,9 +564,10 @@ function SideBySidePage() {
 						    to agree on an origin. */}
 						<div
 							data-board-canvas=""
+							className="relative"
 							style={{
-								width: `${Math.round(canvas.natural.width * canvas.zoom)}px`,
-								height: `${Math.round(canvas.natural.height * canvas.zoom)}px`,
+								width: `${Math.round((canvas.natural.width + canvas.pad.left + canvas.pad.right) * canvas.zoom)}px`,
+								height: `${Math.round((canvas.natural.height + canvas.pad.top + canvas.pad.bottom) * canvas.zoom)}px`,
 							}}
 						>
 							{/* The right-click handler is a boundary, not a control: it
@@ -531,14 +578,19 @@ function SideBySidePage() {
 								ref={contentRef}
 								onContextMenu={(event) => event.stopPropagation()}
 								data-board-canvas=""
-								className="relative"
+								className="absolute"
 								style={{
+									// Set in by however much canvas has been made on each
+									// side, so there is always somewhere further to push the
+									// board into.
+									left: `${Math.round(canvas.pad.left * canvas.zoom)}px`,
+									top: `${Math.round(canvas.pad.top * canvas.zoom)}px`,
 									// The ground the tiles stand on, as far as they reach. It
 									// is never laid out from the window's size any more: a tile
 									// keeps the place and the size you gave it, whatever the
 									// window does and whatever the board is drawn at.
-									width: `${Math.max(extent.width, boxWidth)}px`,
-									height: `${Math.max(extent.height, boxHeight)}px`,
+									width: `${extent.width}px`,
+									height: `${extent.height}px`,
 									transform: `scale(${canvas.zoom})`,
 									transformOrigin: "0 0",
 								}}
