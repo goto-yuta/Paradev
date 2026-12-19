@@ -10049,8 +10049,8 @@ msgstr "Cổng"
 msgid "Gates open"
 msgstr "Cổng còn mở"
 
-msgid "Gather every tile on the side-by-side board back into rows, keeping the size you gave each one"
-msgstr "Gom tất cả các ô trên bảng về thành hàng, giữ nguyên kích thước bạn đã đặt cho từng ô"
+msgid "Gather every tile on the side-by-side board back into rows, keeping the width you gave each one and levelling each row"
+msgstr "Gom các ô trên bảng về thành hàng, giữ nguyên chiều rộng và san bằng chiều cao từng hàng"
 
 msgid "General"
 msgstr "Chung"

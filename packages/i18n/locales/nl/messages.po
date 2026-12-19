@@ -10049,8 +10049,8 @@ msgstr "Drempels"
 msgid "Gates open"
 msgstr "Open drempels"
 
-msgid "Gather every tile on the side-by-side board back into rows, keeping the size you gave each one"
-msgstr "Alle tegels op het bord terug in rijen zetten, met de grootte die je elke tegel gaf"
+msgid "Gather every tile on the side-by-side board back into rows, keeping the width you gave each one and levelling each row"
+msgstr "Alle tegels op het bord terug in rijen zetten, met behoud van hun breedte en met gelijke hoogte per rij"
 
 msgid "General"
 msgstr "Algemeen"

@@ -10049,8 +10049,8 @@ msgstr "관문"
 msgid "Gates open"
 msgstr "열린 관문"
 
-msgid "Gather every tile on the side-by-side board back into rows, keeping the size you gave each one"
-msgstr "보드의 타일을 각자의 크기는 그대로 둔 채 다시 줄로 모읍니다"
+msgid "Gather every tile on the side-by-side board back into rows, keeping the width you gave each one and levelling each row"
+msgstr "보드의 타일을 다시 줄로 모으고, 너비는 그대로 두며 줄마다 높이를 맞춥니다"
 
 msgid "General"
 msgstr "일반"

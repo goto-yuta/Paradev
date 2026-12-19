@@ -61,7 +61,7 @@ export function BoardSizeControls({
 	waitingCount: number;
 	/** Walk to the next one. */
 	onGoToWaiting: () => void;
-	/** Gather every tile back into rows, keeping each one's size. */
+	/** Gather every tile back into rows, keeping each one's width. */
 	onTidy: () => void;
 	onGrow: () => void;
 	onShrink: () => void;

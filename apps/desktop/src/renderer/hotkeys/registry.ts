@@ -513,7 +513,7 @@ export const HOTKEYS_REGISTRY = {
 		category: "Layout",
 		description: msg({
 			message:
-				"Gather every tile on the side-by-side board back into rows, keeping the size you gave each one",
+				"Gather every tile on the side-by-side board back into rows, keeping the width you gave each one and levelling each row",
 		}),
 	},
 	// Walking the board rather than sizing it: a board can hold more

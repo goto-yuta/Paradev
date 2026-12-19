@@ -18,7 +18,7 @@ import { useDevSeedSidebar } from "renderer/routes/_authenticated/hooks/useDevSe
 import { useHostWorkspaces } from "renderer/routes/_authenticated/providers/HostWorkspacesProvider";
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
 import { useAutomationFailuresStore } from "renderer/stores/automation-failures";
-import { useBoardWaitingStore } from "renderer/stores/board-waiting";
+import { useBoardCommandsStore } from "renderer/stores/board-commands";
 import { useDeleteWorkspaceIntent } from "renderer/stores/delete-workspace-intent";
 import { usePortsDisplayMode } from "renderer/stores/inline-workspace-ports";
 import { useNotificationStore } from "renderer/stores/notifications";
@@ -148,7 +148,7 @@ function DashboardLayout() {
 	useHotkey(
 		"GO_TO_WAITING",
 		() => {
-			if (useBoardWaitingStore.getState().ask()) return;
+			if (useBoardCommandsStore.getState().ask("waiting")) return;
 			void navigate({ to: "/side-by-side" });
 		},
 		{ enabled: matchRoute({ to: "/side-by-side" }) === false },

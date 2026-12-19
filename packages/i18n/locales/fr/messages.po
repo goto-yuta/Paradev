@@ -10049,8 +10049,8 @@ msgstr "Portes"
 msgid "Gates open"
 msgstr "Portes ouvertes"
 
-msgid "Gather every tile on the side-by-side board back into rows, keeping the size you gave each one"
-msgstr "Rassembler toutes les tuiles du tableau en rangées, en conservant la taille que vous avez donnée à chacune"
+msgid "Gather every tile on the side-by-side board back into rows, keeping the width you gave each one and levelling each row"
+msgstr "Rassembler les tuiles du tableau en rangées, en conservant leur largeur et en égalisant la hauteur de chaque rangée"
 
 msgid "General"
 msgstr "Général"

@@ -23,7 +23,10 @@ import { useHotkey } from "renderer/hotkeys";
 import { useBareContentCard } from "renderer/routes/_authenticated/_dashboard/components/ContentCard";
 import { focusTerminalPane } from "renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/utils/focusTerminalPane";
 import { useAccessibleWorkspaces } from "renderer/routes/_authenticated/_dashboard/workspaces/hooks/useAccessibleWorkspaces";
-import { useBoardWaitingStore } from "renderer/stores/board-waiting";
+import {
+	forgetBoard,
+	useBoardCommandsStore,
+} from "renderer/stores/board-commands";
 import { getV2PaneLayoutStore } from "renderer/stores/v2-pane-layout-stores";
 import { BoardSizeControls } from "./components/BoardSizeControls";
 import { SideBySideTile } from "./components/SideBySideTile";
@@ -584,32 +587,51 @@ function SideBySidePage() {
 	};
 
 	/**
-	 * The board leaves word of what it is waiting on, so the walk can be
-	 * asked for from outside — from the command palette, with the board
-	 * not even open. The function is wrapped round a ref: it closes over
-	 * the tiles and the canvas, both of which change on every render, and
-	 * what is left outside has to stay the same object.
+	 * The board leaves word of what it can do, so these can be asked for
+	 * from outside — from another screen's key, from the command palette,
+	 * with the board not even open. Each one is wrapped round a ref: they
+	 * close over the tiles and the canvas, both of which change on every
+	 * render, and what is left outside has to stay the same object.
 	 */
-	const walk = useRef(goToWaiting);
-	walk.current = goToWaiting;
+	const doing = useRef({ goToWaiting, tidyBoard, fitBoard });
+	doing.current = { goToWaiting, tidyBoard, fitBoard };
 	useEffect(() => {
-		useBoardWaitingStore.getState().tell({
-			count: turns.length,
-			goTo: () => walk.current(),
-		});
+		useBoardCommandsStore.getState().tell(
+			{
+				waiting: () => doing.current.goToWaiting(),
+				tidy: () => doing.current.tidyBoard(),
+				fit: () => doing.current.fitBoard(),
+			},
+			turns.length,
+		);
 	}, [turns.length]);
 	useEffect(() => {
 		return () => {
-			useBoardWaitingStore.getState().tell({ count: 0, goTo: null });
+			forgetBoard();
 		};
 	}, []);
-	// Asked for before the board was open: do it as soon as there is
-	// something to walk to. The ask lapses by itself if nothing ever is.
+	/**
+	 * Asked for before the board was open: done as soon as it can be.
+	 *
+	 * Putting the tiles in order only needs tiles. Walking to a waiting
+	 * terminal needs to know which ones are waiting, and that arrives from
+	 * the hosts a moment after the board does — so that one waits for the
+	 * list, and lapses by itself if nothing ever comes.
+	 */
 	useEffect(() => {
-		if (turns.length === 0) return;
-		if (!useBoardWaitingStore.getState().takeAsked()) return;
-		walk.current();
-	}, [turns.length]);
+		const board = useBoardCommandsStore.getState();
+		const asked = board.peekAsk();
+		if (asked === null || tiles.length === 0) return;
+		if (asked === "waiting") {
+			if (turns.length === 0) return;
+			board.clearAsk();
+			doing.current.goToWaiting();
+			return;
+		}
+		board.clearAsk();
+		if (asked === "tidy") doing.current.tidyBoard();
+		else doing.current.fitBoard();
+	}, [turns.length, tiles.length]);
 
 	useHotkey("GO_TO_WAITING", goToWaiting);
 	useHotkey("TIDY_BOARD", tidyBoard);

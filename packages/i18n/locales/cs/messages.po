@@ -10049,8 +10049,8 @@ msgstr "Brány"
 msgid "Gates open"
 msgstr "Otevřené brány"
 
-msgid "Gather every tile on the side-by-side board back into rows, keeping the size you gave each one"
-msgstr "Shromáždit všechny dlaždice na ploše zpět do řad a zachovat velikost, kterou jste každé dal"
+msgid "Gather every tile on the side-by-side board back into rows, keeping the width you gave each one and levelling each row"
+msgstr "Shromáždit dlaždice na ploše zpět do řad, zachovat jejich šířku a srovnat výšku v každé řadě"
 
 msgid "General"
 msgstr "Obecné"

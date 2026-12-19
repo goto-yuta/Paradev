@@ -336,12 +336,14 @@ export function cappedFrame(
  * and laid out from the board's corner, flush, wrapping when the row has
  * used up the window's width.
  *
- * Sizes are not touched. A tile you made big is a tile you wanted big,
- * and tidying is about where things are; "make them all the same again"
- * is what fitting the board to the window already does.
+ * Widths are kept: a tile you made wide is a tile you wanted wide, and
+ * width is what a terminal is mostly read by. Heights are levelled row by
+ * row, to the tallest in the row — a row of tiles with ragged feet leaves
+ * holes under the short ones, which is the thing that makes a board hard
+ * to read. Making everything the same again is a different wish, and
+ * fitting the board to the window already grants it.
  *
- * Rows are as tall as their tallest tile, so nothing below rides up into
- * the row above. Tidying a tidy board changes nothing.
+ * Tidying a tidy board changes nothing.
  */
 export function tidiedFrames(
 	frames: readonly TileFrame[],
@@ -356,19 +358,31 @@ export function tidiedFrames(
 	const widest = frames.reduce((most, frame) => Math.max(most, frame.width), 0);
 	const budget = Math.max(boxWidth - BOARD_MARGIN * 2, widest);
 	const tidied: TileFrame[] = new Array(frames.length);
+	// Who is in the row being laid, so it can be levelled once it is full.
+	let row: number[] = [];
 	let x = BOARD_MARGIN;
 	let y = BOARD_MARGIN;
 	let tallest = 0;
+	const level = () => {
+		for (const at of row) {
+			const frame = tidied[at];
+			if (frame) tidied[at] = { ...frame, height: tallest };
+		}
+	};
 	for (const { frame, index } of order) {
 		if (x > BOARD_MARGIN && x - BOARD_MARGIN + frame.width > budget) {
+			level();
+			row = [];
 			x = BOARD_MARGIN;
 			y += tallest;
 			tallest = 0;
 		}
 		tidied[index] = { ...frame, x, y };
+		row.push(index);
 		x += frame.width;
 		tallest = Math.max(tallest, frame.height);
 	}
+	level();
 	return tidied;
 }
 

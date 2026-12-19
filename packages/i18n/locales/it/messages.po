@@ -10049,8 +10049,8 @@ msgstr "Gate"
 msgid "Gates open"
 msgstr "Gate aperti"
 
-msgid "Gather every tile on the side-by-side board back into rows, keeping the size you gave each one"
-msgstr "Raccogli tutti i riquadri della lavagna in righe, mantenendo la dimensione che hai dato a ciascuno"
+msgid "Gather every tile on the side-by-side board back into rows, keeping the width you gave each one and levelling each row"
+msgstr "Raccogli i riquadri della lavagna in righe, mantenendo la larghezza e pareggiando l'altezza di ogni riga"
 
 msgid "General"
 msgstr "Generali"

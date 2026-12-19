@@ -10049,8 +10049,8 @@ msgstr "Eşikler"
 msgid "Gates open"
 msgstr "Açık eşikler"
 
-msgid "Gather every tile on the side-by-side board back into rows, keeping the size you gave each one"
-msgstr "Panodaki tüm kartları, her birine verdiğiniz boyutu koruyarak yeniden sıralara toplayın"
+msgid "Gather every tile on the side-by-side board back into rows, keeping the width you gave each one and levelling each row"
+msgstr "Panodaki kartları yeniden sıralara toplayın; genişliklerini koruyun ve her sıranın yüksekliğini eşitleyin"
 
 msgid "General"
 msgstr "Genel"

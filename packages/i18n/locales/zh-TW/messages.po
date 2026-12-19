@@ -10049,8 +10049,8 @@ msgstr "關卡"
 msgid "Gates open"
 msgstr "已開啟關卡"
 
-msgid "Gather every tile on the side-by-side board back into rows, keeping the size you gave each one"
-msgstr "把板上的卡片重新收成幾列，各自的大小維持不變"
+msgid "Gather every tile on the side-by-side board back into rows, keeping the width you gave each one and levelling each row"
+msgstr "把板上的卡片收成幾列，寬度維持不變，每列高度拉齊"
 
 msgid "General"
 msgstr "通用"

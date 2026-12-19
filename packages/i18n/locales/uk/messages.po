@@ -10043,8 +10043,8 @@ msgstr "Пороги"
 msgid "Gates open"
 msgstr "Відкрито порогів"
 
-msgid "Gather every tile on the side-by-side board back into rows, keeping the size you gave each one"
-msgstr "Зібрати всі плитки дошки назад у ряди, зберігши розмір, який ви задали кожній"
+msgid "Gather every tile on the side-by-side board back into rows, keeping the width you gave each one and levelling each row"
+msgstr "Зібрати плитки дошки назад у ряди, зберігши їхню ширину та вирівнявши висоту в кожному ряду"
 
 msgid "General"
 msgstr "Загальні"

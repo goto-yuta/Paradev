@@ -389,7 +389,7 @@ describe("tidiedFrames", () => {
 		});
 	});
 
-	test("the row below clears the tallest tile above it", () => {
+	test("the row below starts under the tallest tile above it", () => {
 		const board = [
 			{ x: 0, y: 0, width: 600, height: 900 },
 			{ x: 600, y: 0, width: 600, height: 400 },
@@ -398,15 +398,27 @@ describe("tidiedFrames", () => {
 		expect(tidiedFrames(board, window)[2]?.y).toBe(BOARD_MARGIN + 900);
 	});
 
-	test("sizes are left alone", () => {
+	test("widths are left alone", () => {
 		const board = [
 			{ x: 70, y: 80, width: 700, height: 500 },
-			{ x: 900, y: 80, width: 520, height: 340 },
+			{ x: 900, y: 80, width: 520, height: 500 },
 		];
 		tidiedFrames(board, window).forEach((frame, at) => {
 			expect(frame.width).toBe(board[at]?.width as number);
-			expect(frame.height).toBe(board[at]?.height as number);
 		});
+	});
+
+	test("a row is levelled to its tallest tile", () => {
+		const board = [
+			{ x: 0, y: 0, width: 600, height: 500 },
+			{ x: 600, y: 0, width: 600, height: 340 },
+			// The row below keeps its own height, not the one above.
+			{ x: 0, y: 900, width: 600, height: 400 },
+		];
+		const tidied = tidiedFrames(board, window);
+		expect(tidied[0]?.height).toBe(500);
+		expect(tidied[1]?.height).toBe(500);
+		expect(tidied[2]?.height).toBe(400);
 	});
 
 	test("a tile wider than the window is still placed", () => {

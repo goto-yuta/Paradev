@@ -6,12 +6,21 @@ import {
 	BellRingIcon,
 	BookOpenIcon,
 	HistoryIcon,
+	LayoutGridIcon,
+	ScanIcon,
 	SettingsIcon,
 } from "lucide-react";
 import { TbStack2 } from "react-icons/tb";
-import { useBoardWaitingStore } from "renderer/stores/board-waiting";
+import {
+	type BoardAsk,
+	useBoardCommandsStore,
+} from "renderer/stores/board-commands";
 import { type SwitcherOpenedVia, useFrameStackStore } from "../../core/frames";
-import type { Command, CommandProvider } from "../../core/types";
+import type {
+	Command,
+	CommandContext,
+	CommandProvider,
+} from "../../core/types";
 import { RecentlyViewedFrame } from "../../ui/RecentlyViewed/RecentlyViewedFrame";
 import { settingsTabCommands } from "../settings/commands";
 
@@ -30,6 +39,18 @@ export function toggleWorkspaceList(): void {
 	const { open, root, setOpen } = useFrameStackStore.getState();
 	if (open && root === "switcher") setOpen(false);
 	else openWorkspaceList({ via: "pill" });
+}
+
+/**
+ * Ask the board for something, wherever you are.
+ *
+ * With the board on screen it happens at once. With the board shut the
+ * ask is remembered rather than refused, and you are sent there: the
+ * board does it as soon as it is standing.
+ */
+function askBoard(ctx: CommandContext, what: BoardAsk): void {
+	if (useBoardCommandsStore.getState().ask(what)) return;
+	ctx.navigate("/side-by-side");
 }
 
 export const navigationProvider: CommandProvider = {
@@ -89,15 +110,49 @@ export const navigationProvider: CommandProvider = {
 					"ばん",
 				],
 				run: (ctx) => {
-					const board = useBoardWaitingStore.getState();
-					if (board.goTo !== null && board.count === 0) {
+					const board = useBoardCommandsStore.getState();
+					if (board.doing.waiting !== null && board.waitingCount === 0) {
 						toast.info(i18n._(msg({ message: "Nothing is waiting on you" })));
 						return;
 					}
-					// With the board shut, the ask is remembered and the board
-					// does it as soon as it knows what is waiting.
-					if (!board.ask()) ctx.navigate("/side-by-side");
+					askBoard(ctx, "waiting");
 				},
+			},
+			{
+				id: "nav.tidyBoard",
+				// The same words as the key and the button on the board wear.
+				title: msg({ message: "Tidy the Board" }),
+				section: "navigation",
+				icon: LayoutGridIcon,
+				hotkeyId: "TIDY_BOARD",
+				keywords: [
+					"tidy",
+					"arrange",
+					"layout",
+					"board",
+					"clean up",
+					"片づけ",
+					"整理",
+					"並べ",
+				],
+				run: (ctx) => askBoard(ctx, "tidy"),
+			},
+			{
+				id: "nav.fitBoard",
+				title: msg({ message: "Fit the Board to the Window" }),
+				section: "navigation",
+				icon: ScanIcon,
+				hotkeyId: "FIT_BOARD",
+				keywords: [
+					"fit",
+					"reset",
+					"even",
+					"board",
+					"window",
+					"そろえる",
+					"合わせる",
+				],
+				run: (ctx) => askBoard(ctx, "fit"),
 			},
 			{
 				id: "nav.docs",
