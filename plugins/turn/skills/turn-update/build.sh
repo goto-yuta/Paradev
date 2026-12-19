@@ -15,9 +15,24 @@ if [ ! -d node_modules ]; then
 fi
 turn_patch_deps "$ROOT"
 
+# 2つ同時に組んではいけない。片方が .env を退避している間にもう片方が始まる
+# と、退避する物が無いので何もせず、先に終わった方が .env を戻し、まだ組んで
+# いる方がそれを読む。localhost:3021 が焼き込まれ、起動が途中で止まる。
+# 2026-12-19 に実際にこれで1回壊した。
+LOCK="$ROOT/.turn-build.lock"
+if ! mkdir "$LOCK" 2>/dev/null; then
+	echo "このワークツリーで別のビルドが走っている（$LOCK）。終わるのを待つこと。"
+	echo "本当に残骸なら rmdir \"$LOCK\""
+	exit 1
+fi
+
 # .env は置いたままだとアプリがワークツリーの名前を名乗る。新品のクローンには
 # そもそも無いので、有るときだけ退避する（無いのに mv すると set -e で死ぬ）。
-cleanup() { [ -f "$ROOT/.env.claude-aside" ] && mv -f "$ROOT/.env.claude-aside" "$ROOT/.env"; return 0; }
+cleanup() {
+	[ -f "$ROOT/.env.claude-aside" ] && mv -f "$ROOT/.env.claude-aside" "$ROOT/.env"
+	rmdir "$LOCK" 2>/dev/null
+	return 0
+}
 trap cleanup EXIT
 [ -f .env ] && mv .env .env.claude-aside
 
@@ -35,4 +50,6 @@ APP=$(turn_built "$ROOT")
 [ -n "$APP" ] || { echo "組んだはずの Turn.app が見つからない"; exit 1; }
 echo "built: $APP"
 echo "--- asar check (0 でなければ入れ替えない) ---"
-grep -ao "localhost:3021" "$APP/Contents/Resources/app.asar" | wc -l
+BAKED=$(grep -ao "localhost:3021" "$APP/Contents/Resources/app.asar" | wc -l | tr -d ' ')
+echo "$BAKED"
+[ "$BAKED" = 0 ] || { echo "localhost:3021 が焼き込まれている。この版は使えない。"; exit 2; }
