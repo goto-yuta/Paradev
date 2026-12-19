@@ -6,6 +6,7 @@ import {
 	ContextMenuItem,
 	ContextMenuTrigger,
 } from "@superset/ui/context-menu";
+import { toast } from "@superset/ui/sonner";
 import { cn } from "@superset/ui/utils";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import {
@@ -569,7 +570,12 @@ function SideBySidePage() {
 	 */
 	const goToWaiting = () => {
 		const next = nextTurn(turns, walkedTo.current);
-		if (!next) return;
+		if (!next) {
+			// ⌘K used to clear the terminal, so silence here reads as a dead
+			// key rather than as an empty list. Say which it is.
+			toast.info(t({ message: "Nothing is waiting on you" }));
+			return;
+		}
 		walkedTo.current = next;
 		setFocusedIndex(next.index);
 		canvas.reveal(frameAt(next.index));

@@ -518,13 +518,18 @@ export const HOTKEYS_REGISTRY = {
 	},
 	// Walking the board rather than sizing it: a board can hold more
 	// terminals than fit on a screen, and most of the ones waiting on an
-	// answer are in a tab nobody is looking at. J for jump; ⌘J is taken by
-	// the chat box, and alt is free here.
+	// answer are in a tab nobody is looking at.
+	//
+	// ⌘K, which on this desk used to clear the terminal. Asked for by name
+	// on 2026-12-20: the thing you reach for most often on a board full of
+	// agents is "who wants me next", and it should be one of the easiest
+	// keys to hit. Clearing moved to ⌘⌥K, and the shell's own ctrl+L still
+	// clears from inside the terminal.
 	GO_TO_WAITING: {
 		key: {
-			mac: L("meta+alt+j"),
-			windows: L("ctrl+alt+j"),
-			linux: L("ctrl+alt+j"),
+			mac: L("meta+k"),
+			windows: L("ctrl+k"),
+			linux: L("ctrl+k"),
 		},
 		label: msg({ message: "Go to the Next Terminal Waiting on You" }),
 		category: "Layout",
@@ -770,9 +775,11 @@ export const HOTKEYS_REGISTRY = {
 			message: "Close the current tab",
 		}),
 	},
+	// ⌘K went to GO_TO_WAITING, which is the one reached for all day on a
+	// board of agents. Clearing is a terminal's own ctrl+L as well.
 	CLEAR_TERMINAL: {
 		key: {
-			mac: L("meta+k"),
+			mac: L("meta+alt+k"),
 			windows: L("ctrl+shift+k"),
 			linux: L("ctrl+shift+k"),
 		},

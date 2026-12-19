@@ -18,6 +18,7 @@ import { useDevSeedSidebar } from "renderer/routes/_authenticated/hooks/useDevSe
 import { useHostWorkspaces } from "renderer/routes/_authenticated/providers/HostWorkspacesProvider";
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
 import { useAutomationFailuresStore } from "renderer/stores/automation-failures";
+import { useBoardWaitingStore } from "renderer/stores/board-waiting";
 import { useDeleteWorkspaceIntent } from "renderer/stores/delete-workspace-intent";
 import { usePortsDisplayMode } from "renderer/stores/inline-workspace-ports";
 import { useNotificationStore } from "renderer/stores/notifications";
@@ -137,6 +138,18 @@ function DashboardLayout() {
 					),
 				},
 			});
+		},
+		{ enabled: matchRoute({ to: "/side-by-side" }) === false },
+	);
+	// To the terminal that is waiting on you, from wherever you are. The
+	// board answers this key itself — it is the only thing that knows where
+	// each tile sits — so this one stands down while the board is up, and
+	// off the board it sends you there with the walk remembered.
+	useHotkey(
+		"GO_TO_WAITING",
+		() => {
+			if (useBoardWaitingStore.getState().ask()) return;
+			void navigate({ to: "/side-by-side" });
 		},
 		{ enabled: matchRoute({ to: "/side-by-side" }) === false },
 	);
